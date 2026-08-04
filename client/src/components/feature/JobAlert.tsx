@@ -81,7 +81,7 @@ export function JobAlertPreview({
       ) : (
         /* --------------------------- WhatsApp-ish style -------------------------- */
         <div className="p-4">
-          <div className="rounded-2xl bg-[#e7f6ea] p-3.5">
+          <div className="rounded-2xl border border-signal-live/15 bg-signal-live/[0.06] p-3.5">
             <div className="rounded-2xl rounded-tl-sm border border-white/[0.08] bg-void-800/90 p-3.5">
               <p className="text-[11.5px] font-bold uppercase tracking-wide text-signal-live">New SkillConnect job</p>
               <p className="mt-1.5 text-[14.5px] font-bold leading-snug text-white">{job.title}</p>
