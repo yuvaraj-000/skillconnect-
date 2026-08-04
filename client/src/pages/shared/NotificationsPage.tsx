@@ -110,7 +110,7 @@ export function NotificationsPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: groupIndex * 0.08 }}
             >
-              <h2 className="mb-3 text-[12px] font-bold uppercase tracking-wide text-ink-400">{group.label}</h2>
+              <h2 className="mb-3 text-[12px] font-bold uppercase tracking-wide text-haze-500">{group.label}</h2>
               <div className="space-y-2.5">
                 <AnimatePresence initial={false}>
                   {group.rows.map((notification, index) => (

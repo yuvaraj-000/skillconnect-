@@ -95,9 +95,9 @@ export function AdminDashboardPage() {
       {stats && (
         <div className="mt-4 grid gap-4 sm:grid-cols-3">
           {[
-            { label: 'Gross job value', value: inr(stats.grossValue), icon: IndianRupee, tone: 'text-emerald-600 bg-emerald-50' },
-            { label: 'Verified workers', value: `${stats.verifiedWorkers}/${stats.totalWorkers}`, icon: BadgeCheck, tone: 'text-brand-600 bg-brand-50' },
-            { label: 'Available right now', value: `${stats.availableWorkers}`, icon: Activity, tone: 'text-violet-600 bg-violet-50' },
+            { label: 'Gross job value', value: inr(stats.grossValue), icon: IndianRupee, tone: 'text-signal-live bg-signal-live/12' },
+            { label: 'Verified workers', value: `${stats.verifiedWorkers}/${stats.totalWorkers}`, icon: BadgeCheck, tone: 'text-brand-300 bg-brand-500/14' },
+            { label: 'Available right now', value: `${stats.availableWorkers}`, icon: Activity, tone: 'text-iris-400 bg-iris-500/14' },
           ].map((row, index) => {
             const Icon = row.icon
             return (
@@ -106,14 +106,14 @@ export function AdminDashboardPage() {
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.35 + index * 0.07 }}
-                className="flex items-center gap-3 rounded-3xl border border-ink-100 bg-white p-4 shadow-soft"
+                className="flex items-center gap-3 rounded-3xl border border-white/[0.08] bg-white/[0.035] p-4 shadow-glass"
               >
                 <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-2xl ${row.tone}`}>
                   <Icon className="h-4 w-4" aria-hidden />
                 </span>
                 <div className="min-w-0">
-                  <p className="truncate text-[17px] font-extrabold text-ink-900">{row.value}</p>
-                  <p className="text-[12px] text-ink-500">{row.label}</p>
+                  <p className="truncate text-[17px] font-extrabold text-white">{row.value}</p>
+                  <p className="text-[12px] text-haze-400">{row.label}</p>
                 </div>
               </motion.div>
             )
@@ -136,7 +136,7 @@ export function AdminDashboardPage() {
                   { label: 'Workers', color: '#8b5cf6' },
                   { label: 'Customers', color: '#0ea5e9' },
                 ].map((legend) => (
-                  <span key={legend.label} className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-ink-500">
+                  <span key={legend.label} className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-haze-400">
                     <span className="h-2 w-2 rounded-full" style={{ backgroundColor: legend.color }} />
                     {legend.label}
                   </span>
@@ -153,7 +153,7 @@ export function AdminDashboardPage() {
             />
             <div className="mt-1 flex">
               {analytics.months.map((month) => (
-                <span key={month.key} className="flex-1 text-center text-[11px] font-semibold text-ink-400">
+                <span key={month.key} className="flex-1 text-center text-[11px] font-semibold text-haze-500">
                   {month.label}
                 </span>
               ))}
@@ -169,11 +169,11 @@ export function AdminDashboardPage() {
               data={analytics.jobsByProfession.map((row) => ({ label: row.label, value: row.total, secondary: row.completed }))}
             />
             <div className="mt-3 flex gap-4">
-              <span className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-ink-500">
+              <span className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-haze-400">
                 <span className="h-2 w-2 rounded-full bg-brand-500" /> Posted
               </span>
-              <span className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-ink-500">
-                <span className="h-2 w-2 rounded-full bg-emerald-400" /> Completed
+              <span className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-haze-400">
+                <span className="h-2 w-2 rounded-full bg-signal-live" /> Completed
               </span>
             </div>
           </ChartCard>
@@ -186,11 +186,11 @@ export function AdminDashboardPage() {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
-          className="overflow-hidden rounded-3xl border border-ink-100 bg-white shadow-soft lg:col-span-2"
+          className="overflow-hidden rounded-3xl border border-white/[0.08] bg-white/[0.035] shadow-glass lg:col-span-2"
         >
-          <div className="flex items-center justify-between border-b border-ink-100 px-5 py-4">
-            <h2 className="text-[15.5px] font-bold text-ink-900">Recent jobs</h2>
-            <Link to="/admin/jobs" className="inline-flex items-center gap-1 text-[13px] font-bold text-brand-600 hover:text-brand-700">
+          <div className="flex items-center justify-between border-b border-white/[0.08] px-5 py-4">
+            <h2 className="text-[15.5px] font-bold text-white">Recent jobs</h2>
+            <Link to="/admin/jobs" className="inline-flex items-center gap-1 text-[13px] font-bold text-brand-300 hover:text-brand-300">
               View all
               <ArrowRight className="h-3.5 w-3.5" aria-hidden />
             </Link>
@@ -198,7 +198,7 @@ export function AdminDashboardPage() {
 
           <div className="overflow-x-auto">
             <table className="w-full min-w-[560px] text-left">
-              <thead className="bg-ink-50/60 text-[11.5px] font-bold uppercase tracking-wide text-ink-500">
+              <thead className="bg-white/[0.03] text-[11.5px] font-bold uppercase tracking-wide text-haze-400">
                 <tr>
                   <th className="px-5 py-2.5">Job</th>
                   <th className="px-5 py-2.5">Customer</th>
@@ -214,22 +214,22 @@ export function AdminDashboardPage() {
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.35 + index * 0.05 }}
-                    className="border-t border-ink-50 transition-colors hover:bg-brand-50/30"
+                    className="border-t border-white/[0.06] transition-colors hover:bg-brand-500/08"
                   >
                     <td className="px-5 py-3">
-                      <Link to="/jobs/$jobId" params={{ jobId: job._id }} className="block max-w-[220px] truncate text-[13.5px] font-bold text-ink-900 hover:text-brand-700">
+                      <Link to="/jobs/$jobId" params={{ jobId: job._id }} className="block max-w-[220px] truncate text-[13.5px] font-bold text-white hover:text-brand-300">
                         {job.title}
                       </Link>
-                      <span className="text-[11.5px] text-ink-400">
+                      <span className="text-[11.5px] text-haze-500">
                         {job.profession} · {formatDate(job.createdAt)}
                       </span>
                     </td>
-                    <td className="px-5 py-3 text-[13px] text-ink-600">{job.customerName}</td>
-                    <td className="px-5 py-3 text-[13px] text-ink-600">{job.workerName || '—'}</td>
+                    <td className="px-5 py-3 text-[13px] text-haze-300">{job.customerName}</td>
+                    <td className="px-5 py-3 text-[13px] text-haze-300">{job.workerName || '—'}</td>
                     <td className="px-5 py-3">
                       <StatusBadge status={job.status} animated={false} />
                     </td>
-                    <td className="px-5 py-3 text-right text-[13px] font-bold text-ink-900">{inr(job.budget)}</td>
+                    <td className="px-5 py-3 text-right text-[13px] font-bold text-white">{inr(job.budget)}</td>
                   </motion.tr>
                 ))}
               </tbody>
@@ -241,11 +241,11 @@ export function AdminDashboardPage() {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.36 }}
-          className="rounded-3xl border border-ink-100 bg-white p-5 shadow-soft"
+          className="rounded-3xl border border-white/[0.08] bg-white/[0.035] p-5 shadow-glass"
         >
           <div className="flex items-center justify-between">
-            <h2 className="text-[15.5px] font-bold text-ink-900">Newest workers</h2>
-            <Link to="/admin/workers" className="text-[13px] font-bold text-brand-600 hover:text-brand-700">
+            <h2 className="text-[15.5px] font-bold text-white">Newest workers</h2>
+            <Link to="/admin/workers" className="text-[13px] font-bold text-brand-300 hover:text-brand-300">
               All
             </Link>
           </div>
@@ -261,13 +261,13 @@ export function AdminDashboardPage() {
               >
                 <Avatar name={worker.name} size="sm" online={worker.available} verified={worker.verified} />
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-[13.5px] font-bold text-ink-900">{worker.name}</p>
-                  <p className="truncate text-[11.5px] text-ink-500">
+                  <p className="truncate text-[13.5px] font-bold text-white">{worker.name}</p>
+                  <p className="truncate text-[11.5px] text-haze-400">
                     {worker.profession} · joined {timeAgo(worker.createdAt)}
                   </p>
                 </div>
-                <span className="inline-flex items-center gap-1 text-[12px] font-bold text-amber-600">
-                  <Star className="h-3 w-3 fill-amber-400 text-amber-400" aria-hidden />
+                <span className="inline-flex items-center gap-1 text-[12px] font-bold text-signal-warn">
+                  <Star className="h-3 w-3 fill-signal-warn text-signal-warn" aria-hidden />
                   {worker.rating.toFixed(1)}
                 </span>
               </motion.li>

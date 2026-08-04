@@ -21,7 +21,7 @@ export function FieldShell({ label, hint, error, required, htmlFor, children, cl
         <label htmlFor={htmlFor} className="sc-label">
           {label}
           {required && (
-            <span className="ml-0.5 text-red-500" aria-hidden>
+            <span className="ml-0.5 text-signal-alert" aria-hidden>
               *
             </span>
           )}
@@ -36,14 +36,14 @@ export function FieldShell({ label, hint, error, required, htmlFor, children, cl
             animate={{ opacity: 1, y: 0, height: 'auto' }}
             exit={{ opacity: 0, y: -4, height: 0 }}
             transition={{ duration: 0.18 }}
-            className="mt-1.5 flex items-center gap-1.5 text-[13px] font-medium text-red-600"
+            className="mt-1.5 flex items-center gap-1.5 text-[13px] font-medium text-signal-alert"
             role="alert"
           >
             <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden />
             {error}
           </motion.p>
         ) : hint ? (
-          <motion.p key="hint" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-1.5 text-[13px] text-ink-400">
+          <motion.p key="hint" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-1.5 text-[13px] text-haze-500">
             {hint}
           </motion.p>
         ) : null}
@@ -71,9 +71,9 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
   return (
     <FieldShell label={label} hint={hint} error={error} required={required} htmlFor={inputId} className={containerClassName}>
       <div className="relative">
-        {icon && <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-400">{icon}</span>}
+        {icon && <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-haze-500">{icon}</span>}
         {prefix && (
-          <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[15px] font-semibold text-ink-500">
+          <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[15px] font-semibold text-haze-400">
             {prefix}
           </span>
         )}
@@ -113,17 +113,17 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
           ref={ref}
           id={selectId}
           aria-invalid={Boolean(error)}
-          className={cn('sc-input appearance-none pr-11', error && 'sc-input-error', !props.value && 'text-ink-400', className)}
+          className={cn('sc-input appearance-none pr-11', error && 'sc-input-error', !props.value && 'text-haze-500', className)}
           {...props}
         >
           {placeholder && <option value="">{placeholder}</option>}
           {options.map((option) => (
-            <option key={option.value} value={option.value} className="text-ink-900">
+            <option key={option.value} value={option.value} className="text-white">
               {option.label}
             </option>
           ))}
         </select>
-        <ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400" aria-hidden />
+        <ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-haze-500" aria-hidden />
       </div>
     </FieldShell>
   )
@@ -195,8 +195,8 @@ export function ChipGroup({
               className={cn(
                 'inline-flex items-center justify-center gap-2 rounded-2xl border px-4 py-2.5 text-sm font-semibold transition-all duration-200',
                 active
-                  ? 'border-brand-500 bg-brand-50 text-brand-700 shadow-[0_0_0_3px_rgba(74,104,245,0.10)]'
-                  : 'border-ink-200 bg-white text-ink-600 hover:border-brand-200 hover:bg-brand-50/40 hover:text-brand-700',
+                  ? 'border-brand-500 bg-brand-500/14 text-brand-300 shadow-[0_0_0_3px_rgba(74,104,245,0.10)]'
+                  : 'border-white/[0.12] bg-white/[0.035] text-haze-300 hover:border-brand-400/35 hover:bg-brand-500/08 hover:text-brand-300',
               )}
             >
               {option.icon}

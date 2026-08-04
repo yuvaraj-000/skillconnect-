@@ -138,33 +138,33 @@ export const LOCATIONS = [
 export const STATUS_META: Record<JobStatus, { label: string; className: string; dot: string }> = {
   open: {
     label: 'Open',
-    className: 'bg-brand-50 text-brand-700 border-brand-100',
-    dot: 'bg-brand-500',
+    className: 'border-brand-400/30 bg-brand-500/14 text-brand-200',
+    dot: 'bg-brand-400',
   },
   requested: {
     label: 'Awaiting worker',
-    className: 'bg-amber-50 text-amber-700 border-amber-100',
-    dot: 'bg-amber-500',
+    className: 'border-signal-warn/30 bg-signal-warn/12 text-signal-warn',
+    dot: 'bg-signal-warn',
   },
   accepted: {
     label: 'Accepted',
-    className: 'bg-emerald-50 text-emerald-700 border-emerald-100',
-    dot: 'bg-emerald-500',
+    className: 'border-signal-live/30 bg-signal-live/12 text-signal-live',
+    dot: 'bg-signal-live',
   },
   in_progress: {
     label: 'In progress',
-    className: 'bg-violet-50 text-violet-700 border-violet-100',
-    dot: 'bg-violet-500',
+    className: 'border-iris-400/30 bg-iris-500/14 text-iris-300',
+    dot: 'bg-iris-400',
   },
   completed: {
     label: 'Completed',
-    className: 'bg-ink-100 text-ink-700 border-ink-200',
-    dot: 'bg-ink-500',
+    className: 'border-white/[0.12] bg-white/[0.06] text-haze-300',
+    dot: 'bg-haze-400',
   },
   cancelled: {
     label: 'Cancelled',
-    className: 'bg-red-50 text-red-700 border-red-100',
-    dot: 'bg-red-500',
+    className: 'border-signal-alert/30 bg-signal-alert/12 text-signal-alert',
+    dot: 'bg-signal-alert',
   },
 }
 

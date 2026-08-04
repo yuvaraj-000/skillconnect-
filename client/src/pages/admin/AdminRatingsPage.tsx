@@ -81,13 +81,13 @@ export function AdminRatingsPage() {
             {categoryAverages.map((category) => (
               <div key={category.label}>
                 <div className="flex items-center justify-between text-[12.5px]">
-                  <span className="text-ink-600">{category.label}</span>
-                  <span className="font-bold text-ink-900">{category.value.toFixed(1)}</span>
+                  <span className="text-haze-300">{category.label}</span>
+                  <span className="font-bold text-white">{category.value.toFixed(1)}</span>
                 </div>
                 <ProgressBar className="mt-1.5 h-1.5" value={(category.value / 5) * 100} tone="amber" />
               </div>
             ))}
-            {!categoryAverages.length && <p className="text-[13px] text-ink-500">No reviews yet.</p>}
+            {!categoryAverages.length && <p className="text-[13px] text-haze-400">No reviews yet.</p>}
           </div>
         </ChartCard>
 
@@ -101,16 +101,16 @@ export function AdminRatingsPage() {
                 transition={{ delay: 0.25 + index * 0.07 }}
                 className="flex items-center gap-3"
               >
-                <span className="w-4 text-[12px] font-bold text-ink-400">{index + 1}</span>
+                <span className="w-4 text-[12px] font-bold text-haze-500">{index + 1}</span>
                 <Avatar name={worker.name} size="sm" verified={worker.verified} />
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-[13.5px] font-bold text-ink-900">{worker.name}</p>
-                  <p className="text-[11.5px] text-ink-500">{worker.profession}</p>
+                  <p className="truncate text-[13.5px] font-bold text-white">{worker.name}</p>
+                  <p className="text-[11.5px] text-haze-400">{worker.profession}</p>
                 </div>
                 <RatingStars value={worker.rating} count={worker.ratingCount} size="sm" />
               </motion.li>
             ))}
-            {!topWorkers.length && <li className="text-[13px] text-ink-500">No rated workers yet.</li>}
+            {!topWorkers.length && <li className="text-[13px] text-haze-400">No rated workers yet.</li>}
           </ul>
         </ChartCard>
       </div>
@@ -147,7 +147,7 @@ export function AdminRatingsPage() {
               <div key={review._id} className="relative">
                 <ReviewCard review={review} index={index} />
                 {worker && (
-                  <span className="absolute right-5 top-5 inline-flex items-center gap-1.5 rounded-full bg-ink-900/85 px-2.5 py-1 text-[11px] font-bold text-white backdrop-blur">
+                  <span className="absolute right-5 top-5 inline-flex items-center gap-1.5 rounded-full bg-void-900/85 px-2.5 py-1 text-[11px] font-bold text-white backdrop-blur">
                     for {worker.name}
                   </span>
                 )}

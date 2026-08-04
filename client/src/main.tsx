@@ -8,6 +8,7 @@ import { router } from './router'
 import { AuthProvider } from './context/AuthContext'
 import { ToastProvider } from './context/ToastContext'
 import { AppDataProvider } from './context/AppDataContext'
+import { SmoothScrollProvider } from './lib/smoothScroll'
 
 const container = document.getElementById('root')
 if (!container) throw new Error('Root container missing in index.html')
@@ -19,7 +20,9 @@ createRoot(container).render(
       <AuthProvider>
         <ToastProvider>
           <AppDataProvider>
-            <RouterProvider router={router} />
+            <SmoothScrollProvider>
+              <RouterProvider router={router} />
+            </SmoothScrollProvider>
           </AppDataProvider>
         </ToastProvider>
       </AuthProvider>

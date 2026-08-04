@@ -11,7 +11,7 @@ import { cn } from '@/lib/utils'
 
 const NAV_LINKS = [
   { to: '/', label: 'Home' },
-  { to: '/#how-it-works', label: 'How It Works' },
+  { to: '/#narrative', label: 'How It Works' },
   { to: '/services', label: 'Services' },
   { to: '/about', label: 'About' },
   { to: '/contact', label: 'Contact' },
@@ -40,17 +40,23 @@ export function PublicLayout() {
   }, [menuOpen])
 
   return (
-    <div className="flex min-h-screen flex-col bg-white">
+    <div className="flex min-h-screen flex-col bg-white/[0.035]">
       <motion.header
         initial={{ y: -80 }}
         animate={{ y: 0 }}
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
         className={cn(
-          'sticky top-0 z-50 transition-all duration-300',
-          scrolled ? 'border-b border-ink-100 bg-white/85 shadow-soft backdrop-blur-xl' : 'bg-transparent',
+          'fixed inset-x-0 top-0 z-50 transition-all duration-700 ease-cinema',
+          scrolled ? 'border-b border-white/[0.07] bg-void-950/70 backdrop-blur-2xl' : 'border-b border-transparent bg-transparent',
         )}
       >
-        <nav className="sc-container flex h-[var(--sc-nav-h)] items-center justify-between gap-4" aria-label="Main">
+        <nav
+          className={cn(
+            'sc-container flex items-center justify-between gap-4 transition-all duration-700 ease-cinema',
+            scrolled ? 'h-[3.75rem]' : 'h-[var(--sc-nav-h)]',
+          )}
+          aria-label="Main"
+        >
           <Logo />
 
           <ul className="hidden items-center gap-1 lg:flex">
@@ -62,14 +68,18 @@ export function PublicLayout() {
                     to={link.to.split('#')[0] as never}
                     hash={link.to.split('#')[1]}
                     className={cn(
-                      'relative rounded-xl px-3.5 py-2 text-[14px] font-semibold transition-colors',
-                      active ? 'text-brand-700' : 'text-ink-600 hover:text-ink-900',
+                      'relative px-3.5 py-2 text-[14px] font-medium transition-colors duration-300',
+                      active ? 'text-white' : 'text-haze-400 hover:text-white',
                     )}
                   >
-                    {active && (
-                      <motion.span layoutId="sc-public-nav" className="absolute inset-0 rounded-xl bg-brand-50" transition={{ type: 'spring', stiffness: 400, damping: 32 }} />
-                    )}
                     <span className="relative">{link.label}</span>
+                    {active && (
+                      <motion.span
+                        layoutId="sc-public-nav"
+                        className="absolute inset-x-3 -bottom-0.5 h-px bg-gradient-to-r from-transparent via-white to-transparent"
+                        transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                      />
+                    )}
                   </Link>
                 </li>
               )
@@ -96,7 +106,7 @@ export function PublicLayout() {
           <button
             type="button"
             onClick={() => setMenuOpen((open) => !open)}
-            className="rounded-xl p-2.5 text-ink-700 transition hover:bg-ink-100 lg:hidden"
+            className="rounded-xl p-2.5 text-haze-200 transition hover:bg-white/[0.07] lg:hidden"
             aria-expanded={menuOpen}
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
           >
@@ -122,7 +132,7 @@ export function PublicLayout() {
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-              className="overflow-hidden border-t border-ink-100 bg-white lg:hidden"
+              className="overflow-hidden border-t border-white/[0.08] bg-white/[0.035] lg:hidden"
             >
               <ul className="sc-container space-y-1 py-4">
                 {NAV_LINKS.map((link, index) => (
@@ -135,7 +145,7 @@ export function PublicLayout() {
                     <Link
                       to={link.to.split('#')[0] as never}
                       hash={link.to.split('#')[1]}
-                      className="block rounded-xl px-4 py-3 text-[15px] font-semibold text-ink-700 transition hover:bg-brand-50 hover:text-brand-700"
+                      className="block rounded-xl px-4 py-3 text-[15px] font-semibold text-haze-200 transition hover:bg-brand-500/14 hover:text-brand-300"
                     >
                       {link.label}
                     </Link>
@@ -168,7 +178,9 @@ export function PublicLayout() {
         </AnimatePresence>
       </motion.header>
 
-      <main className="flex-1">
+      {/* The landing hero renders full-bleed under the fixed header; every
+          other page needs clearance for it. */}
+      <main className={cn('flex-1', pathname !== '/' && 'pt-[var(--sc-nav-h)]')}>
         <Outlet />
       </main>
 
@@ -179,12 +191,12 @@ export function PublicLayout() {
 
 function PublicFooter() {
   return (
-    <footer className="relative mt-auto overflow-hidden border-t border-ink-100 bg-ink-50/60">
+    <footer className="relative mt-auto overflow-hidden border-t border-white/[0.08] bg-white/[0.03]">
       <div className="sc-container grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-5">
         <div className="lg:col-span-2">
           <Logo size="lg" />
-          <p className="mt-4 max-w-xs text-[14px] leading-relaxed text-ink-500">{TAGLINE}</p>
-          <p className="mt-3 max-w-xs text-[13px] leading-relaxed text-ink-400">
+          <p className="mt-4 max-w-xs text-[14px] leading-relaxed text-haze-400">{TAGLINE}</p>
+          <p className="mt-3 max-w-xs text-[13px] leading-relaxed text-haze-500">
             Built for every worker — including the ones on feature phones. Jobs reach them over SMS, not just apps.
           </p>
           <div className="mt-5 flex gap-2">
@@ -193,7 +205,7 @@ function PublicFooter() {
                 key={index}
                 href="#"
                 onClick={(event) => event.preventDefault()}
-                className="grid h-9 w-9 place-items-center rounded-xl border border-ink-200 bg-white text-ink-500 transition hover:-translate-y-0.5 hover:border-brand-200 hover:text-brand-600 hover:shadow-soft"
+                className="grid h-9 w-9 place-items-center rounded-xl border border-white/[0.12] bg-white/[0.035] text-haze-400 transition hover:-translate-y-0.5 hover:border-brand-400/35 hover:text-brand-300 hover:shadow-glass"
                 aria-label={`SkillConnect on social network ${index + 1}`}
               >
                 <Icon className="h-4 w-4" aria-hidden />
@@ -226,9 +238,9 @@ function PublicFooter() {
         />
       </div>
 
-      <div className="sc-container flex flex-col items-center justify-between gap-3 border-t border-ink-200/70 py-6 text-center sm:flex-row sm:text-left">
-        <p className="text-[13px] text-ink-400">© {new Date().getFullYear()} SkillConnect. Made for local trades.</p>
-        <p className="text-[13px] text-ink-400">Chennai · Coimbatore · Madurai — and growing.</p>
+      <div className="sc-container flex flex-col items-center justify-between gap-3 border-t border-white/[0.12]/70 py-6 text-center sm:flex-row sm:text-left">
+        <p className="text-[13px] text-haze-500">© {new Date().getFullYear()} SkillConnect. Made for local trades.</p>
+        <p className="text-[13px] text-haze-500">Chennai · Coimbatore · Madurai — and growing.</p>
       </div>
     </footer>
   )
@@ -237,14 +249,14 @@ function PublicFooter() {
 function FooterColumn({ title, links }: { title: string; links: Array<{ label: string; to: string; hash?: string }> }) {
   return (
     <div>
-      <h3 className="text-[13px] font-bold uppercase tracking-wide text-ink-900">{title}</h3>
+      <h3 className="text-[13px] font-bold uppercase tracking-wide text-white">{title}</h3>
       <ul className="mt-4 space-y-2.5">
         {links.map((link) => (
           <li key={link.label}>
             <Link
               to={link.to as never}
               hash={link.hash}
-              className="text-[14px] text-ink-500 transition-colors hover:text-brand-700"
+              className="text-[14px] text-haze-400 transition-colors hover:text-brand-300"
             >
               {link.label}
             </Link>

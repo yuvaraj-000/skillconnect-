@@ -94,10 +94,10 @@ export function AdminCustomersPage() {
       {loading ? (
         <SkeletonGrid count={6} />
       ) : enriched.length ? (
-        <div className="overflow-hidden rounded-3xl border border-ink-100 bg-white shadow-soft">
+        <div className="overflow-hidden rounded-3xl border border-white/[0.08] bg-white/[0.035] shadow-glass">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[720px] text-left">
-              <thead className="bg-ink-50/60 text-[11.5px] font-bold uppercase tracking-wide text-ink-500">
+              <thead className="bg-white/[0.03] text-[11.5px] font-bold uppercase tracking-wide text-haze-400">
                 <tr>
                   <th className="px-5 py-3">Customer</th>
                   <th className="px-5 py-3">Area</th>
@@ -113,25 +113,25 @@ export function AdminCustomersPage() {
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: Math.min(index * 0.04, 0.4) }}
-                    className="border-t border-ink-50 transition-colors hover:bg-brand-50/30"
+                    className="border-t border-white/[0.06] transition-colors hover:bg-brand-500/08"
                   >
                     <td className="px-5 py-3">
                       <div className="flex items-center gap-3">
                         <Avatar name={row.customer.name} src={row.customer.photo} size="sm" />
                         <div className="min-w-0">
-                          <p className="truncate text-[13.5px] font-bold text-ink-900">{row.customer.name}</p>
-                          <p className="text-[11.5px] text-ink-400">
+                          <p className="truncate text-[13.5px] font-bold text-white">{row.customer.name}</p>
+                          <p className="text-[11.5px] text-haze-500">
                             +91 {row.customer.mobile} · joined {formatDate(row.customer.createdAt)}
                           </p>
                         </div>
                       </div>
                     </td>
-                    <td className="px-5 py-3 text-[13px] text-ink-600">{row.customer.location || '—'}</td>
-                    <td className="px-5 py-3 text-[13px] font-semibold text-ink-800">{row.jobCount}</td>
+                    <td className="px-5 py-3 text-[13px] text-haze-300">{row.customer.location || '—'}</td>
+                    <td className="px-5 py-3 text-[13px] font-semibold text-haze-100">{row.jobCount}</td>
                     <td className="px-5 py-3">
                       <Chip tone={row.completed > 0 ? 'success' : 'neutral'}>{row.completed} completed</Chip>
                     </td>
-                    <td className="px-5 py-3 text-right text-[13px] font-bold text-ink-900">{inr(row.spend)}</td>
+                    <td className="px-5 py-3 text-right text-[13px] font-bold text-white">{inr(row.spend)}</td>
                   </motion.tr>
                 ))}
               </tbody>

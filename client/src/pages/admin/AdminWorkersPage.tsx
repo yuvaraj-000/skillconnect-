@@ -113,10 +113,10 @@ export function AdminWorkersPage() {
       {loading ? (
         <SkeletonGrid count={6} />
       ) : rows.length ? (
-        <div className="overflow-hidden rounded-3xl border border-ink-100 bg-white shadow-soft">
+        <div className="overflow-hidden rounded-3xl border border-white/[0.08] bg-white/[0.035] shadow-glass">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[840px] text-left">
-              <thead className="bg-ink-50/60 text-[11.5px] font-bold uppercase tracking-wide text-ink-500">
+              <thead className="bg-white/[0.03] text-[11.5px] font-bold uppercase tracking-wide text-haze-400">
                 <tr>
                   <th className="px-5 py-3">Worker</th>
                   <th className="px-5 py-3">Trade</th>
@@ -135,32 +135,32 @@ export function AdminWorkersPage() {
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: Math.min(index * 0.03, 0.4) }}
-                    className="border-t border-ink-50 transition-colors hover:bg-brand-50/30"
+                    className="border-t border-white/[0.06] transition-colors hover:bg-brand-500/08"
                   >
                     <td className="px-5 py-3">
                       <div className="flex items-center gap-3">
                         <Avatar name={worker.name} src={worker.photo} size="sm" online={worker.available} />
                         <div className="min-w-0">
-                          <p className="truncate text-[13.5px] font-bold text-ink-900">{worker.name}</p>
-                          <p className="text-[11.5px] text-ink-400">
+                          <p className="truncate text-[13.5px] font-bold text-white">{worker.name}</p>
+                          <p className="text-[11.5px] text-haze-500">
                             +91 {worker.mobile} · joined {formatDate(worker.createdAt)}
                           </p>
                         </div>
                       </div>
                     </td>
                     <td className="px-5 py-3">
-                      <p className="text-[13px] font-semibold text-ink-800">{worker.profession}</p>
-                      <p className="text-[11.5px] text-ink-400">{worker.experience}</p>
+                      <p className="text-[13px] font-semibold text-haze-100">{worker.profession}</p>
+                      <p className="text-[11.5px] text-haze-500">{worker.experience}</p>
                     </td>
-                    <td className="px-5 py-3 text-[13px] text-ink-600">{worker.location}</td>
+                    <td className="px-5 py-3 text-[13px] text-haze-300">{worker.location}</td>
                     <td className="px-5 py-3">
                       <RatingStars value={worker.rating} count={worker.ratingCount} size="sm" />
                     </td>
-                    <td className="px-5 py-3 text-[13px] text-ink-600">
+                    <td className="px-5 py-3 text-[13px] text-haze-300">
                       {worker.completedJobs}
-                      <span className="text-ink-400"> · {jobCount(worker._id)} on platform</span>
+                      <span className="text-haze-500"> · {jobCount(worker._id)} on platform</span>
                     </td>
-                    <td className="px-5 py-3 text-[13px] font-semibold text-ink-800">{inr(worker.hourlyRate)}</td>
+                    <td className="px-5 py-3 text-[13px] font-semibold text-haze-100">{inr(worker.hourlyRate)}</td>
                     <td className="px-5 py-3">
                       <div className="flex flex-wrap gap-1.5">
                         <Chip tone={worker.verified ? 'brand' : 'neutral'}>{worker.verified ? 'Verified' : 'Unverified'}</Chip>

@@ -22,7 +22,7 @@ export function SkeletonText({ lines = 3, className }: { lines?: number; classNa
 
 export function WorkerCardSkeleton() {
   return (
-    <div className="sc-card p-5">
+    <div className="sc-glass p-5">
       <div className="flex items-center gap-3">
         <Skeleton className="h-14 w-14 rounded-2xl" />
         <div className="flex-1 space-y-2">
@@ -41,7 +41,7 @@ export function WorkerCardSkeleton() {
 
 export function JobCardSkeleton() {
   return (
-    <div className="sc-card p-5">
+    <div className="sc-glass p-5">
       <div className="flex items-start justify-between gap-3">
         <div className="flex-1 space-y-2">
           <Skeleton className="h-4 w-3/5" />
@@ -60,7 +60,7 @@ export function JobCardSkeleton() {
 
 export function StatCardSkeleton() {
   return (
-    <div className="sc-card p-5">
+    <div className="sc-glass p-5">
       <Skeleton className="h-10 w-10 rounded-xl" />
       <Skeleton className="mt-4 h-7 w-20" />
       <Skeleton className="mt-2 h-3 w-24" />
@@ -95,7 +95,7 @@ export function Spinner({ className, label }: { className?: string; label?: stri
   return (
     <div className="flex flex-col items-center justify-center gap-3 py-10" role="status">
       <Loader2 className={cn('h-7 w-7 animate-spin text-brand-500', className)} aria-hidden />
-      {label && <p className="text-sm font-medium text-ink-500">{label}</p>}
+      {label && <p className="text-sm font-medium text-haze-400">{label}</p>}
     </div>
   )
 }
@@ -122,19 +122,19 @@ export function EmptyState({
       initial={{ opacity: 0, y: 14, filter: 'blur(4px)' }}
       animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
       transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-      className={cn('flex flex-col items-center justify-center rounded-3xl border border-dashed border-ink-200 bg-ink-50/50 px-6 py-14 text-center', className)}
+      className={cn('flex flex-col items-center justify-center rounded-3xl border border-dashed border-white/[0.12] bg-white/[0.025] px-6 py-14 text-center', className)}
     >
       {icon && (
         <motion.div
           animate={{ y: [0, -6, 0] }}
           transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-          className="mb-4 grid h-16 w-16 place-items-center rounded-2xl bg-white text-brand-500 shadow-soft"
+          className="mb-4 grid h-16 w-16 place-items-center rounded-2xl bg-white/[0.035] text-brand-500 shadow-glass"
         >
           {icon}
         </motion.div>
       )}
-      <h3 className="text-lg font-bold text-ink-900">{title}</h3>
-      {message && <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-ink-500">{message}</p>}
+      <h3 className="text-lg font-bold text-white">{title}</h3>
+      {message && <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-haze-400">{message}</p>}
       {(action || secondaryAction) && (
         <div className="mt-6 flex flex-col gap-2 sm:flex-row">
           {action}
@@ -165,14 +165,14 @@ export function ErrorState({
     <motion.div
       initial={{ opacity: 0, scale: 0.97 }}
       animate={{ opacity: 1, scale: 1 }}
-      className="flex flex-col items-center justify-center rounded-3xl border border-red-100 bg-red-50/60 px-6 py-12 text-center"
+      className="flex flex-col items-center justify-center rounded-3xl border border-signal-alert/25 bg-signal-alert/12/60 px-6 py-12 text-center"
       role="alert"
     >
-      <span className="mb-4 grid h-16 w-16 place-items-center rounded-2xl bg-white text-red-500 shadow-soft">
+      <span className="mb-4 grid h-16 w-16 place-items-center rounded-2xl bg-white/[0.035] text-signal-alert shadow-glass">
         <Icon className="h-7 w-7" aria-hidden />
       </span>
-      <h3 className="text-lg font-bold text-ink-900">{title}</h3>
-      <p className="mt-1.5 max-w-md text-sm leading-relaxed text-ink-600">{message}</p>
+      <h3 className="text-lg font-bold text-white">{title}</h3>
+      <p className="mt-1.5 max-w-md text-sm leading-relaxed text-haze-300">{message}</p>
       <div className="mt-6 flex flex-col gap-2 sm:flex-row">
         {onRetry && (
           <Button onClick={onRetry} loading={retrying} loadingText="Retrying…" leftIcon={<RefreshCw className="h-4 w-4" />}>
@@ -194,7 +194,7 @@ export function OfflineBanner({ onRetry, retrying }: { onRetry: () => void; retr
       initial={{ opacity: 0, y: -12 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -12 }}
-      className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 border-b border-amber-200 bg-amber-50 px-4 py-2 text-center text-[13px] font-medium text-amber-900"
+      className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 border-b border-signal-warn/30 bg-signal-warn/12 px-4 py-2 text-center text-[13px] font-medium text-signal-warn"
       role="status"
     >
       <span className="inline-flex items-center gap-1.5">
@@ -204,7 +204,7 @@ export function OfflineBanner({ onRetry, retrying }: { onRetry: () => void; retr
       <button
         type="button"
         onClick={onRetry}
-        className="inline-flex items-center gap-1 rounded-lg bg-amber-100 px-2 py-0.5 font-semibold text-amber-900 transition hover:bg-amber-200"
+        className="inline-flex items-center gap-1 rounded-lg bg-signal-warn/20 px-2 py-0.5 font-semibold text-signal-warn transition hover:bg-amber-200"
       >
         <RefreshCw className={cn('h-3 w-3', retrying && 'animate-spin')} aria-hidden />
         Retry

@@ -33,15 +33,15 @@ export function JobAlertPreview({
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, x: -50, scale: 0.94 }}
       transition={{ type: 'spring', stiffness: 300, damping: 28 }}
-      className="overflow-hidden rounded-3xl border border-ink-100 bg-white shadow-card"
+      className="sc-glass overflow-hidden"
     >
-      <div className="flex items-center justify-between gap-2 border-b border-ink-100 bg-ink-50/70 px-4 py-2.5">
-        <span className="inline-flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-wide text-ink-500">
+      <div className="flex items-center justify-between gap-2 border-b border-white/[0.08] bg-white/[0.03] px-4 py-2.5">
+        <span className="inline-flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-wide text-haze-400">
           {isFeature ? <Signal className="h-3.5 w-3.5" aria-hidden /> : <MessageSquare className="h-3.5 w-3.5" aria-hidden />}
           {isFeature ? 'SMS alert preview' : 'App notification preview'}
         </span>
         <motion.span
-          className="flex h-2 w-2 rounded-full bg-emerald-500"
+          className="flex h-2 w-2 rounded-full bg-signal-live"
           animate={{ opacity: [1, 0.3, 1] }}
           transition={{ duration: 1.8, repeat: Infinity }}
           aria-hidden
@@ -51,20 +51,20 @@ export function JobAlertPreview({
       {isFeature ? (
         /* ------------------------------ SMS style ------------------------------ */
         <div className="p-4">
-          <div className="rounded-2xl bg-ink-900 p-4 font-mono text-[13px] leading-relaxed text-emerald-300">
+          <div className="rounded-2xl bg-void-900 p-4 font-mono text-[13px] leading-relaxed text-signal-live">
             <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1 }}>
               NEW SKILLCONNECT JOB
             </motion.p>
             <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.25 }} className="mt-2 text-white">
               {job.title.toUpperCase()}
             </motion.p>
-            <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }} className="text-ink-300">
+            <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }} className="text-haze-600">
               LOCATION: {job.location}
             </motion.p>
-            <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }} className="text-ink-300">
+            <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }} className="text-haze-600">
               PAYMENT: {inr(job.budget)}
             </motion.p>
-            <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }} className="text-ink-300">
+            <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }} className="text-haze-600">
               DATE: {formatDayLabel(job.preferredDate).toUpperCase()} {job.preferredTime}
             </motion.p>
             <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.75 }} className="mt-2 text-amber-300">
@@ -72,7 +72,7 @@ export function JobAlertPreview({
             </motion.p>
           </div>
 
-          <p className="mt-3 flex items-start gap-1.5 text-[12px] leading-snug text-ink-500">
+          <p className="mt-3 flex items-start gap-1.5 text-[12px] leading-snug text-haze-400">
             <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
             This is how the SMS looks on your phone. Actual delivery is handled by the SkillConnect SMS gateway on the
             server — nothing is sent from this screen.
@@ -82,17 +82,17 @@ export function JobAlertPreview({
         /* --------------------------- WhatsApp-ish style -------------------------- */
         <div className="p-4">
           <div className="rounded-2xl bg-[#e7f6ea] p-3.5">
-            <div className="rounded-2xl rounded-tl-sm bg-white p-3.5 shadow-sm">
-              <p className="text-[11.5px] font-bold uppercase tracking-wide text-emerald-700">New SkillConnect job</p>
-              <p className="mt-1.5 text-[14.5px] font-bold leading-snug text-ink-900">{job.title}</p>
-              <dl className="mt-2 space-y-1 text-[12.5px] text-ink-600">
+            <div className="rounded-2xl rounded-tl-sm border border-white/[0.08] bg-void-800/90 p-3.5">
+              <p className="text-[11.5px] font-bold uppercase tracking-wide text-signal-live">New SkillConnect job</p>
+              <p className="mt-1.5 text-[14.5px] font-bold leading-snug text-white">{job.title}</p>
+              <dl className="mt-2 space-y-1 text-[12.5px] text-haze-300">
                 <div className="flex gap-1.5">
                   <dt className="font-semibold">Location:</dt>
                   <dd>{job.location}</dd>
                 </div>
                 <div className="flex gap-1.5">
                   <dt className="font-semibold">Payment:</dt>
-                  <dd className="font-bold text-emerald-700">{inr(job.budget)}</dd>
+                  <dd className="font-bold text-signal-live">{inr(job.budget)}</dd>
                 </div>
                 <div className="flex gap-1.5">
                   <dt className="font-semibold">Date:</dt>
@@ -101,18 +101,18 @@ export function JobAlertPreview({
                   </dd>
                 </div>
               </dl>
-              <p className="mt-2 text-right text-[10.5px] text-ink-400">just now</p>
+              <p className="mt-2 text-right text-[10.5px] text-haze-500">just now</p>
             </div>
           </div>
 
-          <p className="mt-3 flex items-start gap-1.5 text-[12px] leading-snug text-ink-500">
+          <p className="mt-3 flex items-start gap-1.5 text-[12px] leading-snug text-haze-400">
             <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
             Push and WhatsApp delivery are handled by backend integrations. This preview shows what lands on your phone.
           </p>
         </div>
       )}
 
-      <div className="flex gap-2 border-t border-ink-100 p-3">
+      <div className="flex gap-2 border-t border-white/[0.08] p-3">
         <Button variant="outline" fullWidth onClick={onReject} disabled={busy} leftIcon={<X className="h-4 w-4" />}>
           Reject
         </Button>
@@ -122,7 +122,7 @@ export function JobAlertPreview({
       </div>
 
       {isFeature && (
-        <p className="flex items-center justify-center gap-1.5 border-t border-ink-100 bg-ink-50/60 px-3 py-2 text-[11.5px] text-ink-500">
+        <p className="flex items-center justify-center gap-1.5 border-t border-white/[0.08] bg-white/[0.03] px-3 py-2 text-[11.5px] text-haze-400">
           <Phone className="h-3 w-3" aria-hidden />
           Workers without smartphones can also accept by calling 44 4000 1200.
         </p>

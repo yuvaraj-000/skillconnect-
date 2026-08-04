@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/Button'
 import { ChipGroup, Input, Select, Textarea } from '@/components/ui/Field'
 import { GradientBlobs, SuccessCheck } from '@/components/ui/Motion'
 import { OtpInput } from '@/components/feature/OtpInput'
-import { WorkerCharacter } from '@/components/illustrations/WorkerCharacter'
+import { Emblem } from '@/components/ui/Emblem'
 import { useAuth } from '@/context/AuthContext'
 import { useToast } from '@/context/ToastContext'
 import { useAppData } from '@/context/AppDataContext'
@@ -184,12 +184,12 @@ export function WorkerRegisterPage() {
   if (registered) return <SuccessScreen name={form.name} profession={form.profession} />
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-mesh">
+    <div className="relative min-h-screen overflow-hidden bg-void-950">
       <GradientBlobs />
 
       <div className="sc-container relative flex h-[var(--sc-nav-h)] items-center justify-between">
         <Logo />
-        <Link to="/signin" className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-ink-500 transition hover:text-ink-900">
+        <Link to="/signin" className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-haze-400 transition hover:text-white">
           <ArrowLeft className="h-4 w-4" aria-hidden />
           Already registered? Sign in
         </Link>
@@ -203,15 +203,15 @@ export function WorkerRegisterPage() {
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           className="hidden lg:col-span-2 lg:block"
         >
-          <span className="sc-chip border-brand-100 bg-brand-50 text-brand-700">
+          <span className="sc-chip border-brand-400/25 bg-brand-500/14 text-brand-300">
             <BriefcaseBusiness className="h-3 w-3" aria-hidden />
             Free to join
           </span>
-          <h1 className="mt-4 text-[2.3rem] font-extrabold leading-tight tracking-tight text-ink-900">
+          <h1 className="mt-4 text-[2.3rem] font-extrabold leading-tight tracking-tight text-white">
             Get paying work <br />
             <span className="sc-gradient-text">from your area</span>
           </h1>
-          <p className="mt-4 text-[15.5px] leading-relaxed text-ink-600">
+          <p className="mt-4 text-[15.5px] leading-relaxed text-haze-300">
             Customers nearby post jobs every day. Register once and matching jobs reach you automatically — in the app
             or by SMS if you use a feature phone.
           </p>
@@ -226,19 +226,19 @@ export function WorkerRegisterPage() {
                     animate={{ scale: active ? 1.08 : 1 }}
                     className={cn(
                       'grid h-8 w-8 shrink-0 place-items-center rounded-xl text-[13px] font-bold transition-colors',
-                      done ? 'bg-emerald-500 text-white' : active ? 'bg-brand-gradient text-white shadow-glow' : 'bg-white text-ink-400 shadow-soft',
+                      done ? 'bg-signal-live text-white' : active ? 'bg-brand-gradient text-white shadow-halo' : 'bg-white/[0.035] text-haze-500 shadow-glass',
                     )}
                   >
                     {done ? <Check className="h-4 w-4" aria-hidden /> : index + 1}
                   </motion.span>
-                  <span className={cn('text-[14.5px] font-semibold', active ? 'text-ink-900' : 'text-ink-500')}>{label}</span>
+                  <span className={cn('text-[14.5px] font-semibold', active ? 'text-white' : 'text-haze-400')}>{label}</span>
                 </li>
               )
             })}
           </ol>
 
           <div className="mt-10 max-w-[210px]">
-            <WorkerCharacter palette="amber" />
+            <Emblem size={210} tone="iris" />
           </div>
         </motion.aside>
 
@@ -248,17 +248,17 @@ export function WorkerRegisterPage() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="mx-auto w-full max-w-xl rounded-[2rem] border border-ink-100 bg-white/90 p-6 shadow-card backdrop-blur-xl sm:p-8"
+            className="mx-auto w-full max-w-xl rounded-[2rem] border border-white/[0.08] bg-void-900/80 p-6 shadow-glass backdrop-blur-xl sm:p-8"
           >
             {/* progress */}
             <div className="mb-6">
-              <div className="flex items-center justify-between text-[12.5px] font-semibold text-ink-500">
+              <div className="flex items-center justify-between text-[12.5px] font-semibold text-haze-400">
                 <span>
                   Step {step + 1} of 4 · {STEP_LABELS[step]}
                 </span>
                 <span>{Math.round(((step + 1) / 4) * 100)}%</span>
               </div>
-              <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-ink-100">
+              <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/[0.07]">
                 <motion.div
                   className="h-full rounded-full bg-brand-gradient"
                   animate={{ width: `${((step + 1) / 4) * 100}%` }}
@@ -383,20 +383,20 @@ export function WorkerRegisterPage() {
                               onClick={() => update('phoneType', option.value)}
                               className={cn(
                                 'rounded-2xl border p-4 text-left transition-all duration-200',
-                                active ? 'border-brand-500 bg-brand-50/60 ring-2 ring-brand-500/12' : 'border-ink-200 bg-white hover:border-brand-200',
+                                active ? 'border-brand-500 bg-brand-500/10 ring-2 ring-brand-500/12' : 'border-white/[0.12] bg-white/[0.035] hover:border-brand-400/35',
                               )}
                               aria-pressed={active}
                             >
-                              <span className={cn('grid h-10 w-10 place-items-center rounded-xl', active ? 'bg-brand-gradient text-white' : 'bg-ink-100 text-ink-500')}>
+                              <span className={cn('grid h-10 w-10 place-items-center rounded-xl', active ? 'bg-brand-gradient text-white' : 'bg-white/[0.07] text-haze-400')}>
                                 <Icon className="h-4 w-4" aria-hidden />
                               </span>
-                              <span className="mt-2.5 block text-[14px] font-bold text-ink-900">{option.title}</span>
-                              <span className="mt-0.5 block text-[12px] leading-snug text-ink-500">{option.text}</span>
+                              <span className="mt-2.5 block text-[14px] font-bold text-white">{option.title}</span>
+                              <span className="mt-0.5 block text-[12px] leading-snug text-haze-400">{option.text}</span>
                             </motion.button>
                           )
                         })}
                       </div>
-                      <p className="mt-2 text-[12.5px] text-ink-400">
+                      <p className="mt-2 text-[12.5px] text-haze-500">
                         SkillConnect supports feature phones because many skilled workers do not use smartphones.
                       </p>
                     </div>
@@ -428,15 +428,15 @@ export function WorkerRegisterPage() {
                     </div>
 
                     {otpError && (
-                      <motion.p initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} className="text-center text-[13px] font-medium text-red-600" role="alert">
+                      <motion.p initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} className="text-center text-[13px] font-medium text-signal-alert" role="alert">
                         {otpError}
                       </motion.p>
                     )}
 
                     {devOtp && (
-                      <div className="rounded-2xl border border-amber-100 bg-amber-50 px-4 py-3 text-center">
-                        <p className="text-[12px] font-bold uppercase tracking-wide text-amber-700">No SMS gateway connected yet</p>
-                        <p className="mt-1 text-[13.5px] text-amber-900">
+                      <div className="rounded-2xl border border-signal-warn/25 bg-signal-warn/12 px-4 py-3 text-center">
+                        <p className="text-[12px] font-bold uppercase tracking-wide text-signal-warn">No SMS gateway connected yet</p>
+                        <p className="mt-1 text-[13.5px] text-signal-warn">
                           Use code <span className="font-mono text-base font-extrabold tracking-[0.2em]">{devOtp}</span>
                         </p>
                       </div>
@@ -444,11 +444,11 @@ export function WorkerRegisterPage() {
 
                     <div className="text-center">
                       {resendIn > 0 ? (
-                        <p className="text-[13px] text-ink-400">
-                          Resend available in <span className="font-bold text-ink-600">{resendIn}s</span>
+                        <p className="text-[13px] text-haze-500">
+                          Resend available in <span className="font-bold text-haze-300">{resendIn}s</span>
                         </p>
                       ) : (
-                        <button type="button" onClick={() => void sendOtp(true)} className="text-[13.5px] font-bold text-brand-600 hover:text-brand-700">
+                        <button type="button" onClick={() => void sendOtp(true)} className="text-[13.5px] font-bold text-brand-300 hover:text-brand-300">
                           Resend OTP
                         </button>
                       )}
@@ -485,14 +485,14 @@ export function WorkerRegisterPage() {
             </form>
           </motion.div>
 
-          <p className="mt-5 text-center text-[13px] text-ink-500">
+          <p className="mt-5 text-center text-[13px] text-haze-400">
             Looking to hire instead?{' '}
-            <Link to="/customer/register" className="font-bold text-brand-600 hover:text-brand-700">
+            <Link to="/customer/register" className="font-bold text-brand-300 hover:text-brand-300">
               Create a customer account
             </Link>
           </p>
           {otpSent && step !== 3 && (
-            <p className="mt-2 text-center text-[12px] text-ink-400">Your OTP is still valid — continue to the last step to verify.</p>
+            <p className="mt-2 text-center text-[12px] text-haze-500">Your OTP is still valid — continue to the last step to verify.</p>
           )}
         </div>
       </div>
@@ -510,8 +510,8 @@ function StepPanel({ title, subtitle, children }: { title: string; subtitle: str
       className="space-y-5"
     >
       <div>
-        <h2 className="text-xl font-extrabold tracking-tight text-ink-900">{title}</h2>
-        <p className="mt-1 text-[14px] text-ink-500">{subtitle}</p>
+        <h2 className="text-xl font-extrabold tracking-tight text-white">{title}</h2>
+        <p className="mt-1 text-[14px] text-haze-400">{subtitle}</p>
       </div>
       {children}
     </motion.div>
@@ -520,7 +520,7 @@ function StepPanel({ title, subtitle, children }: { title: string; subtitle: str
 
 function SuccessScreen({ name, profession }: { name: string; profession: string }) {
   return (
-    <div className="grid min-h-screen place-items-center overflow-hidden bg-mesh px-4">
+    <div className="grid min-h-screen place-items-center overflow-hidden bg-void-950 px-4">
       <GradientBlobs />
       <motion.div initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} className="relative text-center">
         <div className="mx-auto w-fit">
@@ -531,12 +531,12 @@ function SuccessScreen({ name, profession }: { name: string; profession: string 
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.35 }}
-          className="mt-6 text-[30px] font-extrabold tracking-tight text-ink-900"
+          className="mt-6 text-[30px] font-extrabold tracking-tight text-white"
         >
           Registration Successful 🎉
         </motion.h1>
 
-        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.55 }} className="mt-2 text-[15.5px] text-ink-600">
+        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.55 }} className="mt-2 text-[15.5px] text-haze-300">
           Welcome to SkillConnect, {name.split(' ')[0]}. Your {profession.toLowerCase()} profile is live.
         </motion.p>
 
@@ -544,20 +544,20 @@ function SuccessScreen({ name, profession }: { name: string; profession: string 
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.8 }}
-          className="mx-auto mt-6 max-w-sm rounded-2xl border border-brand-100 bg-white/80 p-4 text-left shadow-soft backdrop-blur"
+          className="mx-auto mt-6 max-w-sm rounded-2xl border border-brand-400/25 bg-void-900/70 p-4 text-left shadow-glass backdrop-blur"
         >
-          <p className="text-[12.5px] font-bold uppercase tracking-wide text-brand-600">What happens next</p>
-          <ul className="mt-2 space-y-1.5 text-[13.5px] leading-snug text-ink-600">
+          <p className="text-[12.5px] font-bold uppercase tracking-wide text-brand-300">What happens next</p>
+          <ul className="mt-2 space-y-1.5 text-[13.5px] leading-snug text-haze-300">
             <li>· Matching jobs near you appear in your dashboard</li>
             <li>· Accept with one tap to unlock the customer’s number</li>
             <li>· Complete jobs to build your rating and get re-hired</li>
           </ul>
         </motion.div>
 
-        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.1 }} className="mt-5 text-[14px] text-ink-500">
+        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.1 }} className="mt-5 text-[14px] text-haze-400">
           Taking you to your dashboard…
         </motion.p>
-        <div className="mx-auto mt-3 h-1 w-40 overflow-hidden rounded-full bg-ink-200">
+        <div className="mx-auto mt-3 h-1 w-40 overflow-hidden rounded-full bg-white/[0.10]">
           <motion.div className="h-full rounded-full bg-brand-gradient" initial={{ width: '0%' }} animate={{ width: '100%' }} transition={{ duration: 1.6, delay: 0.4 }} />
         </div>
       </motion.div>

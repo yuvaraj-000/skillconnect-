@@ -113,7 +113,7 @@ export function JobDetailsPage() {
       <button
         type="button"
         onClick={() => window.history.back()}
-        className="mb-4 inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-ink-500 transition hover:text-ink-900"
+        className="mb-4 inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-haze-400 transition hover:text-white"
       >
         <ArrowLeft className="h-4 w-4" aria-hidden />
         Back
@@ -126,21 +126,21 @@ export function JobDetailsPage() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden rounded-[2rem] border border-ink-100 bg-white shadow-card"
+            className="overflow-hidden rounded-[2rem] border border-white/[0.08] bg-white/[0.035] shadow-glass"
           >
             <div className={cn('h-1.5 bg-gradient-to-r', service.gradient)} />
 
             <div className="p-6 sm:p-7">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="flex min-w-0 items-start gap-3.5">
-                  <span className={cn('grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br text-white shadow-soft', service.gradient)}>
+                  <span className={cn('grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br text-white shadow-glass', service.gradient)}>
                     <service.icon className="h-5 w-5" aria-hidden />
                   </span>
                   <div className="min-w-0">
-                    <h1 className="text-[20px] font-extrabold leading-snug tracking-tight text-ink-900 sm:text-[24px]">{job.title}</h1>
+                    <h1 className="text-[20px] font-extrabold leading-snug tracking-tight text-white sm:text-[24px]">{job.title}</h1>
                     <p className="mt-1 text-[13.5px] font-semibold" style={{ color: service.accent }}>
                       {job.profession}
-                      <span className="ml-2 font-normal text-ink-400">posted {formatDate(job.createdAt)}</span>
+                      <span className="ml-2 font-normal text-haze-500">posted {formatDate(job.createdAt)}</span>
                     </p>
                   </div>
                 </div>
@@ -157,9 +157,9 @@ export function JobDetailsPage() {
                 />
               )}
 
-              <p className="mt-5 whitespace-pre-line text-[15px] leading-relaxed text-ink-600">{job.description}</p>
+              <p className="mt-5 whitespace-pre-line text-[15px] leading-relaxed text-haze-300">{job.description}</p>
 
-              <dl className="mt-6 grid gap-4 border-t border-ink-100 pt-5 sm:grid-cols-2">
+              <dl className="mt-6 grid gap-4 border-t border-white/[0.08] pt-5 sm:grid-cols-2">
                 {[
                   { icon: MapPin, label: 'Location', value: job.location },
                   { icon: CalendarDays, label: 'Preferred date', value: formatDayLabel(job.preferredDate) },
@@ -169,12 +169,12 @@ export function JobDetailsPage() {
                   const Icon = item.icon
                   return (
                     <div key={item.label} className="flex items-start gap-2.5">
-                      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-ink-50 text-ink-500">
+                      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white/[0.04] text-haze-400">
                         <Icon className="h-4 w-4" aria-hidden />
                       </span>
                       <div className="min-w-0">
-                        <dt className="text-[11.5px] font-bold uppercase tracking-wide text-ink-400">{item.label}</dt>
-                        <dd className="mt-0.5 truncate text-[14px] font-semibold text-ink-900">{item.value}</dd>
+                        <dt className="text-[11.5px] font-bold uppercase tracking-wide text-haze-500">{item.label}</dt>
+                        <dd className="mt-0.5 truncate text-[14px] font-semibold text-white">{item.value}</dd>
                       </div>
                     </div>
                   )
@@ -182,7 +182,7 @@ export function JobDetailsPage() {
               </dl>
 
               {/* --------------------------- role actions --------------------------- */}
-              <div className="mt-6 flex flex-wrap gap-2 border-t border-ink-100 pt-5">
+              <div className="mt-6 flex flex-wrap gap-2 border-t border-white/[0.08] pt-5">
                 {canWork && job.status === 'open' && (
                   <>
                     <Button
@@ -250,7 +250,7 @@ export function JobDetailsPage() {
                 )}
 
                 {(isOwner || isAssigned) && ['open', 'requested', 'accepted'].includes(job.status) && (
-                  <Button variant="ghost" className="text-red-600 hover:bg-red-50" onClick={() => setCancelOpen(true)} leftIcon={<XCircle className="h-4 w-4" />}>
+                  <Button variant="ghost" className="text-signal-alert hover:bg-signal-alert/12" onClick={() => setCancelOpen(true)} leftIcon={<XCircle className="h-4 w-4" />}>
                     Cancel job
                   </Button>
                 )}
@@ -269,10 +269,10 @@ export function JobDetailsPage() {
           {/* ------------------------------ applicants ------------------------------ */}
           {isOwner && job.status === 'open' && (
             <Reveal>
-              <section className="rounded-3xl border border-ink-100 bg-white p-6 shadow-soft">
+              <section className="rounded-3xl border border-white/[0.08] bg-white/[0.035] p-6 shadow-glass">
                 <div className="flex items-center justify-between gap-3">
-                  <h2 className="flex items-center gap-2 text-[16px] font-bold text-ink-900">
-                    <Users className="h-4 w-4 text-brand-600" aria-hidden />
+                  <h2 className="flex items-center gap-2 text-[16px] font-bold text-white">
+                    <Users className="h-4 w-4 text-brand-300" aria-hidden />
                     Matching workers ({applicants.length})
                   </h2>
                   <LinkButton to="/customer/matching" search={{ jobId: job._id }} size="sm" variant="outline">
@@ -287,12 +287,12 @@ export function JobDetailsPage() {
                       initial={{ opacity: 0, x: -14 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: index * 0.08 }}
-                      className="flex flex-wrap items-center gap-3 rounded-2xl border border-ink-100 p-3.5 transition hover:border-brand-200 hover:bg-brand-50/30"
+                      className="flex flex-wrap items-center gap-3 rounded-2xl border border-white/[0.08] p-3.5 transition hover:border-brand-400/35 hover:bg-brand-500/08"
                     >
                       <Avatar name={match.worker.name} size="sm" online={match.worker.available} />
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-[14px] font-bold text-ink-900">{match.worker.name}</p>
-                        <p className="truncate text-[12px] text-ink-500">
+                        <p className="truncate text-[14px] font-bold text-white">{match.worker.name}</p>
+                        <p className="truncate text-[12px] text-haze-400">
                           {match.distanceKm} km · {match.worker.experience}
                         </p>
                       </div>
@@ -304,7 +304,7 @@ export function JobDetailsPage() {
                     </motion.li>
                   ))}
                   {!applicants.length && (
-                    <li className="rounded-2xl bg-ink-50 p-4 text-center text-[13.5px] text-ink-500">
+                    <li className="rounded-2xl bg-white/[0.04] p-4 text-center text-[13.5px] text-haze-400">
                       No matching workers are free right now — your job stays open and they are alerted as soon as they are.
                     </li>
                   )}
@@ -316,16 +316,16 @@ export function JobDetailsPage() {
           {/* -------------------------------- review -------------------------------- */}
           {review && (
             <Reveal>
-              <section className="rounded-3xl border border-amber-100 bg-amber-50/50 p-6">
-                <h2 className="flex items-center gap-2 text-[16px] font-bold text-ink-900">
-                  <Star className="h-4 w-4 fill-amber-400 text-amber-500" aria-hidden />
+              <section className="rounded-3xl border border-signal-warn/25 bg-signal-warn/12/50 p-6">
+                <h2 className="flex items-center gap-2 text-[16px] font-bold text-white">
+                  <Star className="h-4 w-4 fill-signal-warn text-signal-warn" aria-hidden />
                   Customer review
                 </h2>
                 <div className="mt-3">
                   <RatingStars value={review.rating} size="md" />
                 </div>
-                <p className="mt-3 text-[14.5px] leading-relaxed text-ink-700">“{review.comment}”</p>
-                <p className="mt-2 text-[12.5px] text-ink-500">
+                <p className="mt-3 text-[14.5px] leading-relaxed text-haze-200">“{review.comment}”</p>
+                <p className="mt-2 text-[12.5px] text-haze-400">
                   {review.customerName} · {formatDate(review.createdAt)}
                 </p>
               </section>
@@ -337,8 +337,8 @@ export function JobDetailsPage() {
         <aside className="space-y-5">
           {/* people */}
           <Reveal direction="left">
-            <section className="rounded-3xl border border-ink-100 bg-white p-5 shadow-soft">
-              <h2 className="text-[13px] font-bold uppercase tracking-wide text-ink-400">
+            <section className="rounded-3xl border border-white/[0.08] bg-white/[0.035] p-5 shadow-glass">
+              <h2 className="text-[13px] font-bold uppercase tracking-wide text-haze-500">
                 {role === 'worker' ? 'Customer' : 'Worker'}
               </h2>
 
@@ -346,8 +346,8 @@ export function JobDetailsPage() {
                 <div className="mt-3 flex items-center gap-3">
                   <Avatar name={job.customerName} size="md" />
                   <div className="min-w-0">
-                    <p className="truncate text-[14.5px] font-bold text-ink-900">{job.customerName}</p>
-                    <p className="text-[12.5px] text-ink-500">
+                    <p className="truncate text-[14.5px] font-bold text-white">{job.customerName}</p>
+                    <p className="text-[12.5px] text-haze-400">
                       {contactUnlocked ? `+91 ${job.customerMobile}` : maskMobile(job.customerMobile)}
                     </p>
                   </div>
@@ -357,8 +357,8 @@ export function JobDetailsPage() {
                   <div className="flex items-center gap-3">
                     <Avatar name={assignedWorker.name} src={assignedWorker.photo} size="md" online={assignedWorker.available} verified={assignedWorker.verified} />
                     <div className="min-w-0">
-                      <p className="truncate text-[14.5px] font-bold text-ink-900">{assignedWorker.name}</p>
-                      <p className="text-[12.5px] text-ink-500">
+                      <p className="truncate text-[14.5px] font-bold text-white">{assignedWorker.name}</p>
+                      <p className="text-[12.5px] text-haze-400">
                         {assignedWorker.profession} · {distanceFor(assignedWorker._id, areaOf(assignedWorker.location) === areaOf(job.location))} km
                       </p>
                     </div>
@@ -373,10 +373,10 @@ export function JobDetailsPage() {
                   </div>
                 </div>
               ) : (
-                <div className="mt-3 rounded-2xl bg-ink-50 p-4 text-center">
-                  <User className="mx-auto h-5 w-5 text-ink-300" aria-hidden />
-                  <p className="mt-2 text-[13px] font-semibold text-ink-700">No worker assigned yet</p>
-                  <p className="mt-0.5 text-[12px] text-ink-400">Matching workers have been alerted.</p>
+                <div className="mt-3 rounded-2xl bg-white/[0.04] p-4 text-center">
+                  <User className="mx-auto h-5 w-5 text-haze-600" aria-hidden />
+                  <p className="mt-2 text-[13px] font-semibold text-haze-200">No worker assigned yet</p>
+                  <p className="mt-0.5 text-[12px] text-haze-500">Matching workers have been alerted.</p>
                 </div>
               )}
             </section>
@@ -384,9 +384,9 @@ export function JobDetailsPage() {
 
           {/* timeline */}
           <Reveal direction="left" delay={0.1}>
-            <section className="rounded-3xl border border-ink-100 bg-white p-5 shadow-soft">
-              <h2 className="text-[13px] font-bold uppercase tracking-wide text-ink-400">Job timeline</h2>
-              <ol className="mt-4 space-y-4 border-l-2 border-ink-100 pl-5">
+            <section className="rounded-3xl border border-white/[0.08] bg-white/[0.035] p-5 shadow-glass">
+              <h2 className="text-[13px] font-bold uppercase tracking-wide text-haze-500">Job timeline</h2>
+              <ol className="mt-4 space-y-4 border-l-2 border-white/[0.08] pl-5">
                 {TIMELINE.map((entry, index) => {
                   const stamp = job[entry.key] as string | undefined
                   const done = Boolean(stamp)
@@ -400,23 +400,23 @@ export function JobDetailsPage() {
                     >
                       <span
                         className={cn(
-                          'absolute -left-[27px] grid h-4 w-4 place-items-center rounded-full border-2 border-white',
-                          done ? 'bg-emerald-500' : 'bg-ink-200',
+                          'absolute -left-[27px] grid h-4 w-4 place-items-center rounded-full border-2 border-void-900',
+                          done ? 'bg-signal-live' : 'bg-white/[0.10]',
                         )}
                       >
-                        {done && <span className="h-1 w-1 rounded-full bg-white" />}
+                        {done && <span className="h-1 w-1 rounded-full bg-white/[0.035]" />}
                       </span>
-                      <p className={cn('text-[13.5px] font-semibold', done ? 'text-ink-900' : 'text-ink-400')}>{entry.label}</p>
-                      <p className="text-[11.5px] text-ink-400">{stamp ? formatDate(stamp) : 'Pending'}</p>
+                      <p className={cn('text-[13.5px] font-semibold', done ? 'text-white' : 'text-haze-500')}>{entry.label}</p>
+                      <p className="text-[11.5px] text-haze-500">{stamp ? formatDate(stamp) : 'Pending'}</p>
                     </motion.li>
                   )
                 })}
 
                 {job.status === 'cancelled' && (
                   <li className="relative">
-                    <span className="absolute -left-[27px] grid h-4 w-4 place-items-center rounded-full border-2 border-white bg-red-500" />
-                    <p className="text-[13.5px] font-semibold text-red-600">Job cancelled</p>
-                    <p className="text-[11.5px] text-ink-400">{formatDate(job.cancelledAt)}</p>
+                    <span className="absolute -left-[27px] grid h-4 w-4 place-items-center rounded-full border-2 border-void-900 bg-signal-alert" />
+                    <p className="text-[13.5px] font-semibold text-signal-alert">Job cancelled</p>
+                    <p className="text-[11.5px] text-haze-500">{formatDate(job.cancelledAt)}</p>
                   </li>
                 )}
               </ol>

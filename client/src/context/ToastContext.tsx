@@ -25,10 +25,10 @@ interface ToastContextValue {
 const ToastContext = createContext<ToastContextValue | null>(null)
 
 const TONE_STYLES: Record<ToastTone, { icon: typeof CheckCircle2; ring: string; iconClass: string; bar: string }> = {
-  success: { icon: CheckCircle2, ring: 'border-emerald-100', iconClass: 'text-emerald-600 bg-emerald-50', bar: 'bg-emerald-500' },
-  error: { icon: XCircle, ring: 'border-red-100', iconClass: 'text-red-600 bg-red-50', bar: 'bg-red-500' },
-  warning: { icon: TriangleAlert, ring: 'border-amber-100', iconClass: 'text-amber-600 bg-amber-50', bar: 'bg-amber-500' },
-  info: { icon: Info, ring: 'border-brand-100', iconClass: 'text-brand-600 bg-brand-50', bar: 'bg-brand-500' },
+  success: { icon: CheckCircle2, ring: 'border-signal-live/25', iconClass: 'text-signal-live bg-signal-live/12', bar: 'bg-signal-live' },
+  error: { icon: XCircle, ring: 'border-signal-alert/25', iconClass: 'text-signal-alert bg-signal-alert/12', bar: 'bg-signal-alert' },
+  warning: { icon: TriangleAlert, ring: 'border-signal-warn/25', iconClass: 'text-signal-warn bg-signal-warn/12', bar: 'bg-amber-500' },
+  info: { icon: Info, ring: 'border-brand-400/25', iconClass: 'text-brand-300 bg-brand-500/14', bar: 'bg-brand-500' },
 }
 
 const DURATION = 4200
@@ -97,7 +97,7 @@ function ToastViewport({ toasts, onDismiss }: { toasts: Toast[]; onDismiss: (id:
               exit={{ opacity: 0, x: 24, scale: 0.95, transition: { duration: 0.18 } }}
               transition={{ type: 'spring', stiffness: 420, damping: 32 }}
               className={cn(
-                'pointer-events-auto relative w-full max-w-sm overflow-hidden rounded-2xl border bg-white/95 p-3.5 pr-10 shadow-card backdrop-blur',
+                'pointer-events-auto relative w-full max-w-sm overflow-hidden rounded-2xl border bg-void-900/85 p-3.5 pr-10 shadow-glass backdrop-blur',
                 meta.ring,
               )}
               role="status"
@@ -107,15 +107,15 @@ function ToastViewport({ toasts, onDismiss }: { toasts: Toast[]; onDismiss: (id:
                   <Icon className="h-5 w-5" aria-hidden />
                 </span>
                 <div className="min-w-0 flex-1 pt-0.5">
-                  <p className="text-sm font-semibold leading-snug text-ink-900">{toast.title}</p>
-                  {toast.description && <p className="mt-0.5 text-[13px] leading-snug text-ink-500">{toast.description}</p>}
+                  <p className="text-sm font-semibold leading-snug text-white">{toast.title}</p>
+                  {toast.description && <p className="mt-0.5 text-[13px] leading-snug text-haze-400">{toast.description}</p>}
                 </div>
               </div>
 
               <button
                 type="button"
                 onClick={() => onDismiss(toast.id)}
-                className="absolute right-2 top-2 rounded-lg p-1.5 text-ink-400 transition hover:bg-ink-100 hover:text-ink-700"
+                className="absolute right-2 top-2 rounded-lg p-1.5 text-haze-500 transition hover:bg-white/[0.07] hover:text-haze-200"
                 aria-label="Dismiss notification"
               >
                 <X className="h-4 w-4" aria-hidden />

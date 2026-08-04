@@ -18,11 +18,11 @@ export interface StatsCardProps {
 }
 
 const TONES = {
-  brand: { bg: 'bg-brand-50', text: 'text-brand-600', glow: 'from-brand-500/12' },
-  emerald: { bg: 'bg-emerald-50', text: 'text-emerald-600', glow: 'from-emerald-500/12' },
-  amber: { bg: 'bg-amber-50', text: 'text-amber-600', glow: 'from-amber-500/12' },
-  violet: { bg: 'bg-violet-50', text: 'text-violet-600', glow: 'from-violet-500/12' },
-  sky: { bg: 'bg-sky-50', text: 'text-sky-600', glow: 'from-sky-500/12' },
+  brand: { bg: 'bg-brand-500/14', text: 'text-brand-300', glow: 'from-brand-500/12' },
+  emerald: { bg: 'bg-signal-live/12', text: 'text-signal-live', glow: 'from-signal-live/12' },
+  amber: { bg: 'bg-signal-warn/12', text: 'text-signal-warn', glow: 'from-amber-500/12' },
+  violet: { bg: 'bg-iris-500/14', text: 'text-iris-400', glow: 'from-violet-500/12' },
+  sky: { bg: 'bg-signal-data/14', text: 'text-signal-data', glow: 'from-sky-500/12' },
   rose: { bg: 'bg-rose-50', text: 'text-rose-600', glow: 'from-rose-500/12' },
 }
 
@@ -46,7 +46,7 @@ export function StatsCard({
       animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
       transition={{ duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] }}
       whileHover={{ y: -4 }}
-      className={cn('group relative overflow-hidden rounded-3xl border border-ink-100 bg-white p-5 shadow-soft transition-shadow hover:shadow-lift', className)}
+      className={cn('sc-glass sc-glass-hover group relative overflow-hidden p-5', className)}
     >
       <span className={cn('pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-gradient-to-br to-transparent opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100', palette.glow)} aria-hidden />
 
@@ -59,7 +59,7 @@ export function StatsCard({
           <span
             className={cn(
               'inline-flex items-center gap-1 rounded-full px-2 py-1 text-[11px] font-bold',
-              trend.value >= 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-600',
+              trend.value >= 0 ? 'bg-signal-live/12 text-signal-live' : 'bg-signal-alert/12 text-signal-alert',
             )}
           >
             {trend.value >= 0 ? <TrendingUp className="h-3 w-3" aria-hidden /> : <TrendingDown className="h-3 w-3" aria-hidden />}
@@ -68,11 +68,11 @@ export function StatsCard({
         )}
       </div>
 
-      <p className="mt-4 text-[26px] font-extrabold leading-none tracking-tight text-ink-900 sm:text-3xl">
+      <p className="mt-4 text-[26px] font-extrabold leading-none tracking-tight text-white sm:text-3xl">
         <CountUp value={value} prefix={prefix} suffix={suffix} decimals={decimals} />
       </p>
-      <p className="mt-1.5 text-[13px] font-medium text-ink-500">{label}</p>
-      {trend && <p className="mt-0.5 text-[11px] text-ink-400">{trend.label}</p>}
+      <p className="mt-1.5 text-[13px] font-medium text-haze-400">{label}</p>
+      {trend && <p className="mt-0.5 text-[11px] text-haze-500">{trend.label}</p>}
     </motion.div>
   )
 }

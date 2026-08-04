@@ -16,11 +16,16 @@ export default defineConfig({
     sourcemap: false,
     rollupOptions: {
       output: {
-        // Keep the vendor weight out of the entry chunk so first paint stays fast.
+        // Keep vendor weight out of the entry chunk so first paint stays fast.
+        // The three/postprocessing bundle is only pulled in by the lazily
+        // imported hero scene, so it never blocks the rest of the app.
         manualChunks: {
           react: ['react', 'react-dom'],
           router: ['@tanstack/react-router'],
           motion: ['framer-motion'],
+          scroll: ['gsap', 'lenis'],
+          three: ['three'],
+          r3f: ['@react-three/fiber', '@react-three/drei', '@react-three/postprocessing'],
         },
       },
     },

@@ -63,12 +63,12 @@ export function AdminSettingsPage() {
             <Chip tone={online ? 'success' : online === false ? 'danger' : 'neutral'}>
               {online === null ? 'Checking…' : online ? 'Server reachable' : 'Server unreachable'}
             </Chip>
-            <code className="rounded-lg bg-ink-100 px-2 py-1 font-mono text-[12px] text-ink-700">{API.defaults.baseURL}</code>
+            <code className="rounded-lg bg-white/[0.07] px-2 py-1 font-mono text-[12px] text-haze-200">{API.defaults.baseURL}</code>
             <Button size="sm" variant="outline" loading={checking} loadingText="Checking…" onClick={() => void checkServer()}>
               Test connection
             </Button>
           </div>
-          <p className="py-3 text-[13px] leading-relaxed text-ink-500">
+          <p className="py-3 text-[13px] leading-relaxed text-haze-400">
             When the API cannot be reached, SkillConnect falls back to a cached demo dataset so the product stays usable.
             Every figure in this console is recomputed locally in that mode.
           </p>
@@ -120,7 +120,7 @@ export function AdminSettingsPage() {
             description="For Android workers who have opted in"
           />
           <div className="py-3">
-            <p className="rounded-2xl bg-amber-50 p-3.5 text-[12.5px] leading-relaxed text-amber-900">
+            <p className="rounded-2xl bg-signal-warn/12 p-3.5 text-[12.5px] leading-relaxed text-signal-warn">
               SMS and WhatsApp delivery are backend integrations. The frontend previews the exact message a worker
               receives but never sends anything itself.
             </p>
@@ -155,7 +155,7 @@ export function AdminSettingsPage() {
           </div>
         </SettingsSection>
 
-        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="pb-4 text-center text-[12.5px] text-ink-400">
+        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="pb-4 text-center text-[12.5px] text-haze-500">
           Platform toggles are held in this session until an admin settings endpoint is added to the API.
         </motion.p>
       </div>

@@ -78,8 +78,8 @@ export function WorkerSettingsPage() {
           <div className="flex items-center gap-4 pb-4">
             <Avatar name={name} src={user?.photo} size="lg" online={available} />
             <div className="min-w-0">
-              <p className="truncate text-[15px] font-bold text-ink-900">{name}</p>
-              <p className="text-[13px] text-ink-500">
+              <p className="truncate text-[15px] font-bold text-white">{name}</p>
+              <p className="text-[13px] text-haze-400">
                 {me?.profession ?? user?.profession} · {me?.experience ?? '—'}
               </p>
             </div>
@@ -126,15 +126,15 @@ export function WorkerSettingsPage() {
                       setPrefs((current) => ({ ...current, smsAlerts: option.value === 'feature' }))
                     }}
                     className={`rounded-2xl border p-4 text-left transition-all duration-200 ${
-                      active ? 'border-brand-500 bg-brand-50/60 ring-2 ring-brand-500/12' : 'border-ink-200 bg-white hover:border-brand-200'
+                      active ? 'border-brand-500 bg-brand-500/10 ring-2 ring-brand-500/12' : 'border-white/[0.12] bg-white/[0.035] hover:border-brand-400/35'
                     }`}
                     aria-pressed={active}
                   >
-                    <span className={`grid h-10 w-10 place-items-center rounded-xl ${active ? 'bg-brand-gradient text-white' : 'bg-ink-100 text-ink-500'}`}>
+                    <span className={`grid h-10 w-10 place-items-center rounded-xl ${active ? 'bg-brand-gradient text-white' : 'bg-white/[0.07] text-haze-400'}`}>
                       <Icon className="h-4 w-4" aria-hidden />
                     </span>
-                    <span className="mt-2.5 block text-[14px] font-bold text-ink-900">{option.title}</span>
-                    <span className="mt-0.5 block text-[12px] text-ink-500">{option.text}</span>
+                    <span className="mt-2.5 block text-[14px] font-bold text-white">{option.title}</span>
+                    <span className="mt-0.5 block text-[12px] text-haze-400">{option.text}</span>
                   </motion.button>
                 )
               })}
@@ -170,7 +170,7 @@ export function WorkerSettingsPage() {
             description="Recommended — stops unsolicited calls from people who have not booked"
           />
           <div className="py-3">
-            <p className="text-[13px] leading-relaxed text-ink-500">
+            <p className="text-[13px] leading-relaxed text-haze-400">
               Your profile always shows your trade, area, languages, rating and completed job count. Your exact address is
               never shown — only the area you selected.
             </p>
@@ -184,7 +184,7 @@ export function WorkerSettingsPage() {
             </Button>
             <Button
               variant="ghost"
-              className="text-red-600 hover:bg-red-50"
+              className="text-signal-alert hover:bg-signal-alert/12"
               onClick={() => toast.info('Account deletion', 'Contact support on 44 4000 1200 and we will remove your profile within 48 hours.')}
               leftIcon={<Trash2 className="h-4 w-4" />}
             >

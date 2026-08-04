@@ -2,12 +2,12 @@ import { motion } from 'framer-motion'
 import { Compass, Home, Search } from 'lucide-react'
 import { LinkButton } from '@/components/ui/Button'
 import { GradientBlobs } from '@/components/ui/Motion'
-import { WorkerCharacter } from '@/components/illustrations/WorkerCharacter'
+import { Emblem } from '@/components/ui/Emblem'
 import { Logo } from '@/components/layout/Logo'
 
 export function NotFoundPage() {
   return (
-    <div className="relative grid min-h-screen place-items-center overflow-hidden bg-mesh px-4">
+    <div className="relative grid min-h-screen place-items-center overflow-hidden bg-void-950 px-4">
       <GradientBlobs />
 
       <div className="absolute left-0 right-0 top-0">
@@ -22,9 +22,7 @@ export function NotFoundPage() {
         transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
         className="relative w-full max-w-lg text-center"
       >
-        <div className="mx-auto w-40">
-          <WorkerCharacter palette="amber" />
-        </div>
+        <Emblem size={200} tone="iris" className="mx-auto" />
 
         <motion.p
           initial={{ opacity: 0, scale: 0.9 }}
@@ -35,8 +33,8 @@ export function NotFoundPage() {
           404
         </motion.p>
 
-        <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-ink-900 sm:text-3xl">This page is off the job site</h1>
-        <p className="mx-auto mt-3 max-w-sm text-[15px] leading-relaxed text-ink-500">
+        <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">This page is off the job site</h1>
+        <p className="mx-auto mt-3 max-w-sm text-[15px] leading-relaxed text-haze-400">
           The link may be out of date, or the job you were looking for has been completed and archived.
         </p>
 
@@ -49,7 +47,7 @@ export function NotFoundPage() {
           </LinkButton>
         </div>
 
-        <p className="mt-6 inline-flex items-center gap-1.5 text-[13px] text-ink-400">
+        <p className="mt-6 inline-flex items-center gap-1.5 text-[13px] text-haze-500">
           <Compass className="h-3.5 w-3.5" aria-hidden />
           Lost? Every SkillConnect journey starts from the home page.
         </p>

@@ -98,7 +98,7 @@ export function WorkerProfileViewPage() {
       <button
         type="button"
         onClick={() => window.history.back()}
-        className="mb-4 inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-ink-500 transition hover:text-ink-900"
+        className="mb-4 inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-haze-400 transition hover:text-white"
       >
         <ArrowLeft className="h-4 w-4" aria-hidden />
         Back
@@ -109,7 +109,7 @@ export function WorkerProfileViewPage() {
         initial={{ opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-        className="relative overflow-hidden rounded-[2rem] border border-ink-100 bg-white shadow-card"
+        className="relative overflow-hidden rounded-[2rem] border border-white/[0.08] bg-white/[0.035] shadow-glass"
       >
         <div className={cn('relative h-28 bg-gradient-to-r sm:h-36', service.gradient)}>
           <div className="sc-noise absolute inset-0 opacity-15" aria-hidden />
@@ -126,9 +126,9 @@ export function WorkerProfileViewPage() {
             <div className="flex items-end gap-4">
               <Avatar name={worker.name} src={worker.photo} size="2xl" ring online={worker.available} />
               <div className="pb-1">
-                <h1 className="flex items-center gap-2 text-[22px] font-extrabold tracking-tight text-ink-900 sm:text-[26px]">
+                <h1 className="flex items-center gap-2 text-[22px] font-extrabold tracking-tight text-white sm:text-[26px]">
                   {worker.name}
-                  {worker.verified && <BadgeCheck className="h-5 w-5 text-brand-600" aria-label="Verified worker" />}
+                  {worker.verified && <BadgeCheck className="h-5 w-5 text-brand-300" aria-label="Verified worker" />}
                 </h1>
                 <p className="mt-0.5 flex items-center gap-1.5 text-[14px] font-semibold" style={{ color: service.accent }}>
                   <service.icon className="h-4 w-4" aria-hidden />
@@ -142,7 +142,7 @@ export function WorkerProfileViewPage() {
                 variant="outline"
                 size="md"
                 onClick={() => void toggleFavourite(worker._id)}
-                leftIcon={<Heart className={cn('h-4 w-4', saved && 'fill-red-500 text-red-500')} />}
+                leftIcon={<Heart className={cn('h-4 w-4', saved && 'fill-red-500 text-signal-alert')} />}
                 aria-pressed={saved}
               >
                 {saved ? 'Saved' : 'Save'}
@@ -157,26 +157,26 @@ export function WorkerProfileViewPage() {
           </div>
 
           {/* trust row */}
-          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-ink-100 pt-4 text-[13px] text-ink-600">
+          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/[0.08] pt-4 text-[13px] text-haze-300">
             <span className="inline-flex items-center gap-1.5">
-              <MapPin className="h-3.5 w-3.5 text-ink-400" aria-hidden />
-              {worker.location} · <span className="font-bold text-ink-800">{distance} km away</span>
+              <MapPin className="h-3.5 w-3.5 text-haze-500" aria-hidden />
+              {worker.location} · <span className="font-bold text-haze-100">{distance} km away</span>
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Languages className="h-3.5 w-3.5 text-ink-400" aria-hidden />
+              <Languages className="h-3.5 w-3.5 text-haze-500" aria-hidden />
               {worker.languages.join(', ')}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              {worker.phoneType === 'feature' ? <Signal className="h-3.5 w-3.5 text-ink-400" aria-hidden /> : <Smartphone className="h-3.5 w-3.5 text-ink-400" aria-hidden />}
+              {worker.phoneType === 'feature' ? <Signal className="h-3.5 w-3.5 text-haze-500" aria-hidden /> : <Smartphone className="h-3.5 w-3.5 text-haze-500" aria-hidden />}
               {worker.phoneType === 'feature' ? 'Feature phone (SMS + calls)' : 'Android'}
             </span>
             <span
               className={cn(
                 'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11.5px] font-bold',
-                worker.available ? 'bg-emerald-50 text-emerald-700' : 'bg-ink-100 text-ink-500',
+                worker.available ? 'bg-signal-live/12 text-signal-live' : 'bg-white/[0.07] text-haze-400',
               )}
             >
-              <span className={cn('h-1.5 w-1.5 rounded-full', worker.available ? 'bg-emerald-500' : 'bg-ink-400')} />
+              <span className={cn('h-1.5 w-1.5 rounded-full', worker.available ? 'bg-signal-live' : 'bg-haze-500')} />
               {worker.available ? 'Available now' : 'Currently busy'}
             </span>
           </div>
@@ -186,10 +186,10 @@ export function WorkerProfileViewPage() {
       {/* --------------------------------- stats --------------------------------- */}
       <div className="mt-5 grid gap-4 sm:grid-cols-4">
         {[
-          { label: 'Completed jobs', value: worker.completedJobs, icon: Briefcase, tone: 'text-brand-600 bg-brand-50' },
-          { label: 'Rating', value: worker.rating, decimals: 1, icon: Star, tone: 'text-amber-600 bg-amber-50' },
-          { label: 'Years experience', value: experienceYears(worker.experience), suffix: '+', icon: Clock3, tone: 'text-violet-600 bg-violet-50' },
-          { label: 'Starting rate', value: worker.hourlyRate ?? 0, prefix: '₹', icon: Wallet, tone: 'text-emerald-600 bg-emerald-50' },
+          { label: 'Completed jobs', value: worker.completedJobs, icon: Briefcase, tone: 'text-brand-300 bg-brand-500/14' },
+          { label: 'Rating', value: worker.rating, decimals: 1, icon: Star, tone: 'text-signal-warn bg-signal-warn/12' },
+          { label: 'Years experience', value: experienceYears(worker.experience), suffix: '+', icon: Clock3, tone: 'text-iris-400 bg-iris-500/14' },
+          { label: 'Starting rate', value: worker.hourlyRate ?? 0, prefix: '₹', icon: Wallet, tone: 'text-signal-live bg-signal-live/12' },
         ].map((stat, index) => {
           const Icon = stat.icon
           return (
@@ -198,15 +198,15 @@ export function WorkerProfileViewPage() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 + index * 0.07 }}
-              className="rounded-3xl border border-ink-100 bg-white p-5 shadow-soft"
+              className="rounded-3xl border border-white/[0.08] bg-white/[0.035] p-5 shadow-glass"
             >
               <span className={cn('grid h-10 w-10 place-items-center rounded-2xl', stat.tone)}>
                 <Icon className="h-4 w-4" aria-hidden />
               </span>
-              <p className="mt-3 text-2xl font-extrabold text-ink-900">
+              <p className="mt-3 text-2xl font-extrabold text-white">
                 <CountUp value={stat.value} decimals={stat.decimals} prefix={stat.prefix} suffix={stat.suffix} />
               </p>
-              <p className="mt-0.5 text-[12.5px] text-ink-500">{stat.label}</p>
+              <p className="mt-0.5 text-[12.5px] text-haze-400">{stat.label}</p>
             </motion.div>
           )
         })}
@@ -228,13 +228,13 @@ export function WorkerProfileViewPage() {
           {tab === 'about' && (
             <Reveal>
               <div className="grid gap-5 lg:grid-cols-3">
-                <div className="rounded-3xl border border-ink-100 bg-white p-6 shadow-soft lg:col-span-2">
-                  <h2 className="text-[16px] font-bold text-ink-900">About {worker.name.split(' ')[0]}</h2>
-                  <p className="mt-2.5 text-[14.5px] leading-relaxed text-ink-600">
+                <div className="rounded-3xl border border-white/[0.08] bg-white/[0.035] p-6 shadow-glass lg:col-span-2">
+                  <h2 className="text-[16px] font-bold text-white">About {worker.name.split(' ')[0]}</h2>
+                  <p className="mt-2.5 text-[14.5px] leading-relaxed text-haze-300">
                     {worker.about || `${worker.profession} with ${worker.experience.toLowerCase()} of experience working around ${areaOf(worker.location)}.`}
                   </p>
 
-                  <h3 className="mt-6 text-[14px] font-bold text-ink-900">Skills</h3>
+                  <h3 className="mt-6 text-[14px] font-bold text-white">Skills</h3>
                   <div className="mt-2.5 flex flex-wrap gap-2">
                     {(worker.skills.length ? worker.skills : service.examples).map((skill, index) => (
                       <motion.span
@@ -248,7 +248,7 @@ export function WorkerProfileViewPage() {
                     ))}
                   </div>
 
-                  <h3 className="mt-6 text-[14px] font-bold text-ink-900">Verification</h3>
+                  <h3 className="mt-6 text-[14px] font-bold text-white">Verification</h3>
                   <ul className="mt-2.5 space-y-2">
                     {[
                       { label: 'Mobile number verified', done: true },
@@ -256,8 +256,8 @@ export function WorkerProfileViewPage() {
                       { label: `${worker.completedJobs} jobs completed on platform`, done: worker.completedJobs > 0 },
                       { label: 'Reviews from real bookings only', done: workerReviews.length > 0 },
                     ].map((item) => (
-                      <li key={item.label} className="flex items-center gap-2 text-[13.5px] text-ink-600">
-                        <span className={cn('grid h-5 w-5 place-items-center rounded-full', item.done ? 'bg-emerald-100 text-emerald-600' : 'bg-ink-100 text-ink-400')}>
+                      <li key={item.label} className="flex items-center gap-2 text-[13.5px] text-haze-300">
+                        <span className={cn('grid h-5 w-5 place-items-center rounded-full', item.done ? 'bg-signal-live/20 text-signal-live' : 'bg-white/[0.07] text-haze-500')}>
                           <BadgeCheck className="h-3.5 w-3.5" aria-hidden />
                         </span>
                         {item.label}
@@ -267,28 +267,28 @@ export function WorkerProfileViewPage() {
                 </div>
 
                 <div className="space-y-4">
-                  <div className="rounded-3xl border border-ink-100 bg-white p-6 shadow-soft">
-                    <h3 className="text-[14px] font-bold text-ink-900">Rating breakdown</h3>
+                  <div className="rounded-3xl border border-white/[0.08] bg-white/[0.035] p-6 shadow-glass">
+                    <h3 className="text-[14px] font-bold text-white">Rating breakdown</h3>
                     {categoryAverages ? (
                       <div className="mt-4 space-y-3.5">
                         {categoryAverages.map((category) => (
                           <div key={category.label}>
                             <div className="flex items-center justify-between text-[12.5px]">
-                              <span className="text-ink-600">{category.label}</span>
-                              <span className="font-bold text-ink-900">{category.value.toFixed(1)}</span>
+                              <span className="text-haze-300">{category.label}</span>
+                              <span className="font-bold text-white">{category.value.toFixed(1)}</span>
                             </div>
                             <ProgressBar className="mt-1.5 h-1.5" value={(category.value / 5) * 100} tone="amber" />
                           </div>
                         ))}
                       </div>
                     ) : (
-                      <p className="mt-3 text-[13px] text-ink-500">No reviews yet — be the first to book and rate.</p>
+                      <p className="mt-3 text-[13px] text-haze-400">No reviews yet — be the first to book and rate.</p>
                     )}
                   </div>
 
-                  <div className="rounded-3xl border border-brand-100 bg-brand-50/60 p-5">
-                    <p className="text-[13px] font-bold text-brand-900">Typical response</p>
-                    <p className="mt-1 text-[13px] leading-relaxed text-brand-900/70">
+                  <div className="rounded-3xl border border-brand-400/25 bg-brand-500/10 p-5">
+                    <p className="text-[13px] font-bold text-brand-100">Typical response</p>
+                    <p className="mt-1 text-[13px] leading-relaxed text-brand-100/70">
                       {worker.available
                         ? `${worker.name.split(' ')[0]} is available now and usually replies within 20 minutes.`
                         : `${worker.name.split(' ')[0]} is on another job. Send a request and they will confirm when free.`}
@@ -328,12 +328,12 @@ export function WorkerProfileViewPage() {
                       initial={{ opacity: 0, x: -14 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: index * 0.07 }}
-                      className="flex flex-wrap items-center gap-3 rounded-2xl border border-ink-100 bg-white p-4 shadow-soft"
+                      className="flex flex-wrap items-center gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.035] p-4 shadow-glass"
                     >
-                      <CalendarDays className="h-4 w-4 shrink-0 text-ink-400" aria-hidden />
+                      <CalendarDays className="h-4 w-4 shrink-0 text-haze-500" aria-hidden />
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-[14px] font-bold text-ink-900">{job.title}</p>
-                        <p className="text-[12.5px] text-ink-500">
+                        <p className="truncate text-[14px] font-bold text-white">{job.title}</p>
+                        <p className="text-[12.5px] text-haze-400">
                           {formatDate(job.createdAt)} · {inr(job.budget)}
                         </p>
                       </div>
@@ -357,7 +357,7 @@ export function WorkerProfileViewPage() {
       </div>
 
       {/* sticky mobile action bar */}
-      <div className="sc-safe-bottom fixed inset-x-0 bottom-[68px] z-20 flex gap-2 border-t border-ink-100 bg-white/95 p-3 backdrop-blur-xl lg:hidden">
+      <div className="sc-safe-bottom fixed inset-x-0 bottom-[68px] z-20 flex gap-2 border-t border-white/[0.08] bg-void-900/85 p-3 backdrop-blur-xl lg:hidden">
         <Button variant="outline" fullWidth onClick={() => setContactOpen(true)} leftIcon={<PhoneCall className="h-4 w-4" />}>
           Contact
         </Button>

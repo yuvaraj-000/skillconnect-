@@ -128,18 +128,58 @@ read it synchronously; swapping the simulated token for a real JWT is a single f
 
 ## Design & motion
 
-Blue → violet gradient reserved for the logo, hero, primary CTAs and avatars; green for
-availability, amber for ratings, red only for destructive actions.
+The product runs on a near-black canvas (`#04050a`) with translucent glass surfaces.
+Depth comes from light, not shade: every panel carries a lit top edge (`sc-glass`), and a
+film-grain overlay stops the large dark gradients from banding on 8-bit panels. Electric
+indigo → violet is reserved for the logo, hero and primary CTAs; green means available,
+amber means rating, red only ever means destructive.
 
-Animation is built from a small set of reusable primitives (`Reveal`, `Stagger`,
-`CountUp`, `PageTransition`, `SuccessCheck`) rather than ad-hoc transitions, so the timing
-language stays consistent: 0.22/1/0.36/1 easing, 80-100 ms list stagger, spring physics on
-anything interactive. `MotionConfig reducedMotion="user"` plus a CSS media query means the
-whole app respects the OS reduced-motion setting.
+**Motion** is built from a small set of primitives rather than ad-hoc transitions, so the
+timing language stays consistent — `cubic-bezier(0.16, 1, 0.3, 1)` easing, ~90 ms list
+stagger, spring physics on anything the cursor touches:
 
-Illustrations are inline SVG — an animated worker character, an orbiting-trades hero
-radar, hand-drawn charts. No external image requests, crisp at any size, and individual
-parts (the waving arm, the radar blips, the chart bars) can be animated independently.
+| Primitive | Used for |
+| --- | --- |
+| `TextReveal` / `LineReveal` | Headlines set word-by-word out of a clipping mask |
+| `Reveal` / `Stagger` | Scroll-triggered entrances with blur-to-clear |
+| `Magnetic` | Buttons that lean toward the cursor with distance falloff |
+| `TiltCard` | Pointer-tracked 3D tilt with a specular sheen that follows the cursor |
+| `Spotlight` | Cursor-following glow inside a card border |
+| `useRipple` | Click ripple sized to reach the far corner |
+| `CountUp` | Statistics animating from zero when scrolled into view |
+
+Lenis drives momentum scrolling, sharing **one** RAF loop with GSAP — running two would
+double the work and let ScrollTrigger read positions a frame behind what is painted.
+`MotionConfig reducedMotion="user"` plus a CSS media query means the whole thing collapses
+to near-instant for anyone who asks for reduced motion.
+
+## The 3D hero
+
+A React Three Fiber scene, not a video or a sprite: a refractive core suspended in three
+counter-rotating gimbal rings, with instanced bolts riding the outer ring.
+
+- **Lighting is authored in code.** Rather than fetching a multi-megabyte HDRI, the
+  environment is built from `<Lightformer>` strips — which also means the key light can
+  drift, so metal reads as *moving* under light instead of sitting in a frozen reflection.
+- **Real materials.** `MeshTransmissionMaterial` for the core, `MeshReflectorMaterial` for
+  the floor, ACES filmic tonemapping, bloom + depth of field + a whisper of chromatic
+  aberration.
+- **Quality tiers.** `useQuality` probes WebGL support, the unmasked renderer string, core
+  count and device memory, then picks a budget. Software rasterisers and phones drop
+  transmission and reflections; `PerformanceMonitor` downgrades a tier at runtime if
+  frames start slipping. No WebGL, or reduced-motion requested, falls back to a CSS
+  composition with the same silhouette.
+- **Never in the entry bundle.** The scene is `lazy()`-imported and three/drei are split
+  into their own chunks, so the ~1.2 MB of 3D only loads for visitors who reach the hero.
+
+Everything else is inline SVG or CSS — no external image requests anywhere in the app.
+
+> **Note on characters.** The brief asked for rigged photoreal workers with idle breathing
+> and blink cycles. Those are authored binary assets (GLB rigs with baked animation
+> clips), not something that can be written from source, and this environment has no CDN
+> access to fetch them. The scene is sculptural instead — which is also the more durable
+> choice, since it stays sharp at any resolution and costs nothing on the network. Dropping
+> in real GLB models later is a `useGLTF` call inside `SceneContents`.
 
 ---
 

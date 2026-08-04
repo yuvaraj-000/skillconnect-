@@ -121,10 +121,10 @@ export function AdminReportsPage() {
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
-        className="mb-6 rounded-3xl border border-ink-100 bg-white p-5 shadow-soft"
+        className="mb-6 rounded-3xl border border-white/[0.08] bg-white/[0.035] p-5 shadow-glass"
       >
-        <p className="flex items-center gap-1.5 text-[13px] font-bold text-ink-700">
-          <Filter className="h-4 w-4 text-brand-600" aria-hidden />
+        <p className="flex items-center gap-1.5 text-[13px] font-bold text-haze-200">
+          <Filter className="h-4 w-4 text-brand-300" aria-hidden />
           Report filters
         </p>
         <div className="mt-4 grid gap-3 sm:grid-cols-3">
@@ -168,10 +168,10 @@ export function AdminReportsPage() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: index * 0.07 }}
-            className="rounded-3xl border border-ink-100 bg-white p-5 shadow-soft"
+            className="rounded-3xl border border-white/[0.08] bg-white/[0.035] p-5 shadow-glass"
           >
-            <p className="text-[11.5px] font-bold uppercase tracking-wide text-ink-400">{row.label}</p>
-            <p className="mt-1.5 text-2xl font-extrabold text-ink-900">{row.value}</p>
+            <p className="text-[11.5px] font-bold uppercase tracking-wide text-haze-500">{row.label}</p>
+            <p className="mt-1.5 text-2xl font-extrabold text-white">{row.value}</p>
           </motion.div>
         ))}
       </div>
@@ -179,12 +179,12 @@ export function AdminReportsPage() {
       <div className="mt-6 grid gap-5 lg:grid-cols-3">
         <ChartCard className="lg:col-span-2" title="Jobs posted per day" subtitle={`Daily volume across the ${PERIODS.find((item) => item.value === period)?.label.toLowerCase()}`} delay={0.1}>
           <Sparkline points={trend.length ? trend : [0, 0]} className="h-24" />
-          <div className="mt-2 flex items-center justify-between text-[11.5px] text-ink-400">
+          <div className="mt-2 flex items-center justify-between text-[11.5px] text-haze-500">
             <span className="inline-flex items-center gap-1">
               <Calendar className="h-3 w-3" aria-hidden />
               {trend.length} day window
             </span>
-            <span className="inline-flex items-center gap-1 font-semibold text-emerald-600">
+            <span className="inline-flex items-center gap-1 font-semibold text-signal-live">
               <TrendingUp className="h-3 w-3" aria-hidden />
               peak {Math.max(...trend, 0)} jobs in a day
             </span>
@@ -194,20 +194,20 @@ export function AdminReportsPage() {
         <ChartCard title="Period activity" subtitle="Beyond jobs" delay={0.16}>
           <ul className="space-y-3 text-[13.5px]">
             <li className="flex items-center justify-between">
-              <span className="text-ink-600">New worker registrations</span>
-              <span className="font-bold text-ink-900">{summary.newWorkers}</span>
+              <span className="text-haze-300">New worker registrations</span>
+              <span className="font-bold text-white">{summary.newWorkers}</span>
             </li>
             <li className="flex items-center justify-between">
-              <span className="text-ink-600">Reviews submitted</span>
-              <span className="font-bold text-ink-900">{summary.newReviews}</span>
+              <span className="text-haze-300">Reviews submitted</span>
+              <span className="font-bold text-white">{summary.newReviews}</span>
             </li>
             <li className="flex items-center justify-between">
-              <span className="text-ink-600">Jobs cancelled</span>
-              <span className="font-bold text-red-600">{summary.cancelled}</span>
+              <span className="text-haze-300">Jobs cancelled</span>
+              <span className="font-bold text-signal-alert">{summary.cancelled}</span>
             </li>
-            <li className="flex items-center justify-between border-t border-ink-100 pt-3">
-              <span className="text-ink-600">Completion rate</span>
-              <span className="font-bold text-emerald-600">
+            <li className="flex items-center justify-between border-t border-white/[0.08] pt-3">
+              <span className="text-haze-300">Completion rate</span>
+              <span className="font-bold text-signal-live">
                 {summary.total ? Math.round((summary.completed / summary.total) * 100) : 0}%
               </span>
             </li>
@@ -217,14 +217,14 @@ export function AdminReportsPage() {
 
       <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.24 }} className="mt-6">
         {rows.length ? (
-          <div className="overflow-hidden rounded-3xl border border-ink-100 bg-white shadow-soft">
-            <div className="flex items-center justify-between border-b border-ink-100 px-5 py-4">
-              <h2 className="text-[15.5px] font-bold text-ink-900">Report preview ({rows.length} jobs)</h2>
-              <span className="text-[12px] text-ink-400">Generated {formatDate(new Date().toISOString())}</span>
+          <div className="overflow-hidden rounded-3xl border border-white/[0.08] bg-white/[0.035] shadow-glass">
+            <div className="flex items-center justify-between border-b border-white/[0.08] px-5 py-4">
+              <h2 className="text-[15.5px] font-bold text-white">Report preview ({rows.length} jobs)</h2>
+              <span className="text-[12px] text-haze-500">Generated {formatDate(new Date().toISOString())}</span>
             </div>
             <div className="max-h-[480px] overflow-auto">
               <table className="w-full min-w-[760px] text-left">
-                <thead className="sticky top-0 bg-ink-50/90 text-[11.5px] font-bold uppercase tracking-wide text-ink-500 backdrop-blur">
+                <thead className="sticky top-0 bg-white/[0.04]/90 text-[11.5px] font-bold uppercase tracking-wide text-haze-400 backdrop-blur">
                   <tr>
                     <th className="px-5 py-3">Job</th>
                     <th className="px-5 py-3">Customer</th>
@@ -236,18 +236,18 @@ export function AdminReportsPage() {
                 </thead>
                 <tbody>
                   {rows.map((job) => (
-                    <tr key={job._id} className="border-t border-ink-50 hover:bg-brand-50/30">
+                    <tr key={job._id} className="border-t border-white/[0.06] hover:bg-brand-500/08">
                       <td className="px-5 py-2.5">
-                        <p className="max-w-[240px] truncate text-[13px] font-semibold text-ink-900">{job.title}</p>
-                        <p className="text-[11px] text-ink-400">{job.profession}</p>
+                        <p className="max-w-[240px] truncate text-[13px] font-semibold text-white">{job.title}</p>
+                        <p className="text-[11px] text-haze-500">{job.profession}</p>
                       </td>
-                      <td className="px-5 py-2.5 text-[12.5px] text-ink-600">{job.customerName}</td>
-                      <td className="px-5 py-2.5 text-[12.5px] text-ink-600">{job.workerName || '—'}</td>
+                      <td className="px-5 py-2.5 text-[12.5px] text-haze-300">{job.customerName}</td>
+                      <td className="px-5 py-2.5 text-[12.5px] text-haze-300">{job.workerName || '—'}</td>
                       <td className="px-5 py-2.5">
                         <StatusBadge status={job.status} animated={false} />
                       </td>
-                      <td className="px-5 py-2.5 text-[12.5px] text-ink-600">{formatDate(job.createdAt)}</td>
-                      <td className="px-5 py-2.5 text-right text-[12.5px] font-bold text-ink-900">{inr(job.budget)}</td>
+                      <td className="px-5 py-2.5 text-[12.5px] text-haze-300">{formatDate(job.createdAt)}</td>
+                      <td className="px-5 py-2.5 text-right text-[12.5px] font-bold text-white">{inr(job.budget)}</td>
                     </tr>
                   ))}
                 </tbody>

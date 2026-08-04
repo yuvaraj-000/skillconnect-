@@ -124,14 +124,14 @@ export function BookingsPage() {
                       )}
 
                       {job.status === 'completed' && job.reviewId && (
-                        <span className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-50 px-3 py-2 text-[12.5px] font-bold text-emerald-700">
-                          <Star className="h-3.5 w-3.5 fill-emerald-600" aria-hidden />
+                        <span className="inline-flex items-center gap-1.5 rounded-xl bg-signal-live/12 px-3 py-2 text-[12.5px] font-bold text-signal-live">
+                          <Star className="h-3.5 w-3.5 fill-signal-live" aria-hidden />
                           Reviewed
                         </span>
                       )}
 
                       {['open', 'requested', 'accepted'].includes(job.status) && (
-                        <Button size="sm" variant="ghost" className="text-red-600 hover:bg-red-50" onClick={() => setCancelJob(job)} leftIcon={<XCircle className="h-3.5 w-3.5" />}>
+                        <Button size="sm" variant="ghost" className="text-signal-alert hover:bg-signal-alert/12" onClick={() => setCancelJob(job)} leftIcon={<XCircle className="h-3.5 w-3.5" />}>
                           Cancel
                         </Button>
                       )}

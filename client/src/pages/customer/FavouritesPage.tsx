@@ -57,7 +57,7 @@ export function FavouritesPage() {
                 <Button
                   size="sm"
                   variant="ghost"
-                  className="absolute right-3 top-3 z-10 text-red-500 hover:bg-red-50"
+                  className="absolute right-3 top-3 z-10 text-signal-alert hover:bg-signal-alert/12"
                   onClick={() => void toggleFavourite(worker._id)}
                   leftIcon={<HeartOff className="h-3.5 w-3.5" />}
                   aria-label={`Remove ${worker.name} from favourites`}

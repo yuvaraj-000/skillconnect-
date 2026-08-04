@@ -110,7 +110,7 @@ export function FindWorkersPage() {
         }
       />
 
-      <div className="sticky top-[calc(var(--sc-nav-h)+0.25rem)] z-20 -mx-4 mb-5 bg-ink-50/80 px-4 py-3 backdrop-blur-xl sm:-mx-6 sm:px-6">
+      <div className="sticky top-[calc(var(--sc-nav-h)+0.25rem)] z-20 -mx-4 mb-5 bg-void-900/80 px-4 py-3 backdrop-blur-xl sm:-mx-6 sm:px-6">
         <div className="flex gap-2">
           <SearchBar value={query} onChange={setQuery} placeholder="Search by name, skill or area…" className="flex-1" />
           <Button
@@ -150,7 +150,7 @@ export function FindWorkersPage() {
               transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
               className="overflow-hidden"
             >
-              <div className="mt-3 rounded-3xl border border-ink-100 bg-white p-4 shadow-soft">
+              <div className="mt-3 rounded-3xl border border-white/[0.08] bg-white/[0.035] p-4 shadow-glass">
                 <div className="grid gap-3 sm:grid-cols-3">
                   <Select
                     label="Language"

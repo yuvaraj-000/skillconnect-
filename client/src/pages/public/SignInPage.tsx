@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Field'
 import { GradientBlobs, SuccessCheck } from '@/components/ui/Motion'
 import { OtpInput } from '@/components/feature/OtpInput'
-import { WorkerCharacter } from '@/components/illustrations/WorkerCharacter'
+import { Emblem } from '@/components/ui/Emblem'
 import { useAuth } from '@/context/AuthContext'
 import { useToast } from '@/context/ToastContext'
 import { useAppData } from '@/context/AppDataContext'
@@ -137,12 +137,12 @@ export function SignInPage() {
   }
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-mesh">
+    <div className="relative min-h-screen overflow-hidden bg-void-950">
       <GradientBlobs />
 
       <div className="sc-container relative flex h-[var(--sc-nav-h)] items-center justify-between">
         <Logo />
-        <Link to="/" className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-ink-500 transition hover:text-ink-900">
+        <Link to="/" className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-haze-400 transition hover:text-white">
           <ArrowLeft className="h-4 w-4" aria-hidden />
           Back home
         </Link>
@@ -156,11 +156,11 @@ export function SignInPage() {
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="hidden lg:block"
         >
-          <h1 className="text-[2.6rem] font-extrabold leading-tight tracking-tight text-ink-900">
+          <h1 className="text-[2.6rem] font-extrabold leading-tight tracking-tight text-white">
             One number. <br />
             <span className="sc-gradient-text">Both sides of the job.</span>
           </h1>
-          <p className="mt-4 max-w-md text-[16px] leading-relaxed text-ink-600">
+          <p className="mt-4 max-w-md text-[16px] leading-relaxed text-haze-300">
             SkillConnect signs you in with your mobile number — no passwords to remember, and it works the same for
             workers on feature phones.
           </p>
@@ -178,9 +178,9 @@ export function SignInPage() {
                   initial={{ opacity: 0, x: -18 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.25 + index * 0.1 }}
-                  className="flex items-center gap-3 text-[14.5px] font-medium text-ink-700"
+                  className="flex items-center gap-3 text-[14.5px] font-medium text-haze-200"
                 >
-                  <span className="grid h-9 w-9 place-items-center rounded-xl bg-white text-brand-600 shadow-soft">
+                  <span className="grid h-9 w-9 place-items-center rounded-xl bg-white/[0.035] text-brand-300 shadow-glass">
                     <Icon className="h-4 w-4" aria-hidden />
                   </span>
                   {item.text}
@@ -190,7 +190,7 @@ export function SignInPage() {
           </ul>
 
           <div className="mt-10 max-w-[220px]">
-            <WorkerCharacter />
+            <Emblem size={220} />
           </div>
         </motion.div>
 
@@ -201,7 +201,7 @@ export function SignInPage() {
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           className="mx-auto w-full max-w-md"
         >
-          <div className="overflow-hidden rounded-[2rem] border border-ink-100 bg-white/90 p-6 shadow-card backdrop-blur-xl sm:p-8">
+          <div className="overflow-hidden rounded-[2rem] border border-white/[0.08] bg-void-900/80 p-6 shadow-glass backdrop-blur-xl sm:p-8">
             <StepDots step={step} />
 
             <AnimatePresence mode="wait" initial={false}>
@@ -213,10 +213,10 @@ export function SignInPage() {
                   exit={{ opacity: 0, x: -30, filter: 'blur(6px)' }}
                   transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  <h2 className="text-2xl font-extrabold tracking-tight text-ink-900">
+                  <h2 className="text-2xl font-extrabold tracking-tight text-white">
                     {search.intent === 'start' ? 'Get started with SkillConnect' : 'Welcome back to SkillConnect'}
                   </h2>
-                  <p className="mt-1.5 text-[14.5px] leading-relaxed text-ink-500">
+                  <p className="mt-1.5 text-[14.5px] leading-relaxed text-haze-400">
                     Enter your mobile number and we will send you a one-time code.
                   </p>
 
@@ -249,21 +249,21 @@ export function SignInPage() {
                     </Button>
                   </form>
 
-                  <p className="mt-5 text-center text-[13px] leading-relaxed text-ink-400">
+                  <p className="mt-5 text-center text-[13px] leading-relaxed text-haze-500">
                     By continuing you agree to SkillConnect’s terms and privacy policy.
                   </p>
 
-                  <div className="mt-6 border-t border-ink-100 pt-5">
-                    <p className="text-center text-[13px] text-ink-500">
+                  <div className="mt-6 border-t border-white/[0.08] pt-5">
+                    <p className="text-center text-[13px] text-haze-400">
                       New worker?{' '}
-                      <Link to="/worker/register" className="font-bold text-brand-600 hover:text-brand-700">
+                      <Link to="/worker/register" className="font-bold text-brand-300 hover:text-brand-300">
                         Create a worker profile
                       </Link>
                     </p>
                     <button
                       type="button"
                       onClick={useAdminConsole}
-                      className="mx-auto mt-3 block text-[12.5px] font-semibold text-ink-400 transition hover:text-ink-700"
+                      className="mx-auto mt-3 block text-[12.5px] font-semibold text-haze-500 transition hover:text-haze-200"
                     >
                       Open the admin console (demo)
                     </button>
@@ -285,15 +285,15 @@ export function SignInPage() {
                       setStep('mobile')
                       setError('')
                     }}
-                    className="mb-4 inline-flex items-center gap-1.5 text-[13px] font-semibold text-ink-500 transition hover:text-ink-900"
+                    className="mb-4 inline-flex items-center gap-1.5 text-[13px] font-semibold text-haze-400 transition hover:text-white"
                   >
                     <ArrowLeft className="h-4 w-4" aria-hidden />
                     Change number
                   </button>
 
-                  <h2 className="text-2xl font-extrabold tracking-tight text-ink-900">Verify your number</h2>
-                  <p className="mt-1.5 text-[14.5px] text-ink-500">
-                    We sent a 6 digit code to <span className="font-bold text-ink-800">+91 {normaliseMobile(mobile)}</span>
+                  <h2 className="text-2xl font-extrabold tracking-tight text-white">Verify your number</h2>
+                  <p className="mt-1.5 text-[14.5px] text-haze-400">
+                    We sent a 6 digit code to <span className="font-bold text-haze-100">+91 {normaliseMobile(mobile)}</span>
                   </p>
 
                   <div className="mt-7">
@@ -311,7 +311,7 @@ export function SignInPage() {
                   </div>
 
                   {error && (
-                    <motion.p initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} className="mt-3 text-center text-[13px] font-medium text-red-600" role="alert">
+                    <motion.p initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} className="mt-3 text-center text-[13px] font-medium text-signal-alert" role="alert">
                       {error}
                     </motion.p>
                   )}
@@ -320,12 +320,12 @@ export function SignInPage() {
                     <motion.div
                       initial={{ opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
-                      className="mt-5 rounded-2xl border border-amber-100 bg-amber-50 px-4 py-3 text-center"
+                      className="mt-5 rounded-2xl border border-signal-warn/25 bg-signal-warn/12 px-4 py-3 text-center"
                     >
-                      <p className="text-[12px] font-bold uppercase tracking-wide text-amber-700">
+                      <p className="text-[12px] font-bold uppercase tracking-wide text-signal-warn">
                         {simulated ? 'Offline demo mode' : 'No SMS gateway connected yet'}
                       </p>
-                      <p className="mt-1 text-[13.5px] text-amber-900">
+                      <p className="mt-1 text-[13.5px] text-signal-warn">
                         Use code <span className="font-mono text-base font-extrabold tracking-[0.2em]">{devOtp}</span>
                       </p>
                     </motion.div>
@@ -337,14 +337,14 @@ export function SignInPage() {
 
                   <div className="mt-4 text-center">
                     {resendIn > 0 ? (
-                      <p className="text-[13px] text-ink-400">
-                        Resend available in <span className="font-bold text-ink-600">{resendIn}s</span>
+                      <p className="text-[13px] text-haze-500">
+                        Resend available in <span className="font-bold text-haze-300">{resendIn}s</span>
                       </p>
                     ) : (
                       <button
                         type="button"
                         onClick={() => void sendOtp(true)}
-                        className="text-[13.5px] font-bold text-brand-600 transition hover:text-brand-700"
+                        className="text-[13.5px] font-bold text-brand-300 transition hover:text-brand-300"
                       >
                         Resend OTP
                       </button>
@@ -364,8 +364,8 @@ export function SignInPage() {
                   <div className="mx-auto w-fit">
                     <SuccessCheck size={64} />
                   </div>
-                  <h2 className="mt-4 text-center text-2xl font-extrabold tracking-tight text-ink-900">Number verified</h2>
-                  <p className="mt-1.5 text-center text-[14.5px] text-ink-500">
+                  <h2 className="mt-4 text-center text-2xl font-extrabold tracking-tight text-white">Number verified</h2>
+                  <p className="mt-1.5 text-center text-[14.5px] text-haze-400">
                     {accounts.worker || accounts.customer
                       ? 'How would you like to continue?'
                       : 'You are new here — pick how you want to use SkillConnect.'}
@@ -437,21 +437,21 @@ function RoleOption({
       onClick={onClick}
       whileHover={{ y: -3 }}
       whileTap={{ scale: 0.985 }}
-      className="group flex w-full items-center gap-4 rounded-2xl border border-ink-200 bg-white p-4 text-left transition-all duration-200 hover:border-brand-300 hover:shadow-lift"
+      className="group flex w-full items-center gap-4 rounded-2xl border border-white/[0.12] bg-white/[0.035] p-4 text-left transition-all duration-200 hover:border-brand-400/50 hover:shadow-lift"
     >
-      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand-50 text-brand-600 transition-transform duration-300 group-hover:scale-110">
+      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand-500/14 text-brand-300 transition-transform duration-300 group-hover:scale-110">
         <Icon className="h-5 w-5" aria-hidden />
       </span>
       <span className="min-w-0 flex-1">
         <span className="flex items-center gap-2">
-          <span className="truncate text-[15px] font-bold text-ink-900">{title}</span>
+          <span className="truncate text-[15px] font-bold text-white">{title}</span>
         </span>
-        <span className="mt-0.5 block truncate text-[13px] text-ink-500">{description}</span>
-        <span className="mt-1.5 inline-flex rounded-full bg-ink-100 px-2 py-0.5 text-[10.5px] font-bold uppercase tracking-wide text-ink-500">
+        <span className="mt-0.5 block truncate text-[13px] text-haze-400">{description}</span>
+        <span className="mt-1.5 inline-flex rounded-full bg-white/[0.07] px-2 py-0.5 text-[10.5px] font-bold uppercase tracking-wide text-haze-400">
           {badge}
         </span>
       </span>
-      <ArrowRight className="h-4 w-4 shrink-0 text-ink-300 transition-transform group-hover:translate-x-1 group-hover:text-brand-600" aria-hidden />
+      <ArrowRight className="h-4 w-4 shrink-0 text-haze-600 transition-transform group-hover:translate-x-1 group-hover:text-brand-300" aria-hidden />
     </motion.button>
   )
 }
