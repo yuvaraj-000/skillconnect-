@@ -82,7 +82,7 @@ export function AdminAnalyticsPage() {
                 { label: 'Workers', color: '#8b5cf6' },
                 { label: 'Customers', color: '#0ea5e9' },
               ].map((legend) => (
-                <span key={legend.label} className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-ink-500">
+                <span key={legend.label} className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-haze-400">
                   <span className="h-2 w-2 rounded-full" style={{ backgroundColor: legend.color }} />
                   {legend.label}
                 </span>
@@ -99,7 +99,7 @@ export function AdminAnalyticsPage() {
           />
           <div className="mt-1 flex">
             {months.map((month) => (
-              <span key={month.key} className="flex-1 text-center text-[11px] font-semibold text-ink-400">
+              <span key={month.key} className="flex-1 text-center text-[11px] font-semibold text-haze-500">
                 {month.label}
               </span>
             ))}
@@ -115,18 +115,18 @@ export function AdminAnalyticsPage() {
             ].map((row) => (
               <div key={row.label}>
                 <div className="flex items-center justify-between text-[12.5px]">
-                  <span className="text-ink-600">{row.label}</span>
-                  <span className="font-bold text-ink-900">{row.value}%</span>
+                  <span className="text-haze-300">{row.label}</span>
+                  <span className="font-bold text-white">{row.value}%</span>
                 </div>
                 <ProgressBar className="mt-1.5" value={row.value} tone={row.tone} />
               </div>
             ))}
 
-            <div className="rounded-2xl bg-ink-50 p-4">
-              <p className="text-[11.5px] font-bold uppercase tracking-wide text-ink-400">Gross job value</p>
-              <p className="mt-1 text-2xl font-extrabold text-ink-900">{compactInr(stats.grossValue)}</p>
+            <div className="rounded-2xl bg-white/[0.04] p-4">
+              <p className="text-[11.5px] font-bold uppercase tracking-wide text-haze-500">Gross job value</p>
+              <p className="mt-1 text-2xl font-extrabold text-white">{compactInr(stats.grossValue)}</p>
               <Sparkline points={months.map((month) => month.completed + 1)} />
-              <p className="text-[11.5px] text-ink-500">Completed job value across the period</p>
+              <p className="text-[11.5px] text-haze-400">Completed job value across the period</p>
             </div>
           </div>
         </ChartCard>
@@ -134,11 +134,11 @@ export function AdminAnalyticsPage() {
         <ChartCard className="lg:col-span-2" title="Demand by profession" subtitle="Jobs posted vs completed per trade" delay={0.22}>
           <BarChart data={analytics.jobsByProfession.map((row) => ({ label: row.label, value: row.total, secondary: row.completed }))} />
           <div className="mt-3 flex gap-4">
-            <span className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-ink-500">
+            <span className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-haze-400">
               <span className="h-2 w-2 rounded-full bg-brand-500" /> Posted
             </span>
-            <span className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-ink-500">
-              <span className="h-2 w-2 rounded-full bg-emerald-400" /> Completed
+            <span className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-haze-400">
+              <span className="h-2 w-2 rounded-full bg-signal-live" /> Completed
             </span>
           </div>
         </ChartCard>
@@ -152,26 +152,26 @@ export function AdminAnalyticsPage() {
             {analytics.jobsByProfession.map((row, index) => {
               const ratio = row.workers ? row.total / row.workers : 0
               const pressure = ratio > 1.5 ? 'High demand' : ratio > 0.6 ? 'Balanced' : 'Spare capacity'
-              const tone = ratio > 1.5 ? 'text-amber-700 bg-amber-50' : ratio > 0.6 ? 'text-emerald-700 bg-emerald-50' : 'text-ink-600 bg-ink-100'
+              const tone = ratio > 1.5 ? 'text-signal-warn bg-signal-warn/12' : ratio > 0.6 ? 'text-signal-live bg-signal-live/12' : 'text-haze-300 bg-white/[0.07]'
               return (
                 <motion.div
                   key={row.label}
                   initial={{ opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.36 + index * 0.06 }}
-                  className="rounded-2xl border border-ink-100 p-4"
+                  className="rounded-2xl border border-white/[0.08] p-4"
                 >
                   <div className="flex items-center justify-between">
-                    <p className="text-[14px] font-bold text-ink-900">{row.label}</p>
+                    <p className="text-[14px] font-bold text-white">{row.label}</p>
                     <span className={`rounded-full px-2 py-0.5 text-[10.5px] font-bold ${tone}`}>{pressure}</span>
                   </div>
                   <div className="mt-3 flex items-end gap-4 text-[12.5px]">
-                    <span className="inline-flex items-center gap-1.5 text-ink-600">
+                    <span className="inline-flex items-center gap-1.5 text-haze-300">
                       <Briefcase className="h-3.5 w-3.5 text-brand-500" aria-hidden />
                       {row.total} jobs
                     </span>
-                    <span className="inline-flex items-center gap-1.5 text-ink-600">
-                      <Users className="h-3.5 w-3.5 text-violet-500" aria-hidden />
+                    <span className="inline-flex items-center gap-1.5 text-haze-300">
+                      <Users className="h-3.5 w-3.5 text-iris-400" aria-hidden />
                       {row.workers} workers
                     </span>
                   </div>
@@ -183,7 +183,7 @@ export function AdminAnalyticsPage() {
         </ChartCard>
       </div>
 
-      <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }} className="mt-6 inline-flex items-center gap-1.5 text-[12.5px] text-ink-400">
+      <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }} className="mt-6 inline-flex items-center gap-1.5 text-[12.5px] text-haze-500">
         <Activity className="h-3.5 w-3.5" aria-hidden />
         Figures come from GET /api/admin/stats and /api/admin/analytics, computed locally when the server is unreachable.
       </motion.p>

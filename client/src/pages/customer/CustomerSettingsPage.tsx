@@ -72,8 +72,8 @@ export function CustomerSettingsPage() {
           <div className="flex items-center gap-4">
             <Avatar name={user?.name ?? 'SkillConnect'} src={user?.photo} size="lg" />
             <div className="min-w-0">
-              <p className="truncate text-[15px] font-bold text-ink-900">{user?.name}</p>
-              <p className="text-[13px] text-ink-500">Customer account</p>
+              <p className="truncate text-[15px] font-bold text-white">{user?.name}</p>
+              <p className="text-[13px] text-haze-400">Customer account</p>
             </div>
           </div>
 
@@ -100,7 +100,7 @@ export function CustomerSettingsPage() {
             />
           </div>
 
-          <p className="mt-3 flex items-center gap-1.5 text-[12.5px] text-ink-400">
+          <p className="mt-3 flex items-center gap-1.5 text-[12.5px] text-haze-500">
             <MapPin className="h-3.5 w-3.5" aria-hidden />
             Your area decides which workers are matched to your jobs first.
           </p>
@@ -139,7 +139,7 @@ export function CustomerSettingsPage() {
             </Button>
             <Button
               variant="ghost"
-              className="text-red-600 hover:bg-red-50"
+              className="text-signal-alert hover:bg-signal-alert/12"
               onClick={() => toast.info('Account deletion', 'Contact support and we will remove your account within 48 hours.')}
               leftIcon={<Trash2 className="h-4 w-4" />}
             >
@@ -148,7 +148,7 @@ export function CustomerSettingsPage() {
           </div>
         </SettingsSection>
 
-        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="pb-4 text-center text-[12.5px] text-ink-400">
+        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="pb-4 text-center text-[12.5px] text-haze-500">
           SkillConnect · Preferences are stored on this device until notification delivery is connected.
         </motion.p>
       </div>

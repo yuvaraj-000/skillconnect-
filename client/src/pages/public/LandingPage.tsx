@@ -1,18 +1,15 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useRef, useState } from 'react'
 import { Link, useNavigate } from '@tanstack/react-router'
-import { motion } from 'framer-motion'
+import { motion, useScroll, useTransform } from 'framer-motion'
 import {
   ArrowRight,
+  ArrowUpRight,
   BadgeCheck,
   Bell,
   BriefcaseBusiness,
   CheckCircle2,
   ClipboardList,
-  HandshakeIcon,
-  MessageSquareText,
-  PhoneCall,
-  Quote,
-  Search,
+  Radio,
   ShieldCheck,
   Sparkles,
   Star,
@@ -20,13 +17,28 @@ import {
   Wallet,
   Zap,
 } from 'lucide-react'
-import { HeroScene } from '@/components/illustrations/HeroScene'
 import { LinkButton } from '@/components/ui/Button'
-import { CountUp, GradientBlobs, GridPattern, Reveal, Stagger, StaggerItem } from '@/components/ui/Motion'
+import { Magnetic, Marquee, Spotlight, TiltCard } from '@/components/ui/Interactive'
+import {
+  Aurora,
+  CountUp,
+  EASE,
+  GridField,
+  LineReveal,
+  Reveal,
+  ScanLine,
+  Stagger,
+  StaggerItem,
+  TextReveal,
+} from '@/components/ui/Motion'
 import { Avatar, RatingStars } from '@/components/ui/Primitives'
 import { SERVICES } from '@/lib/constants'
 import { cn } from '@/lib/utils'
+import { gsap, useGsap, useScrollTo } from '@/lib/smoothScroll'
 import { useAppData } from '@/context/AppDataContext'
+
+/* The 3D layer is the heaviest chunk in the app — never in the entry bundle. */
+const HeroScene3D = lazy(() => import('@/components/three/HeroScene3D'))
 
 export function LandingPage() {
   const navigate = useNavigate()
@@ -35,202 +47,405 @@ export function LandingPage() {
   const countFor = (profession: string) => workers.filter((worker) => worker.profession === profession).length
 
   return (
-    <div className="overflow-x-hidden">
+    <div className="sc-grain relative">
       <Hero />
-      <TrustedCategories countFor={countFor} onPick={(slug) => navigate({ to: '/services', hash: slug })} />
-      <StatsStrip workerCount={workers.length} />
-      <HowItWorks />
+      <TradeStrip countFor={countFor} onPick={(slug) => navigate({ to: '/services', hash: slug })} />
+      <NarrativeScroll />
+      <MetricsBand workerCount={workers.length} />
+      <CapabilityGrid />
       <FeaturedWorkers />
-      <FeatureGrid />
-      <Testimonials />
-      <FinalCta />
+      <VoicesSection />
+      <ClosingCta />
     </div>
   )
 }
 
-/* ---------------------------------- hero ---------------------------------- */
+/* ================================================================== hero == */
 
 function Hero() {
-  const words = ['Trusted', 'Verified', 'Nearby', 'Skilled']
-  const [index, setIndex] = useState(0)
+  const ref = useRef<HTMLElement>(null)
+  const scrollTo = useScrollTo()
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
 
-  useEffect(() => {
-    const timer = window.setInterval(() => setIndex((current) => (current + 1) % words.length), 2600)
-    return () => window.clearInterval(timer)
-  }, [words.length])
+  // Copy drifts up and dissolves as the 3D scene takes over the frame.
+  const copyY = useTransform(scrollYProgress, [0, 1], [0, -140])
+  const copyOpacity = useTransform(scrollYProgress, [0, 0.65], [1, 0])
+  const copyBlur = useTransform(scrollYProgress, [0, 0.7], ['blur(0px)', 'blur(12px)'])
 
   return (
-    <section className="relative isolate overflow-hidden bg-mesh pb-16 pt-10 sm:pb-24 sm:pt-16">
-      <GradientBlobs />
-      <GridPattern className="text-ink-900/[0.045]" />
+    <section ref={ref} className="relative isolate min-h-[100svh] overflow-hidden">
+      <Suspense fallback={null}>
+        <HeroScene3D className="pointer-events-none absolute inset-0 z-0" />
+      </Suspense>
 
-      <div className="sc-container relative grid items-center gap-12 lg:grid-cols-2 lg:gap-8">
-        <div className="text-center lg:text-left">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 rounded-full border border-brand-100 bg-white/80 px-3.5 py-1.5 text-[12.5px] font-semibold text-brand-700 shadow-soft backdrop-blur"
-          >
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+      <Aurora className="z-[1] opacity-70" />
+      <GridField className="z-[1]" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-64 bg-gradient-to-t from-void-950 via-void-950/70 to-transparent" />
+
+      <div className="sc-container relative z-10 flex min-h-[100svh] flex-col justify-center pb-28 pt-[calc(var(--sc-nav-h)+3rem)]">
+        <motion.div style={{ y: copyY, opacity: copyOpacity, filter: copyBlur }} className="max-w-3xl">
+          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.2, ease: EASE }}>
+            <span className="sc-eyebrow">
+              <span className="relative flex h-1.5 w-1.5">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-signal-live opacity-75" />
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-signal-live" />
+              </span>
+              Live network · Chennai
             </span>
-            Workers available near you right now
           </motion.div>
 
-          <h1 className="mt-5 text-[34px] font-extrabold leading-[1.08] tracking-tight text-ink-900 sm:text-5xl lg:text-[3.4rem]">
-            {/* Assistive tech reads one clean headline; the rotating stack below
-                is decorative because all four words live in the DOM at once. */}
-            <span className="sr-only">Find trusted skilled workers near you</span>
-
-            <span aria-hidden>
-              Find{' '}
-              <span className="relative inline-grid">
-                {words.map((word, wordIndex) => (
-                  <motion.span
-                    key={word}
-                    className="sc-gradient-text col-start-1 row-start-1"
-                    initial={{ opacity: 0, y: 18, filter: 'blur(8px)' }}
-                    animate={
-                      wordIndex === index
-                        ? { opacity: 1, y: 0, filter: 'blur(0px)' }
-                        : { opacity: 0, y: -18, filter: 'blur(8px)' }
-                    }
-                    transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                  >
-                    {word}
-                  </motion.span>
-                ))}
-              </span>{' '}
-              <br className="hidden sm:block" />
-              Skilled Workers Near You
-            </span>
+          <h1 className="mt-7 text-[clamp(2.75rem,7.5vw,5.75rem)]">
+            <TextReveal as="span" text="Skilled hands," className="sc-display block" delay={0.35} />
+            {/* The gradient has to sit on each word: background-clip:text does not
+                reach through the per-word clipping spans the reveal creates. */}
+            <TextReveal
+              as="span"
+              text="found in seconds."
+              className="sc-display block"
+              wordClassName="bg-brand-sheen bg-clip-text text-transparent"
+              delay={0.5}
+            />
           </h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.15 }}
-            className="mx-auto mt-5 max-w-xl text-[16px] leading-relaxed text-ink-600 lg:mx-0 sm:text-[17px]"
+            initial={{ opacity: 0, y: 20, filter: 'blur(8px)' }}
+            animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+            transition={{ duration: 1, delay: 0.9, ease: EASE }}
+            className="mt-8 max-w-xl text-[17px] leading-relaxed text-haze-300 sm:text-[19px]"
           >
-            Connect with verified local professionals for plumbing, electrical, tailoring, carpentry, painting,
-            mechanical work and more — matched by trade, distance, language and rating.
+            Plumbers, electricians, carpenters, painters, tailors and mechanics — matched by trade, distance, language
+            and rating. Reaching every worker, including the ones on a feature phone.
           </motion.p>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.28 }}
-            className="mt-8 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start"
+            transition={{ duration: 1, delay: 1.1, ease: EASE }}
+            className="mt-11 flex flex-col gap-3.5 sm:flex-row sm:items-center"
           >
-            <LinkButton to="/signin" search={{ role: 'customer' }} size="xl" rightIcon={<ArrowRight className="h-5 w-5" />}>
-              Find a Worker
+            <LinkButton to="/signin" size="xl" magnetic rightIcon={<ArrowRight className="h-[18px] w-[18px]" />}>
+              Find a worker
             </LinkButton>
-            <LinkButton to="/worker/register" size="xl" variant="outline" leftIcon={<BriefcaseBusiness className="h-5 w-5" />}>
-              Join as a Worker
+            <LinkButton
+              to="/worker/register"
+              size="xl"
+              variant="glass"
+              magnetic
+              leftIcon={<BriefcaseBusiness className="h-[18px] w-[18px]" />}
+            >
+              Join as a worker
             </LinkButton>
           </motion.div>
 
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.45 }}
-            className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 lg:justify-start"
+            transition={{ duration: 1.2, delay: 1.35 }}
+            className="mt-12 flex flex-wrap items-center gap-x-7 gap-y-4"
           >
-            <div className="flex items-center -space-x-3">
+            <div className="flex items-center -space-x-2">
               {['Ramesh Kumar', 'Anitha Selvam', 'Suresh Babu', 'Fathima Noor'].map((name) => (
                 <Avatar key={name} name={name} size="sm" circle ring />
               ))}
-              <span className="grid h-10 w-10 place-items-center rounded-full bg-ink-900 text-[11px] font-bold text-white ring-2 ring-white">
+              <span className="grid h-10 w-10 place-items-center rounded-full border border-white/15 bg-white/[0.08] text-[10.5px] font-semibold text-white backdrop-blur-xl">
                 2k+
               </span>
             </div>
-            <div className="text-left">
+            <div>
               <RatingStars value={4.8} size="sm" />
-              <p className="mt-0.5 text-[12.5px] text-ink-500">from 12,400+ completed jobs</p>
+              <p className="mt-1 text-[12.5px] text-haze-400">12,400+ jobs completed on the network</p>
             </div>
           </motion.div>
+        </motion.div>
+      </div>
+
+      <motion.button
+        type="button"
+        onClick={() => scrollTo('#narrative')}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.8, duration: 1 }}
+        style={{ opacity: copyOpacity }}
+        className="absolute bottom-9 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2.5 text-haze-500 transition-colors hover:text-white sm:flex"
+        aria-label="Scroll to how it works"
+      >
+        <span className="text-[10.5px] font-medium uppercase tracking-[0.22em]">Scroll</span>
+        <span className="relative h-11 w-[22px] rounded-full border border-white/15">
+          <motion.span
+            className="absolute left-1/2 top-2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-white"
+            animate={{ y: [0, 16, 0], opacity: [1, 0.2, 1] }}
+            transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
+          />
+        </span>
+      </motion.button>
+    </section>
+  )
+}
+
+/* ============================================================ trade strip == */
+
+function TradeStrip({ countFor, onPick }: { countFor: (profession: string) => number; onPick: (slug: string) => void }) {
+  return (
+    <section className="relative z-10 border-y border-white/[0.06] bg-void-950/60 py-10 backdrop-blur-xl">
+      <Marquee speed={44} className="items-center">
+        {SERVICES.map((service) => {
+          const Icon = service.icon
+          const count = countFor(service.profession)
+          return (
+            <button
+              key={service.profession}
+              type="button"
+              onClick={() => onPick(service.slug)}
+              className="group flex shrink-0 items-center gap-3 rounded-2xl px-5 py-2.5 transition-colors hover:bg-white/[0.04]"
+            >
+              <Icon className="h-5 w-5 shrink-0 text-haze-500 transition-colors group-hover:text-white" aria-hidden />
+              <span className="whitespace-nowrap text-[19px] font-medium tracking-tight text-haze-300 transition-colors group-hover:text-white">
+                {service.profession}
+              </span>
+              <span className="rounded-full border border-white/[0.10] px-2 py-0.5 text-[10.5px] font-medium text-haze-500">
+                {count}
+              </span>
+            </button>
+          )
+        })}
+      </Marquee>
+    </section>
+  )
+}
+
+/* ========================================================= scroll story === */
+
+const CHAPTERS = [
+  {
+    id: 'post',
+    step: '01',
+    eyebrow: 'The customer',
+    title: 'Describe the work.',
+    body: 'A title, a trade, a date. Under a minute, no account gymnastics — and your number stays hidden until someone accepts.',
+    icon: ClipboardList,
+    accent: '#5063f7',
+  },
+  {
+    id: 'match',
+    step: '02',
+    eyebrow: 'The network',
+    title: 'We rank who fits.',
+    body: 'Trade is a hard filter. Distance, availability, rating, experience and shared language decide the order — and every suggestion shows its reasoning.',
+    icon: Sparkles,
+    accent: '#7439e8',
+  },
+  {
+    id: 'alert',
+    step: '03',
+    eyebrow: 'The worker',
+    title: 'The alert lands.',
+    body: 'In the app on Android. As a plain SMS on a feature phone. Same job, same speed, no worker left outside the network.',
+    icon: Radio,
+    accent: '#a78bfa',
+  },
+  {
+    id: 'done',
+    step: '04',
+    eyebrow: 'Both sides',
+    title: 'Accepted, tracked, rated.',
+    body: 'One tap unlocks contact details. Status moves from accepted to in-progress to complete, and the rating that follows is tied to a real job.',
+    icon: CheckCircle2,
+    accent: '#38d6ff',
+  },
+]
+
+function NarrativeScroll() {
+  const [active, setActive] = useState(0)
+
+  const scope = useGsap((self) => {
+    const panels = (self.selector?.('[data-chapter]') ?? []) as HTMLElement[]
+
+    panels.forEach((panel, index) => {
+      gsap.fromTo(
+        panel,
+        { opacity: 0, y: 70, filter: 'blur(14px)' },
+        {
+          opacity: 1,
+          y: 0,
+          filter: 'blur(0px)',
+          duration: 1.1,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: panel,
+            start: 'top 78%',
+            end: 'bottom 55%',
+            toggleActions: 'play none none reverse',
+            onEnter: () => setActive(index),
+            onEnterBack: () => setActive(index),
+          },
+        },
+      )
+    })
+  })
+
+  return (
+    <section id="narrative" ref={scope as React.RefObject<HTMLElement>} className="sc-section relative scroll-mt-24 overflow-hidden">
+      <Aurora className="opacity-40" intensity={0.7} />
+
+      <div className="sc-container relative">
+        <div className="max-w-2xl">
+          <LineReveal className="sc-eyebrow">How SkillConnect works</LineReveal>
+          <TextReveal as="h2" text="Four moves from broken to fixed." className="sc-display mt-7 text-[clamp(2rem,4.6vw,3.5rem)]" />
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, scale: 0.92 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          className="animate-float-slow"
-        >
-          <HeroScene />
-        </motion.div>
+        <div className="mt-20 grid gap-16 lg:grid-cols-[1fr_minmax(0,26rem)] lg:gap-24">
+          <ol className="space-y-20 lg:space-y-28">
+            {CHAPTERS.map((chapter, index) => {
+              const Icon = chapter.icon
+              return (
+                <li key={chapter.id} data-chapter className="relative">
+                  <div className="flex items-start gap-6 sm:gap-9">
+                    <div className="relative shrink-0">
+                      <div
+                        className="grid h-14 w-14 place-items-center rounded-2xl border border-white/[0.10] bg-white/[0.04] backdrop-blur-xl sm:h-16 sm:w-16"
+                        style={{ boxShadow: `0 0 40px -12px ${chapter.accent}` }}
+                      >
+                        <Icon className="h-6 w-6" style={{ color: chapter.accent }} aria-hidden />
+                      </div>
+                      {index < CHAPTERS.length - 1 && (
+                        <span className="absolute left-1/2 top-full h-20 w-px -translate-x-1/2 bg-gradient-to-b from-white/15 to-transparent lg:h-28" />
+                      )}
+                    </div>
+
+                    <div className="min-w-0 pt-1">
+                      <div className="flex items-center gap-3">
+                        <span className="font-mono text-[11px] tracking-[0.2em] text-haze-500">{chapter.step}</span>
+                        <span className="text-[11px] uppercase tracking-[0.18em] text-haze-500">{chapter.eyebrow}</span>
+                      </div>
+                      <h3 className="mt-3 text-[clamp(1.6rem,3.4vw,2.6rem)] font-semibold tracking-cinema text-white">
+                        {chapter.title}
+                      </h3>
+                      <p className="mt-4 max-w-lg text-[16px] leading-relaxed text-haze-300">{chapter.body}</p>
+                    </div>
+                  </div>
+                </li>
+              )
+            })}
+          </ol>
+
+          <div className="hidden lg:block">
+            <div className="sticky top-32">
+              <PhoneMock active={active} />
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   )
 }
 
-/* ------------------------------- categories ------------------------------- */
+/** Device frame whose screen changes as the narrative advances. */
+function PhoneMock({ active }: { active: number }) {
+  const screens = [
+    { title: 'New job', sub: 'Kitchen sink leaking', meta: 'T. Nagar · ₹700 · Tomorrow', tone: 'brand' as const },
+    { title: 'Matching', sub: '3 workers ranked', meta: 'Trade · distance · rating', tone: 'iris' as const },
+    { title: 'SMS alert', sub: 'NEW SKILLCONNECT JOB', meta: 'REPLY 1 = ACCEPT', tone: 'mono' as const },
+    { title: 'Accepted', sub: 'Ramesh Kumar', meta: 'Arriving tomorrow, 10:00 AM', tone: 'live' as const },
+  ]
+  const screen = screens[Math.min(active, screens.length - 1)]
 
-function TrustedCategories({ countFor, onPick }: { countFor: (profession: string) => number; onPick: (slug: string) => void }) {
   return (
-    <section className="sc-container -mt-4 pb-16 sm:pb-20">
-      <Reveal>
-        <p className="mb-5 text-center text-[13px] font-bold uppercase tracking-[0.14em] text-ink-400">
-          Trusted trades on SkillConnect
-        </p>
-      </Reveal>
+    <TiltCard intensity={6} className="mx-auto w-[280px]">
+      <div className="relative rounded-[2.6rem] border border-white/[0.12] bg-void-900/80 p-3 shadow-lift backdrop-blur-2xl">
+        <div className="relative aspect-[9/19] overflow-hidden rounded-[2.1rem] border border-white/[0.06] bg-void-950">
+          <ScanLine />
+          <div className="absolute left-1/2 top-2.5 z-10 h-5 w-20 -translate-x-1/2 rounded-full bg-void-950" />
 
-      <Stagger className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6" stagger={0.07}>
-        {SERVICES.map((service) => {
-          const Icon = service.icon
-          const count = countFor(service.profession)
-          return (
-            <StaggerItem key={service.profession}>
-              <button
-                type="button"
-                onClick={() => onPick(service.slug)}
-                className="group flex w-full flex-col items-center gap-2.5 rounded-3xl border border-ink-100 bg-white p-5 shadow-soft transition-all duration-300 ease-premium hover:-translate-y-1.5 hover:border-brand-200 hover:shadow-lift"
-              >
-                <span
-                  className={cn(
-                    'grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br text-white shadow-soft transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3',
-                    service.gradient,
-                  )}
-                >
-                  <Icon className="h-6 w-6" aria-hidden />
-                </span>
-                <span className="text-[14px] font-bold text-ink-900">{service.profession}</span>
-                <span className="text-[11.5px] font-medium text-ink-400">
-                  {count > 0 ? `${count} available` : 'Coming to your area'}
-                </span>
-              </button>
-            </StaggerItem>
-          )
-        })}
-      </Stagger>
-    </section>
+          <div className="relative flex h-full flex-col p-4 pt-10">
+            <div className="flex items-center justify-between text-[9.5px] text-haze-500">
+              <span className="font-mono">9:41</span>
+              <span className="flex items-center gap-1">
+                <span className="h-1.5 w-1.5 rounded-full bg-signal-live" />
+                SkillConnect
+              </span>
+            </div>
+
+            <motion.div
+              key={screen.title}
+              initial={{ opacity: 0, y: 18, filter: 'blur(8px)' }}
+              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+              transition={{ duration: 0.6, ease: EASE }}
+              className={cn(
+                'mt-5 rounded-2xl border p-3.5',
+                screen.tone === 'mono'
+                  ? 'border-signal-live/25 bg-signal-live/[0.06] font-mono'
+                  : screen.tone === 'live'
+                    ? 'border-signal-live/25 bg-signal-live/[0.08]'
+                    : screen.tone === 'iris'
+                      ? 'border-iris-400/25 bg-iris-500/[0.10]'
+                      : 'border-brand-400/25 bg-brand-500/[0.10]',
+              )}
+            >
+              <p className="text-[9.5px] uppercase tracking-[0.16em] text-haze-400">{screen.title}</p>
+              <p className="mt-1.5 text-[13.5px] font-semibold leading-snug text-white">{screen.sub}</p>
+              <p className="mt-1 text-[11px] text-haze-400">{screen.meta}</p>
+
+              {active === 3 && (
+                <motion.div
+                  initial={{ scaleX: 0 }}
+                  animate={{ scaleX: 1 }}
+                  transition={{ duration: 1.4, ease: EASE }}
+                  className="mt-3 h-1 origin-left rounded-full bg-signal-live/70"
+                />
+              )}
+              {active === 2 && (
+                <div className="mt-3 flex gap-1.5">
+                  <span className="flex-1 rounded-lg bg-signal-live/20 py-1.5 text-center text-[9.5px] font-semibold text-signal-live">
+                    ACCEPT
+                  </span>
+                  <span className="flex-1 rounded-lg bg-white/[0.06] py-1.5 text-center text-[9.5px] font-semibold text-haze-400">
+                    REJECT
+                  </span>
+                </div>
+              )}
+            </motion.div>
+
+            <div className="mt-3 space-y-2 opacity-40">
+              {[0, 1, 2].map((row) => (
+                <div key={row} className="rounded-xl border border-white/[0.05] bg-white/[0.02] p-2.5">
+                  <div className="h-1.5 w-2/3 rounded-full bg-white/10" />
+                  <div className="mt-1.5 h-1.5 w-1/3 rounded-full bg-white/[0.06]" />
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-auto flex justify-center pb-1">
+              <span className="h-1 w-24 rounded-full bg-white/20" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </TiltCard>
   )
 }
 
-/* -------------------------------- stats strip ------------------------------ */
+/* ============================================================== metrics === */
 
-function StatsStrip({ workerCount }: { workerCount: number }) {
-  const stats = [
+function MetricsBand({ workerCount }: { workerCount: number }) {
+  const metrics = [
     { value: Math.max(workerCount, 2400), suffix: '+', label: 'Verified workers' },
     { value: 12400, suffix: '+', label: 'Jobs completed' },
-    { value: 18, suffix: ' min', label: 'Average response' },
-    { value: 4.8, decimals: 1, suffix: '★', label: 'Average rating' },
+    { value: 18, suffix: ' min', label: 'Median response' },
+    { value: 4.8, decimals: 1, suffix: '', label: 'Average rating' },
   ]
 
   return (
-    <section className="relative overflow-hidden bg-ink-900 py-12 sm:py-14">
-      <div className="pointer-events-none absolute inset-0 bg-brand-gradient opacity-25 [background-size:200%_200%] animate-gradient-pan" aria-hidden />
-      <div className="sc-noise pointer-events-none absolute inset-0 opacity-[0.06]" aria-hidden />
+    <section className="relative overflow-hidden border-y border-white/[0.06]">
+      <div className="absolute inset-0 bg-aurora opacity-60" aria-hidden />
+      <ScanLine />
 
-      <div className="sc-container relative grid grid-cols-2 gap-8 lg:grid-cols-4">
-        {stats.map((stat, index) => (
-          <Reveal key={stat.label} delay={index * 0.09} className="text-center">
-            <p className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-              <CountUp value={stat.value} decimals={stat.decimals} suffix={stat.suffix} />
+      <div className="sc-container relative grid grid-cols-2 gap-y-12 py-20 lg:grid-cols-4 lg:py-24">
+        {metrics.map((metric, index) => (
+          <Reveal key={metric.label} delay={index * 0.1} className="text-center lg:text-left">
+            <p className="text-[clamp(2.4rem,5vw,4rem)] font-semibold tracking-tightest text-white">
+              <CountUp value={metric.value} decimals={metric.decimals} suffix={metric.suffix} />
             </p>
-            <p className="mt-1.5 text-[13px] font-medium text-white/60">{stat.label}</p>
+            <p className="mt-2 text-[13px] tracking-wide text-haze-400">{metric.label}</p>
           </Reveal>
         ))}
       </div>
@@ -238,232 +453,53 @@ function StatsStrip({ workerCount }: { workerCount: number }) {
   )
 }
 
-/* ------------------------------- how it works ------------------------------ */
+/* =========================================================== capability === */
 
-const CUSTOMER_STEPS = [
-  { icon: ClipboardList, title: 'Post a job', text: 'Describe the work, pick a date and set your budget. Takes under a minute.' },
-  { icon: Sparkles, title: 'We find matching workers', text: 'SkillConnect ranks nearby workers by trade, distance, language and rating.' },
-  { icon: HandshakeIcon, title: 'A worker accepts', text: 'You are notified the moment someone confirms, with their full profile.' },
-  { icon: PhoneCall, title: 'Get connected', text: 'Call or message directly, track the job and rate the work when it is done.' },
-]
-
-const WORKER_STEPS = [
-  { icon: UserPlus, title: 'Register free', text: 'Add your trade, experience and languages. No commission to join.' },
-  { icon: Bell, title: 'Receive job alerts', text: 'Matching jobs reach you in the app — or over SMS on a feature phone.' },
-  { icon: CheckCircle2, title: 'Accept the job', text: 'Accept with one tap. The customer’s details unlock immediately.' },
-  { icon: Star, title: 'Complete & get rated', text: 'Finish the work, get paid directly, and grow your rating and profile.' },
-]
-
-function HowItWorks() {
-  const [audience, setAudience] = useState<'customer' | 'worker'>('customer')
-  const steps = audience === 'customer' ? CUSTOMER_STEPS : WORKER_STEPS
-
-  return (
-    <section id="how-it-works" className="sc-section scroll-mt-20 bg-white">
-      <div className="sc-container">
-        <Reveal className="text-center">
-          <span className="sc-chip mx-auto border-brand-100 bg-brand-50 text-brand-700">How it works</span>
-          <h2 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">
-            Four steps from “it’s broken” to <span className="sc-gradient-text">“it’s fixed”</span>
-          </h2>
-          <p className="mx-auto mt-3 max-w-xl text-[15.5px] leading-relaxed text-ink-500">
-            The same simple flow whether you are hiring or working. Switch below to see both sides.
-          </p>
-        </Reveal>
-
-        <Reveal delay={0.1} className="mt-7 flex justify-center">
-          <div className="inline-flex rounded-2xl border border-ink-100 bg-ink-50 p-1">
-            {(['customer', 'worker'] as const).map((option) => (
-              <button
-                key={option}
-                type="button"
-                onClick={() => setAudience(option)}
-                className={cn(
-                  'relative rounded-xl px-5 py-2.5 text-sm font-bold capitalize transition-colors',
-                  audience === option ? 'text-white' : 'text-ink-500 hover:text-ink-800',
-                )}
-              >
-                {audience === option && (
-                  <motion.span layoutId="sc-audience" className="absolute inset-0 rounded-xl bg-brand-gradient shadow-soft" transition={{ type: 'spring', stiffness: 380, damping: 30 }} />
-                )}
-                <span className="relative">I’m a {option}</span>
-              </button>
-            ))}
-          </div>
-        </Reveal>
-
-        <div className="relative mt-12">
-          {/* connecting line on desktop */}
-          <motion.div
-            className="absolute left-0 right-0 top-[38px] hidden h-0.5 origin-left bg-gradient-to-r from-brand-200 via-violetish-300 to-brand-200 lg:block"
-            initial={{ scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-            aria-hidden
-          />
-
-          <motion.ol key={audience} className="relative grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {steps.map((step, index) => {
-              const Icon = step.icon
-              return (
-                <motion.li
-                  key={step.title}
-                  initial={{ opacity: 0, y: 28, filter: 'blur(6px)' }}
-                  whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                  viewport={{ once: true, margin: '-10% 0px' }}
-                  transition={{ duration: 0.55, delay: index * 0.13, ease: [0.22, 1, 0.36, 1] }}
-                  className="group relative"
-                >
-                  <div className="relative z-10 mx-auto grid h-[76px] w-[76px] place-items-center rounded-3xl border border-ink-100 bg-white shadow-card transition-transform duration-300 group-hover:-translate-y-1.5 lg:mx-0">
-                    <Icon className="h-7 w-7 text-brand-600" aria-hidden />
-                    <span className="absolute -right-2 -top-2 grid h-7 w-7 place-items-center rounded-full bg-brand-gradient text-[12px] font-bold text-white shadow-soft">
-                      {index + 1}
-                    </span>
-                  </div>
-                  <div className="mt-5 text-center lg:text-left">
-                    <h3 className="text-[16.5px] font-bold text-ink-900">{step.title}</h3>
-                    <p className="mt-1.5 text-[14px] leading-relaxed text-ink-500">{step.text}</p>
-                  </div>
-                </motion.li>
-              )
-            })}
-          </motion.ol>
-        </div>
-
-        <Reveal delay={0.2} className="mt-12 text-center">
-          <LinkButton
-            to={audience === 'customer' ? '/signin' : '/worker/register'}
-            size="lg"
-            rightIcon={<ArrowRight className="h-4 w-4" />}
-          >
-            {audience === 'customer' ? 'Post your first job' : 'Create your worker profile'}
-          </LinkButton>
-        </Reveal>
-      </div>
-    </section>
-  )
-}
-
-/* ----------------------------- featured workers ---------------------------- */
-
-function FeaturedWorkers() {
-  const { workers, loading } = useAppData()
-  const featured = [...workers].sort((a, b) => b.rating - a.rating).slice(0, 4)
-
-  return (
-    <section className="sc-section bg-ink-50/70">
-      <div className="sc-container">
-        <Reveal className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <span className="sc-chip border-brand-100 bg-brand-50 text-brand-700">Top rated this week</span>
-            <h2 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">Workers people keep re-hiring</h2>
-            <p className="mt-2 max-w-lg text-[15.5px] text-ink-500">
-              Every profile carries real completed jobs, verified ID and reviews from customers in the same area.
-            </p>
-          </div>
-          <LinkButton to="/services" variant="outline" rightIcon={<ArrowRight className="h-4 w-4" />}>
-            Browse all
-          </LinkButton>
-        </Reveal>
-
-        <Stagger className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" stagger={0.09}>
-          {(loading ? [] : featured).map((worker) => (
-            <StaggerItem key={worker._id}>
-              <Link to="/signin" className="block h-full">
-                <motion.div
-                  whileHover={{ y: -6 }}
-                  transition={{ type: 'spring', stiffness: 320, damping: 24 }}
-                  className="flex h-full flex-col items-center rounded-3xl border border-ink-100 bg-white p-6 text-center shadow-soft transition-shadow hover:shadow-lift"
-                >
-                  <Avatar name={worker.name} size="xl" online={worker.available} verified={worker.verified} />
-                  <h3 className="mt-4 text-[15.5px] font-bold text-ink-900">{worker.name}</h3>
-                  <p className="text-[13px] font-semibold text-brand-600">{worker.profession}</p>
-                  <div className="mt-2">
-                    <RatingStars value={worker.rating} count={worker.ratingCount} size="sm" />
-                  </div>
-                  <p className="mt-3 line-clamp-2 text-[13px] leading-relaxed text-ink-500">{worker.about}</p>
-                  <p className="mt-4 w-full border-t border-ink-100 pt-3 text-[12.5px] font-semibold text-ink-600">
-                    {worker.completedJobs} jobs · {worker.experience}
-                  </p>
-                </motion.div>
-              </Link>
-            </StaggerItem>
-          ))}
-
-          {loading &&
-            Array.from({ length: 4 }).map((_, index) => (
-              <div key={index} className="h-[300px] animate-pulse rounded-3xl border border-ink-100 bg-white" />
-            ))}
-        </Stagger>
-      </div>
-    </section>
-  )
-}
-
-/* ------------------------------- feature grid ------------------------------ */
-
-const FEATURES = [
+const CAPABILITIES = [
   {
-    icon: ShieldCheck,
-    title: 'Verified before they knock',
-    text: 'ID and trade checks on every worker badge. You see the same profile the platform sees.',
+    icon: Radio,
+    title: 'Reaches feature phones',
+    body: 'Roughly a third of the workers we onboard have no smartphone. Job alerts go out as SMS, and they accept with a call.',
+    span: 'lg:col-span-2',
   },
-  {
-    icon: MessageSquareText,
-    title: 'Works on feature phones',
-    text: 'Workers without smartphones get jobs over SMS and reply with a call — no app required.',
-  },
-  {
-    icon: Zap,
-    title: 'Matched in seconds',
-    text: 'Trade, distance, language, availability and rating are scored together, not guessed.',
-  },
-  {
-    icon: Wallet,
-    title: 'No hidden commission',
-    text: 'Agree the price up front. SkillConnect never takes a cut out of a worker’s payment.',
-  },
+  { icon: ShieldCheck, title: 'Verified before they knock', body: 'ID and trade checks behind every badge.' },
+  { icon: Zap, title: 'Matched in seconds', body: 'Six signals scored together — never a black box.' },
+  { icon: Wallet, title: 'Zero commission', body: 'The price you agree is the price the worker keeps.' },
   {
     icon: BadgeCheck,
-    title: 'Real reviews only',
-    text: 'A review can only be left against a job that was actually completed on the platform.',
-  },
-  {
-    icon: Search,
-    title: 'Transparent matching',
-    text: 'Every suggestion explains itself — “2.1 km away”, “speaks Tamil”, “4.9 rating”.',
+    title: 'Reviews tied to real jobs',
+    body: 'A rating can only be left against work actually completed on the platform — which is what makes the numbers mean anything.',
+    span: 'lg:col-span-2',
   },
 ]
 
-function FeatureGrid() {
+function CapabilityGrid() {
   return (
-    <section className="sc-section bg-white">
+    <section className="sc-section relative">
       <div className="sc-container">
-        <Reveal className="mx-auto max-w-2xl text-center">
-          <span className="sc-chip mx-auto border-brand-100 bg-brand-50 text-brand-700">Why SkillConnect</span>
-          <h2 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">Built around how local work actually happens</h2>
-          <p className="mt-3 text-[15.5px] leading-relaxed text-ink-500">
-            Not a directory. A working system for finding, booking, tracking and rating skilled trades.
-          </p>
-        </Reveal>
+        <div className="max-w-2xl">
+          <LineReveal className="sc-eyebrow">Why it works</LineReveal>
+          <TextReveal
+            as="h2"
+            text="Built around how local work actually happens."
+            className="sc-display mt-7 text-[clamp(2rem,4.6vw,3.5rem)]"
+          />
+        </div>
 
-        <Stagger className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" stagger={0.08}>
-          {FEATURES.map((feature) => {
-            const Icon = feature.icon
+        <Stagger className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" stagger={0.08}>
+          {CAPABILITIES.map((capability) => {
+            const Icon = capability.icon
             return (
-              <StaggerItem key={feature.title}>
-                <motion.div
-                  whileHover={{ y: -5 }}
-                  transition={{ type: 'spring', stiffness: 320, damping: 24 }}
-                  className="group h-full rounded-3xl border border-ink-100 bg-white p-6 shadow-soft transition-shadow hover:shadow-lift"
-                >
-                  <span className="grid h-12 w-12 place-items-center rounded-2xl bg-brand-50 text-brand-600 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3">
-                    <Icon className="h-5 w-5" aria-hidden />
-                  </span>
-                  <h3 className="mt-4 text-[16.5px] font-bold text-ink-900">{feature.title}</h3>
-                  <p className="mt-2 text-[14px] leading-relaxed text-ink-500">{feature.text}</p>
-                </motion.div>
+              <StaggerItem key={capability.title} className={capability.span}>
+                <Spotlight className="sc-glass sc-glass-hover h-full rounded-3xl">
+                  <div className="relative flex h-full flex-col p-7">
+                    <span className="grid h-12 w-12 place-items-center rounded-2xl border border-white/[0.10] bg-white/[0.05]">
+                      <Icon className="h-5 w-5 text-brand-300" aria-hidden />
+                    </span>
+                    <h3 className="mt-6 text-[19px] font-semibold tracking-cinema text-white">{capability.title}</h3>
+                    <p className="mt-2.5 text-[14.5px] leading-relaxed text-haze-400">{capability.body}</p>
+                  </div>
+                </Spotlight>
               </StaggerItem>
             )
           })}
@@ -473,58 +509,115 @@ function FeatureGrid() {
   )
 }
 
-/* ------------------------------- testimonials ------------------------------ */
+/* ============================================================= featured === */
 
-const TESTIMONIALS = [
+function FeaturedWorkers() {
+  const { workers, loading } = useAppData()
+  const featured = [...workers].sort((a, b) => b.rating - a.rating).slice(0, 4)
+
+  return (
+    <section className="sc-section relative border-t border-white/[0.06]">
+      <div className="sc-container">
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <div className="max-w-xl">
+            <LineReveal className="sc-eyebrow">Top rated this week</LineReveal>
+            <TextReveal as="h2" text="The people behind the network." className="sc-display mt-7 text-[clamp(2rem,4.6vw,3.5rem)]" />
+          </div>
+          <Magnetic>
+            <Link
+              to="/services"
+              className="group inline-flex items-center gap-2 rounded-2xl border border-white/[0.12] px-5 py-3 text-[14px] font-medium text-haze-200 transition-colors hover:border-white/25 hover:text-white"
+            >
+              Browse all trades
+              <ArrowUpRight
+                className="h-4 w-4 transition-transform duration-500 ease-cinema group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                aria-hidden
+              />
+            </Link>
+          </Magnetic>
+        </div>
+
+        <Stagger className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" stagger={0.09}>
+          {(loading ? [] : featured).map((worker) => (
+            <StaggerItem key={worker._id}>
+              <Link to="/signin" className="group block h-full">
+                <TiltCard intensity={7} className="h-full">
+                  <div className="sc-glass sc-glass-hover flex h-full flex-col items-center p-7 text-center">
+                    <Avatar name={worker.name} size="xl" circle online={worker.available} verified={worker.verified} />
+                    <h3 className="mt-5 text-[16px] font-semibold text-white">{worker.name}</h3>
+                    <p className="mt-1 text-[13px] text-brand-300">{worker.profession}</p>
+                    <div className="mt-3">
+                      <RatingStars value={worker.rating} count={worker.ratingCount} size="sm" />
+                    </div>
+                    <p className="mt-4 line-clamp-2 text-[13px] leading-relaxed text-haze-400">{worker.about}</p>
+                    <p className="mt-5 w-full border-t border-white/[0.07] pt-4 text-[12px] text-haze-500">
+                      {worker.completedJobs} jobs · {worker.experience}
+                    </p>
+                  </div>
+                </TiltCard>
+              </Link>
+            </StaggerItem>
+          ))}
+
+          {loading && Array.from({ length: 4 }).map((_, index) => <div key={index} className="sc-skeleton h-[340px] rounded-3xl" />)}
+        </Stagger>
+      </div>
+    </section>
+  )
+}
+
+/* =============================================================== voices === */
+
+const VOICES = [
   {
     quote:
-      'I posted a leaking sink at 9pm and had a plumber confirmed for 10am the next morning. He arrived on time and the app already had his rating and past jobs.',
+      'Posted a leaking sink at 9pm and had a plumber confirmed for 10am. His rating and past jobs were right there before I said yes.',
     name: 'Priya Raghavan',
     role: 'Customer · T. Nagar',
   },
   {
-    quote:
-      'I do not use a smartphone. SkillConnect sends me the job by SMS and I call back to accept. I get four to five jobs a week now.',
+    quote: 'I do not use a smartphone. The job comes to me as a message, I call back to accept. Four or five jobs a week now.',
     name: 'Murugan S',
     role: 'Mechanic · Guindy',
   },
   {
-    quote:
-      'The matching actually explains why a worker was suggested. Seeing “speaks Tamil, 1.2 km away, 4.9 stars” made the decision easy.',
+    quote: 'It tells you why a worker was suggested. Seeing “speaks Tamil, 1.2 km away, 4.9 stars” made the decision obvious.',
     name: 'Arun Viswanathan',
     role: 'Customer · Adyar',
   },
 ]
 
-function Testimonials() {
+function VoicesSection() {
   return (
-    <section className="sc-section bg-ink-50/70">
-      <div className="sc-container">
-        <Reveal className="text-center">
-          <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Both sides of the job</h2>
-          <p className="mx-auto mt-3 max-w-lg text-[15.5px] text-ink-500">
-            SkillConnect only works if it works for the worker too.
-          </p>
-        </Reveal>
+    <section className="sc-section relative overflow-hidden border-t border-white/[0.06]">
+      <Aurora className="opacity-30" intensity={0.6} />
 
-        <Stagger className="mt-10 grid gap-5 lg:grid-cols-3" stagger={0.1}>
-          {TESTIMONIALS.map((testimonial) => (
-            <StaggerItem key={testimonial.name}>
-              <motion.figure
-                whileHover={{ y: -5 }}
-                className="relative h-full overflow-hidden rounded-3xl border border-ink-100 bg-white p-6 shadow-soft transition-shadow hover:shadow-lift"
-              >
-                <Quote className="absolute -right-3 -top-3 h-20 w-20 text-ink-50" aria-hidden />
-                <RatingStars value={5} size="sm" showValue={false} />
-                <blockquote className="relative mt-4 text-[14.5px] leading-relaxed text-ink-700">“{testimonial.quote}”</blockquote>
-                <figcaption className="mt-5 flex items-center gap-3 border-t border-ink-100 pt-4">
-                  <Avatar name={testimonial.name} size="sm" />
-                  <span>
-                    <span className="block text-[14px] font-bold text-ink-900">{testimonial.name}</span>
-                    <span className="block text-[12px] text-ink-500">{testimonial.role}</span>
-                  </span>
-                </figcaption>
-              </motion.figure>
+      <div className="sc-container relative">
+        <div className="max-w-xl">
+          <LineReveal className="sc-eyebrow">From both sides</LineReveal>
+          <TextReveal
+            as="h2"
+            text="It only works if it works for the worker."
+            className="sc-display mt-7 text-[clamp(2rem,4.6vw,3.5rem)]"
+          />
+        </div>
+
+        <Stagger className="mt-14 grid gap-4 lg:grid-cols-3" stagger={0.1}>
+          {VOICES.map((voice) => (
+            <StaggerItem key={voice.name}>
+              <TiltCard intensity={5} className="h-full">
+                <figure className="sc-glass sc-glass-hover flex h-full flex-col p-7">
+                  <RatingStars value={5} size="sm" showValue={false} />
+                  <blockquote className="mt-5 flex-1 text-[15.5px] leading-relaxed text-haze-200">“{voice.quote}”</blockquote>
+                  <figcaption className="mt-7 flex items-center gap-3 border-t border-white/[0.07] pt-5">
+                    <Avatar name={voice.name} size="sm" circle />
+                    <span>
+                      <span className="block text-[14px] font-medium text-white">{voice.name}</span>
+                      <span className="block text-[12px] text-haze-500">{voice.role}</span>
+                    </span>
+                  </figcaption>
+                </figure>
+              </TiltCard>
             </StaggerItem>
           ))}
         </Stagger>
@@ -533,46 +626,49 @@ function Testimonials() {
   )
 }
 
-/* --------------------------------- final CTA ------------------------------- */
+/* ================================================================== cta === */
 
-function FinalCta() {
+function ClosingCta() {
   return (
-    <section className="sc-container pb-20 pt-4 sm:pb-28">
+    <section className="relative overflow-hidden px-5 pb-28 pt-8 sm:px-8 lg:px-12">
       <Reveal>
-        <div className="relative overflow-hidden rounded-[2.5rem] bg-ink-900 px-6 py-14 text-center shadow-2xl sm:px-14 sm:py-20">
-          <div className="pointer-events-none absolute inset-0 bg-brand-gradient opacity-30 [background-size:200%_200%] animate-gradient-pan" aria-hidden />
-          <GridPattern className="text-white/[0.07]" />
-
-          <motion.div
-            className="pointer-events-none absolute -left-10 top-8 h-40 w-40 rounded-full bg-white/10 blur-2xl"
-            animate={{ x: [0, 40, 0], y: [0, 22, 0] }}
-            transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
-            aria-hidden
-          />
+        <div className="relative mx-auto max-w-[1400px] overflow-hidden rounded-[2.5rem] border border-white/[0.10] bg-void-900/60 px-6 py-20 text-center backdrop-blur-2xl sm:px-16 sm:py-24">
+          <div className="absolute inset-0 bg-aurora opacity-80" aria-hidden />
+          <GridField />
+          <ScanLine />
 
           <div className="relative">
-            <h2 className="text-3xl font-extrabold tracking-tight text-white sm:text-[2.6rem]">
-              Get it fixed this week.
-            </h2>
-            <p className="mx-auto mt-4 max-w-xl text-[16px] leading-relaxed text-white/70">
+            <TextReveal as="h2" text="Get it fixed this week." className="sc-display mx-auto text-[clamp(2.2rem,6vw,4.5rem)]" />
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 1, delay: 0.3, ease: EASE }}
+              className="mx-auto mt-7 max-w-xl text-[16.5px] leading-relaxed text-haze-300"
+            >
               Post a job in under a minute, or join 2,000+ workers already getting matched with paying customers nearby.
-            </p>
+            </motion.p>
 
-            <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-              <LinkButton to="/signin" size="xl" variant="secondary" className="bg-white !text-ink-900 hover:bg-white/90" rightIcon={<ArrowRight className="h-5 w-5" />}>
-                Find a Worker
+            <div className="mt-11 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
+              <LinkButton to="/signin" size="xl" variant="secondary" magnetic rightIcon={<ArrowRight className="h-[18px] w-[18px]" />}>
+                Find a worker
               </LinkButton>
-              <LinkButton
-                to="/worker/register"
-                size="xl"
-                variant="outline"
-                className="border-white/25 bg-white/5 !text-white hover:border-white/50 hover:bg-white/10 hover:!text-white"
-              >
-                Join as a Worker
+              <LinkButton to="/worker/register" size="xl" variant="glass" magnetic leftIcon={<UserPlus className="h-[18px] w-[18px]" />}>
+                Join as a worker
               </LinkButton>
             </div>
 
-            <p className="mt-6 text-[13px] text-white/50">Free to join · No commission · Works on any phone</p>
+            <div className="mt-10 flex flex-wrap items-center justify-center gap-x-7 gap-y-2 text-[12.5px] text-haze-500">
+              <span className="inline-flex items-center gap-1.5">
+                <Star className="h-3.5 w-3.5" aria-hidden /> Free to join
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Wallet className="h-3.5 w-3.5" aria-hidden /> No commission
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Bell className="h-3.5 w-3.5" aria-hidden /> Works on any phone
+              </span>
+            </div>
           </div>
         </div>
       </Reveal>

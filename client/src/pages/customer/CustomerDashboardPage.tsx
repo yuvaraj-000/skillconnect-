@@ -115,13 +115,13 @@ export function CustomerDashboardPage() {
             exit={{ opacity: 0, y: -12, height: 0 }}
             className="mb-5 overflow-hidden"
           >
-            <div className="flex flex-col items-start gap-3 rounded-3xl border border-amber-200 bg-gradient-to-r from-amber-50 to-white p-5 sm:flex-row sm:items-center">
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-amber-100 text-amber-600">
+            <div className="flex flex-col items-start gap-3 rounded-3xl border border-signal-warn/30 bg-gradient-to-r from-amber-50 to-white p-5 sm:flex-row sm:items-center">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-signal-warn/20 text-signal-warn">
                 <Star className="h-5 w-5" aria-hidden />
               </span>
               <div className="min-w-0 flex-1">
-                <p className="text-[15px] font-bold text-ink-900">How did {awaitingReview.workerName} do?</p>
-                <p className="mt-0.5 truncate text-[13.5px] text-ink-500">
+                <p className="text-[15px] font-bold text-white">How did {awaitingReview.workerName} do?</p>
+                <p className="mt-0.5 truncate text-[13.5px] text-haze-400">
                   “{awaitingReview.title}” was completed {formatDayLabel(awaitingReview.completedAt)}.
                 </p>
               </div>
@@ -155,7 +155,7 @@ export function CustomerDashboardPage() {
           {[
             { to: '/customer/post-job', icon: PlusCircle, title: 'Post a Job', text: 'Describe the work in a minute', tone: 'from-brand-500 to-violetish-600' },
             { to: '/customer/find-workers', icon: Search, title: 'Find Workers', text: 'Browse verified trades nearby', tone: 'from-sky-500 to-blue-600' },
-            { to: '/customer/bookings', icon: CalendarCheck, title: 'My Bookings', text: 'Track every job you booked', tone: 'from-emerald-500 to-teal-600' },
+            { to: '/customer/bookings', icon: CalendarCheck, title: 'My Bookings', text: 'Track every job you booked', tone: 'from-signal-live to-teal-500' },
           ].map((action, index) => {
             const Icon = action.icon
             return (
@@ -169,16 +169,16 @@ export function CustomerDashboardPage() {
                   <motion.div
                     whileHover={{ y: -5 }}
                     transition={{ type: 'spring', stiffness: 320, damping: 24 }}
-                    className="group flex items-center gap-3.5 rounded-3xl border border-ink-100 bg-white p-4 shadow-soft transition-shadow hover:shadow-lift"
+                    className="group flex items-center gap-3.5 rounded-3xl border border-white/[0.08] bg-white/[0.035] p-4 shadow-glass transition-shadow hover:shadow-lift"
                   >
-                    <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br ${action.tone} text-white shadow-soft transition-transform duration-300 group-hover:scale-110`}>
+                    <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br ${action.tone} text-white shadow-glass transition-transform duration-300 group-hover:scale-110`}>
                       <Icon className="h-5 w-5" aria-hidden />
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block text-[14.5px] font-bold text-ink-900">{action.title}</span>
-                      <span className="block truncate text-[12.5px] text-ink-500">{action.text}</span>
+                      <span className="block text-[14.5px] font-bold text-white">{action.title}</span>
+                      <span className="block truncate text-[12.5px] text-haze-400">{action.text}</span>
                     </span>
-                    <ArrowRight className="h-4 w-4 shrink-0 text-ink-300 transition-transform group-hover:translate-x-1 group-hover:text-brand-600" aria-hidden />
+                    <ArrowRight className="h-4 w-4 shrink-0 text-haze-600 transition-transform group-hover:translate-x-1 group-hover:text-brand-300" aria-hidden />
                   </motion.div>
                 </Link>
               </motion.div>
@@ -195,7 +195,7 @@ export function CustomerDashboardPage() {
             title="Recommended workers"
             subtitle={user?.location ? `Available around ${areaOf(user.location)}` : 'Top rated and available now'}
             action={
-              <Link to="/customer/find-workers" className="inline-flex items-center gap-1 text-[13px] font-bold text-brand-600 hover:text-brand-700">
+              <Link to="/customer/find-workers" className="inline-flex items-center gap-1 text-[13px] font-bold text-brand-300 hover:text-brand-300">
                 View all
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden />
               </Link>
@@ -241,7 +241,7 @@ export function CustomerDashboardPage() {
               icon={BellRing}
               title="Notifications"
               action={
-                <Link to="/notifications" className="text-[13px] font-bold text-brand-600 hover:text-brand-700">
+                <Link to="/notifications" className="text-[13px] font-bold text-brand-300 hover:text-brand-300">
                   See all
                 </Link>
               }
@@ -256,10 +256,10 @@ export function CustomerDashboardPage() {
                   ))}
                 </AnimatePresence>
               ) : (
-                <div className="rounded-2xl border border-dashed border-ink-200 bg-ink-50/60 p-6 text-center">
-                  <BellRing className="mx-auto h-6 w-6 text-ink-300" aria-hidden />
-                  <p className="mt-2 text-[13.5px] font-semibold text-ink-700">You are all caught up</p>
-                  <p className="mt-0.5 text-[12.5px] text-ink-400">Job updates will appear here.</p>
+                <div className="rounded-2xl border border-dashed border-white/[0.12] bg-white/[0.03] p-6 text-center">
+                  <BellRing className="mx-auto h-6 w-6 text-haze-600" aria-hidden />
+                  <p className="mt-2 text-[13.5px] font-semibold text-haze-200">You are all caught up</p>
+                  <p className="mt-0.5 text-[12.5px] text-haze-500">Job updates will appear here.</p>
                 </div>
               )}
             </div>
@@ -267,9 +267,9 @@ export function CustomerDashboardPage() {
 
           <section>
             <SectionHeading icon={Heart} title="Saved workers" />
-            <div className="mt-4 rounded-3xl border border-ink-100 bg-white p-5 shadow-soft">
-              <p className="text-3xl font-extrabold text-ink-900">{favourites.length}</p>
-              <p className="mt-1 text-[13px] text-ink-500">workers saved to your favourites</p>
+            <div className="mt-4 rounded-3xl border border-white/[0.08] bg-white/[0.035] p-5 shadow-glass">
+              <p className="text-3xl font-extrabold text-white">{favourites.length}</p>
+              <p className="mt-1 text-[13px] text-haze-400">workers saved to your favourites</p>
               <LinkButton to="/customer/favourites" variant="soft" size="sm" fullWidth className="mt-4">
                 Open favourites
               </LinkButton>
@@ -284,7 +284,7 @@ export function CustomerDashboardPage() {
           icon={BriefcaseBusiness}
           title="Recent jobs"
           action={
-            <Link to="/customer/bookings" className="inline-flex items-center gap-1 text-[13px] font-bold text-brand-600 hover:text-brand-700">
+            <Link to="/customer/bookings" className="inline-flex items-center gap-1 text-[13px] font-bold text-brand-300 hover:text-brand-300">
               All bookings
               <ArrowRight className="h-3.5 w-3.5" aria-hidden />
             </Link>
@@ -296,10 +296,10 @@ export function CustomerDashboardPage() {
         ) : recentJobs.length ? (
           <>
             {/* table on desktop, cards on mobile */}
-            <div className="mt-4 hidden overflow-hidden rounded-3xl border border-ink-100 bg-white shadow-soft lg:block">
+            <div className="mt-4 hidden overflow-hidden rounded-3xl border border-white/[0.08] bg-white/[0.035] shadow-glass lg:block">
               <table className="w-full text-left">
-                <thead className="border-b border-ink-100 bg-ink-50/60">
-                  <tr className="text-[12px] font-bold uppercase tracking-wide text-ink-500">
+                <thead className="border-b border-white/[0.08] bg-white/[0.03]">
+                  <tr className="text-[12px] font-bold uppercase tracking-wide text-haze-400">
                     <th className="px-5 py-3">Job</th>
                     <th className="px-5 py-3">Worker</th>
                     <th className="px-5 py-3">Status</th>
@@ -314,20 +314,20 @@ export function CustomerDashboardPage() {
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: index * 0.07 }}
-                      className="border-b border-ink-50 transition-colors last:border-0 hover:bg-brand-50/30"
+                      className="border-b border-white/[0.06] transition-colors last:border-0 hover:bg-brand-500/08"
                     >
                       <td className="px-5 py-3.5">
-                        <Link to="/jobs/$jobId" params={{ jobId: job._id }} className="block max-w-[280px] truncate text-[14px] font-bold text-ink-900 hover:text-brand-700">
+                        <Link to="/jobs/$jobId" params={{ jobId: job._id }} className="block max-w-[280px] truncate text-[14px] font-bold text-white hover:text-brand-300">
                           {job.title}
                         </Link>
-                        <span className="text-[12px] text-ink-400">{job.profession}</span>
+                        <span className="text-[12px] text-haze-500">{job.profession}</span>
                       </td>
-                      <td className="px-5 py-3.5 text-[13.5px] text-ink-600">{job.workerName || '—'}</td>
+                      <td className="px-5 py-3.5 text-[13.5px] text-haze-300">{job.workerName || '—'}</td>
                       <td className="px-5 py-3.5">
                         <StatusBadge status={job.status} animated={false} />
                       </td>
-                      <td className="px-5 py-3.5 text-[13.5px] text-ink-600">{formatDayLabel(job.preferredDate)}</td>
-                      <td className="px-5 py-3.5 text-right text-[13.5px] font-bold text-ink-900">{inr(job.budget)}</td>
+                      <td className="px-5 py-3.5 text-[13.5px] text-haze-300">{formatDayLabel(job.preferredDate)}</td>
+                      <td className="px-5 py-3.5 text-right text-[13.5px] font-bold text-white">{inr(job.budget)}</td>
                     </motion.tr>
                   ))}
                 </tbody>
@@ -387,12 +387,12 @@ export function SectionHeading({
   return (
     <div className="flex items-end justify-between gap-3">
       <div className="flex items-center gap-2.5">
-        <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand-50 text-brand-600">
+        <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand-500/14 text-brand-300">
           <Icon className="h-4 w-4" aria-hidden />
         </span>
         <div>
-          <h2 className="text-[17px] font-bold tracking-tight text-ink-900">{title}</h2>
-          {subtitle && <p className="text-[12.5px] text-ink-500">{subtitle}</p>}
+          <h2 className="text-[17px] font-bold tracking-tight text-white">{title}</h2>
+          {subtitle && <p className="text-[12.5px] text-haze-400">{subtitle}</p>}
         </div>
       </div>
       {action}

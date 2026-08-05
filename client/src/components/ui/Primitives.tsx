@@ -7,13 +7,24 @@ import type { JobStatus } from '@/types'
 
 /* ---------------------------------- avatar ---------------------------------- */
 
+/* Size and radius are kept apart: emitting both `rounded-xl` and `rounded-full`
+   leaves the winner to stylesheet order rather than intent. */
 const AVATAR_SIZES = {
-  xs: 'h-8 w-8 text-[11px] rounded-lg',
-  sm: 'h-10 w-10 text-xs rounded-xl',
-  md: 'h-12 w-12 text-sm rounded-2xl',
-  lg: 'h-16 w-16 text-lg rounded-2xl',
-  xl: 'h-24 w-24 text-2xl rounded-3xl',
-  '2xl': 'h-32 w-32 text-4xl rounded-[2rem]',
+  xs: 'h-8 w-8 text-[11px]',
+  sm: 'h-10 w-10 text-xs',
+  md: 'h-12 w-12 text-sm',
+  lg: 'h-16 w-16 text-lg',
+  xl: 'h-24 w-24 text-2xl',
+  '2xl': 'h-32 w-32 text-4xl',
+}
+
+const AVATAR_RADII = {
+  xs: 'rounded-lg',
+  sm: 'rounded-xl',
+  md: 'rounded-2xl',
+  lg: 'rounded-2xl',
+  xl: 'rounded-3xl',
+  '2xl': 'rounded-[2rem]',
 }
 
 export function Avatar({
@@ -36,19 +47,19 @@ export function Avatar({
   /** Circular presentation — used for overlapping "stacked" avatar groups. */
   circle?: boolean
 }) {
-  const shape = cn(AVATAR_SIZES[size], circle && 'rounded-full')
+  const shape = cn(AVATAR_SIZES[size], circle ? 'rounded-full' : AVATAR_RADII[size])
 
   return (
     <div className={cn('relative shrink-0', className)}>
       {src ? (
-        <img src={src} alt={name} loading="lazy" className={cn('object-cover', shape, ring && 'ring-2 ring-white')} />
+        <img src={src} alt={name} loading="lazy" className={cn('object-cover', shape, ring && 'ring-2 ring-void-900')} />
       ) : (
         <div
           className={cn(
-            'grid place-items-center bg-gradient-to-br font-bold text-white shadow-soft',
+            'grid place-items-center bg-gradient-to-br font-bold text-white shadow-glass',
             avatarGradient(name),
             shape,
-            ring && 'ring-2 ring-white',
+            ring && 'ring-2 ring-void-900',
           )}
           aria-hidden
         >
@@ -59,19 +70,19 @@ export function Avatar({
       {online !== undefined && (
         <span
           className={cn(
-            'absolute -bottom-0.5 -right-0.5 block rounded-full border-2 border-white',
+            'absolute -bottom-0.5 -right-0.5 block rounded-full ring-2 ring-void-950',
             size === 'xs' || size === 'sm' ? 'h-3 w-3' : 'h-3.5 w-3.5',
-            online ? 'bg-emerald-500' : 'bg-ink-300',
+            online ? 'bg-signal-live' : 'bg-haze-600',
           )}
           title={online ? 'Available now' : 'Currently busy'}
         >
-          {online && <span className="absolute inset-0 animate-ping rounded-full bg-emerald-400 opacity-70" />}
+          {online && <span className="absolute inset-0 animate-ping rounded-full bg-signal-live opacity-70" />}
         </span>
       )}
 
       {verified && (
-        <span className="absolute -right-1 -top-1 grid h-5 w-5 place-items-center rounded-full bg-white shadow-soft" title="Verified worker">
-          <BadgeCheck className="h-4 w-4 text-brand-600" aria-hidden />
+        <span className="absolute -right-1 -top-1 grid h-5 w-5 place-items-center rounded-full bg-void-900 ring-1 ring-white/10" title="Verified worker">
+          <BadgeCheck className="h-4 w-4 text-brand-300" aria-hidden />
         </span>
       )}
     </div>
@@ -158,7 +169,7 @@ export function RatingStars({
               className={cn(interactive && 'cursor-pointer rounded p-0.5')}
             >
               <Star
-                className={cn(dimensions, filled ? 'fill-amber-400 text-amber-400' : 'fill-ink-100 text-ink-200')}
+                className={cn(dimensions, filled ? 'fill-signal-warn text-signal-warn' : 'fill-white/10 text-haze-600')}
                 aria-hidden
               />
             </Wrapper>
@@ -166,10 +177,10 @@ export function RatingStars({
         })}
       </div>
       {showValue && value > 0 && (
-        <span className={cn('font-bold text-ink-800', size === 'sm' ? 'text-xs' : 'text-sm')}>{value.toFixed(1)}</span>
+        <span className={cn('font-bold text-haze-100', size === 'sm' ? 'text-xs' : 'text-sm')}>{value.toFixed(1)}</span>
       )}
       {typeof count === 'number' && count > 0 && (
-        <span className={cn('text-ink-400', size === 'sm' ? 'text-[11px]' : 'text-xs')}>({count})</span>
+        <span className={cn('text-haze-500', size === 'sm' ? 'text-[11px]' : 'text-xs')}>({count})</span>
       )}
     </div>
   )
@@ -189,11 +200,11 @@ export function Chip({
   className?: string
 }) {
   const tones = {
-    neutral: 'border-ink-200 bg-white text-ink-600',
-    brand: 'border-brand-100 bg-brand-50 text-brand-700',
-    success: 'border-emerald-100 bg-emerald-50 text-emerald-700',
-    warning: 'border-amber-100 bg-amber-50 text-amber-700',
-    danger: 'border-red-100 bg-red-50 text-red-700',
+    neutral: 'border-white/[0.12] bg-white/[0.035] text-haze-300',
+    brand: 'border-brand-400/25 bg-brand-500/14 text-brand-300',
+    success: 'border-signal-live/25 bg-signal-live/12 text-signal-live',
+    warning: 'border-signal-warn/25 bg-signal-warn/12 text-signal-warn',
+    danger: 'border-signal-alert/25 bg-signal-alert/12 text-signal-alert',
   }
   return (
     <span className={cn('inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold', tones[tone], className)}>
@@ -220,7 +231,7 @@ export function SearchBar({
 }) {
   return (
     <div className={cn('relative', className)}>
-      <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400" aria-hidden />
+      <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-haze-500" aria-hidden />
       <input
         type="search"
         value={value}
@@ -234,7 +245,7 @@ export function SearchBar({
         <button
           type="button"
           onClick={() => onChange('')}
-          className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1 text-ink-400 transition hover:bg-ink-100 hover:text-ink-700"
+          className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1 text-haze-500 transition hover:bg-white/[0.07] hover:text-haze-200"
           aria-label="Clear search"
         >
           <X className="h-4 w-4" aria-hidden />
@@ -272,13 +283,13 @@ export function FilterPills<T extends string>({
             onClick={() => onChange(option.value)}
             className={cn(
               'relative whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold transition-colors duration-200',
-              active ? 'text-white' : 'text-ink-600 hover:bg-ink-100',
+              active ? 'text-white' : 'text-haze-300 hover:bg-white/[0.07]',
             )}
           >
             {active && (
               <motion.span
                 layoutId="sc-filter-pill"
-                className="absolute inset-0 rounded-full bg-brand-gradient shadow-soft"
+                className="absolute inset-0 rounded-full bg-brand-gradient shadow-glass"
                 transition={{ type: 'spring', stiffness: 380, damping: 32 }}
               />
             )}
@@ -288,7 +299,7 @@ export function FilterPills<T extends string>({
                 <span
                   className={cn(
                     'rounded-full px-1.5 py-0.5 text-[10px] font-bold',
-                    active ? 'bg-white/25 text-white' : 'bg-ink-100 text-ink-500',
+                    active ? 'bg-white/25 text-white' : 'bg-white/[0.07] text-haze-400',
                   )}
                 >
                   {counts[option.value]}
@@ -320,8 +331,8 @@ export function Switch({
   return (
     <label className={cn('flex cursor-pointer items-start justify-between gap-4 py-3', disabled && 'cursor-not-allowed opacity-60')}>
       <span className="min-w-0">
-        <span className="block text-sm font-semibold text-ink-800">{label}</span>
-        {description && <span className="mt-0.5 block text-[13px] leading-snug text-ink-500">{description}</span>}
+        <span className="block text-sm font-semibold text-haze-100">{label}</span>
+        {description && <span className="mt-0.5 block text-[13px] leading-snug text-haze-400">{description}</span>}
       </span>
       <button
         type="button"
@@ -332,13 +343,13 @@ export function Switch({
         onClick={() => onChange(!checked)}
         className={cn(
           'relative mt-0.5 h-6 w-11 shrink-0 rounded-full transition-colors duration-300',
-          checked ? 'bg-brand-gradient' : 'bg-ink-200',
+          checked ? 'bg-brand-gradient' : 'bg-white/[0.10]',
         )}
       >
         <motion.span
           layout
           transition={{ type: 'spring', stiffness: 620, damping: 34 }}
-          className={cn('absolute top-0.5 h-5 w-5 rounded-full bg-white shadow-sm', checked ? 'left-[1.375rem]' : 'left-0.5')}
+          className={cn('absolute top-0.5 h-5 w-5 rounded-full bg-white/[0.035] shadow-sm', checked ? 'left-[1.375rem]' : 'left-0.5')}
         />
       </button>
     </label>
@@ -359,7 +370,7 @@ export function Tabs<T extends string>({
   className?: string
 }) {
   return (
-    <div className={cn('sc-scrollbar-none flex gap-1 overflow-x-auto border-b border-ink-100', className)} role="tablist">
+    <div className={cn('sc-scrollbar-none flex gap-1 overflow-x-auto border-b border-white/[0.08]', className)} role="tablist">
       {tabs.map((tab) => {
         const active = tab.value === value
         return (
@@ -371,7 +382,7 @@ export function Tabs<T extends string>({
             onClick={() => onChange(tab.value)}
             className={cn(
               'relative whitespace-nowrap px-4 py-3 text-sm font-semibold transition-colors',
-              active ? 'text-brand-700' : 'text-ink-500 hover:text-ink-800',
+              active ? 'text-brand-300' : 'text-haze-400 hover:text-haze-100',
             )}
           >
             <span className="inline-flex items-center gap-2">
@@ -380,7 +391,7 @@ export function Tabs<T extends string>({
                 <span
                   className={cn(
                     'rounded-full px-1.5 py-0.5 text-[10px] font-bold',
-                    active ? 'bg-brand-100 text-brand-700' : 'bg-ink-100 text-ink-500',
+                    active ? 'bg-brand-500/22 text-brand-300' : 'bg-white/[0.07] text-haze-400',
                   )}
                 >
                   {tab.count}
@@ -404,9 +415,9 @@ export function Tabs<T extends string>({
 /* -------------------------------- progress bar ------------------------------- */
 
 export function ProgressBar({ value, className, tone = 'brand' }: { value: number; className?: string; tone?: 'brand' | 'success' | 'amber' }) {
-  const tones = { brand: 'bg-brand-gradient', success: 'bg-emerald-500', amber: 'bg-amber-500' }
+  const tones = { brand: 'bg-brand-gradient', success: 'bg-signal-live', amber: 'bg-amber-500' }
   return (
-    <div className={cn('h-2 w-full overflow-hidden rounded-full bg-ink-100', className)} role="progressbar" aria-valuenow={Math.round(value)} aria-valuemin={0} aria-valuemax={100}>
+    <div className={cn('h-2 w-full overflow-hidden rounded-full bg-white/[0.07]', className)} role="progressbar" aria-valuenow={Math.round(value)} aria-valuemin={0} aria-valuemax={100}>
       <motion.div
         className={cn('h-full rounded-full', tones[tone])}
         initial={{ width: 0 }}

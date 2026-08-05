@@ -160,24 +160,24 @@ export function WorkerDashboardPage() {
 
       {/* --------------------------- availability card -------------------------- */}
       <Reveal className="mb-5">
-        <div className="flex flex-wrap items-center gap-4 rounded-3xl border border-ink-100 bg-white p-4 shadow-soft sm:p-5">
+        <div className="flex flex-wrap items-center gap-4 rounded-3xl border border-white/[0.08] bg-white/[0.035] p-4 shadow-glass sm:p-5">
           <Avatar name={user?.name ?? 'Worker'} src={user?.photo} size="lg" online={available} verified={me?.verified} />
           <div className="min-w-0 flex-1">
-            <p className="truncate text-[15.5px] font-bold text-ink-900">{user?.name}</p>
-            <p className="text-[13px] text-ink-500">
+            <p className="truncate text-[15.5px] font-bold text-white">{user?.name}</p>
+            <p className="text-[13px] text-haze-400">
               {profession} · {me?.experience ?? '—'} · {me?.location ?? user?.location}
             </p>
             <div className="mt-2 flex items-center gap-2">
               <ProgressBar value={profileCompletion} className="h-1.5 max-w-[160px]" />
-              <span className="text-[11.5px] font-bold text-ink-600">{profileCompletion}% complete</span>
+              <span className="text-[11.5px] font-bold text-haze-300">{profileCompletion}% complete</span>
               {profileCompletion < 100 && (
-                <Link to="/worker/profile" className="text-[11.5px] font-bold text-brand-600 hover:text-brand-700">
+                <Link to="/worker/profile" className="text-[11.5px] font-bold text-brand-300 hover:text-brand-300">
                   Improve
                 </Link>
               )}
             </div>
           </div>
-          <div className="w-full border-t border-ink-100 pt-2 sm:w-auto sm:border-0 sm:pt-0">
+          <div className="w-full border-t border-white/[0.08] pt-2 sm:w-auto sm:border-0 sm:pt-0">
             <Switch
               checked={available}
               onChange={(value) => void toggleAvailability(value)}
@@ -243,7 +243,7 @@ export function WorkerDashboardPage() {
           title="Latest job alerts"
           subtitle={profession ? `Open ${profession.toLowerCase()} jobs near ${areaOf(me?.location ?? user?.location ?? '') || 'you'}` : 'Live from the SkillConnect job board'}
           action={
-            <Link to="/worker/jobs" className="inline-flex items-center gap-1 text-[13px] font-bold text-brand-600 hover:text-brand-700">
+            <Link to="/worker/jobs" className="inline-flex items-center gap-1 text-[13px] font-bold text-brand-300 hover:text-brand-300">
               View all
               <ArrowRight className="h-3.5 w-3.5" aria-hidden />
             </Link>
@@ -361,7 +361,7 @@ export function WorkerDashboardPage() {
               icon={Star}
               title="Latest reviews"
               action={
-                <Link to="/worker/reviews" className="text-[13px] font-bold text-brand-600 hover:text-brand-700">
+                <Link to="/worker/reviews" className="text-[13px] font-bold text-brand-300 hover:text-brand-300">
                   All
                 </Link>
               }
@@ -374,36 +374,36 @@ export function WorkerDashboardPage() {
                     initial={{ opacity: 0, x: 16 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: index * 0.1 }}
-                    className="rounded-2xl border border-ink-100 bg-white p-4 shadow-soft"
+                    className="rounded-2xl border border-white/[0.08] bg-white/[0.035] p-4 shadow-glass"
                   >
                     <div className="flex items-center gap-2">
                       <Avatar name={review.customerName} size="xs" />
-                      <p className="truncate text-[13px] font-bold text-ink-900">{review.customerName}</p>
-                      <span className="ml-auto inline-flex items-center gap-1 text-[12px] font-bold text-amber-600">
-                        <Star className="h-3 w-3 fill-amber-400 text-amber-400" aria-hidden />
+                      <p className="truncate text-[13px] font-bold text-white">{review.customerName}</p>
+                      <span className="ml-auto inline-flex items-center gap-1 text-[12px] font-bold text-signal-warn">
+                        <Star className="h-3 w-3 fill-signal-warn text-signal-warn" aria-hidden />
                         {review.rating}
                       </span>
                     </div>
-                    <p className="mt-2 line-clamp-3 text-[12.5px] leading-relaxed text-ink-500">{review.comment}</p>
+                    <p className="mt-2 line-clamp-3 text-[12.5px] leading-relaxed text-haze-400">{review.comment}</p>
                   </motion.div>
                 ))
               ) : (
-                <div className="rounded-2xl border border-dashed border-ink-200 bg-ink-50/60 p-6 text-center">
-                  <Star className="mx-auto h-6 w-6 text-ink-300" aria-hidden />
-                  <p className="mt-2 text-[13.5px] font-semibold text-ink-700">No reviews yet</p>
-                  <p className="mt-0.5 text-[12.5px] text-ink-400">Complete a job to receive your first rating.</p>
+                <div className="rounded-2xl border border-dashed border-white/[0.12] bg-white/[0.03] p-6 text-center">
+                  <Star className="mx-auto h-6 w-6 text-haze-600" aria-hidden />
+                  <p className="mt-2 text-[13.5px] font-semibold text-haze-200">No reviews yet</p>
+                  <p className="mt-0.5 text-[12.5px] text-haze-500">Complete a job to receive your first rating.</p>
                 </div>
               )}
             </div>
           </section>
 
-          <section className="rounded-3xl border border-brand-100 bg-brand-50/60 p-5">
-            <p className="flex items-center gap-2 text-[13px] font-bold text-brand-900">
+          <section className="rounded-3xl border border-brand-400/25 bg-brand-500/10 p-5">
+            <p className="flex items-center gap-2 text-[13px] font-bold text-brand-100">
               <IndianRupee className="h-4 w-4" aria-hidden />
               Earnings this period
             </p>
-            <p className="mt-2 text-3xl font-extrabold text-brand-900">₹{stats.earnings.toLocaleString('en-IN')}</p>
-            <p className="mt-1 text-[12.5px] text-brand-900/70">
+            <p className="mt-2 text-3xl font-extrabold text-brand-100">₹{stats.earnings.toLocaleString('en-IN')}</p>
+            <p className="mt-1 text-[12.5px] text-brand-100/70">
               From {stats.completed} completed job{stats.completed === 1 ? '' : 's'}. SkillConnect takes no commission.
             </p>
             <LinkButton to="/worker/completed" variant="soft" size="sm" fullWidth className="mt-4">
@@ -411,16 +411,16 @@ export function WorkerDashboardPage() {
             </LinkButton>
           </section>
 
-          <section className={cn('rounded-3xl border border-ink-100 bg-white p-5 shadow-soft')}>
-            <p className="flex items-center gap-2 text-[13px] font-bold text-ink-900">
-              <MapPin className="h-4 w-4 text-ink-400" aria-hidden />
+          <section className={cn('rounded-3xl border border-white/[0.08] bg-white/[0.035] p-5 shadow-glass')}>
+            <p className="flex items-center gap-2 text-[13px] font-bold text-white">
+              <MapPin className="h-4 w-4 text-haze-500" aria-hidden />
               Your coverage
             </p>
-            <p className="mt-2 text-[13px] leading-relaxed text-ink-500">
-              You are matched first for jobs in <span className="font-bold text-ink-800">{areaOf(me?.location ?? user?.location ?? '') || 'your area'}</span>, then
+            <p className="mt-2 text-[13px] leading-relaxed text-haze-400">
+              You are matched first for jobs in <span className="font-bold text-haze-100">{areaOf(me?.location ?? user?.location ?? '') || 'your area'}</span>, then
               within roughly {distanceFor(user?.id ?? 'w', true) + 5} km.
             </p>
-            <p className="mt-2 text-[12.5px] text-ink-400">{experienceYears(me?.experience)}+ years of experience is shown on your profile.</p>
+            <p className="mt-2 text-[12.5px] text-haze-500">{experienceYears(me?.experience)}+ years of experience is shown on your profile.</p>
           </section>
         </aside>
       </div>

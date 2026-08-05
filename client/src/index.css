@@ -4,8 +4,10 @@
 
 @layer base {
   :root {
-    --sc-ring: 74 104 245;
     --sc-nav-h: 4.5rem;
+    --sc-edge: rgba(255, 255, 255, 0.08);
+    --sc-edge-strong: rgba(255, 255, 255, 0.14);
+    --sc-glass: rgba(255, 255, 255, 0.035);
   }
 
   * {
@@ -13,21 +15,34 @@
   }
 
   html {
-    scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    color-scheme: dark;
+  }
+
+  /* Lenis drives scrolling; native smooth-scroll would fight it. */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
   }
 
   body {
-    @apply bg-white font-sans text-ink-800 antialiased;
+    @apply bg-void-950 font-sans text-haze-200 antialiased;
     font-feature-settings: 'cv02', 'cv03', 'cv04', 'ss01';
     text-rendering: optimizeLegibility;
+    overflow-x: hidden;
   }
 
   h1,
   h2,
   h3,
   h4 {
-    @apply font-display font-bold tracking-tight text-ink-900;
+    @apply font-display font-semibold tracking-cinema text-white;
     text-wrap: balance;
   }
 
@@ -35,17 +50,15 @@
     text-wrap: pretty;
   }
 
-  /* One consistent, high-contrast focus treatment across the whole product. */
   :focus-visible {
-    @apply outline-none ring-2 ring-brand-500 ring-offset-2 ring-offset-white;
-    border-radius: 0.5rem;
+    @apply outline-none ring-2 ring-brand-400 ring-offset-2 ring-offset-void-950;
+    border-radius: 0.75rem;
   }
 
   ::selection {
-    @apply bg-brand-500/20 text-brand-900;
+    @apply bg-brand-500/35 text-white;
   }
 
-  /* Slim, unobtrusive scrollbars on desktop. */
   ::-webkit-scrollbar {
     width: 10px;
     height: 10px;
@@ -54,10 +67,10 @@
     @apply bg-transparent;
   }
   ::-webkit-scrollbar-thumb {
-    @apply rounded-full border-2 border-solid border-transparent bg-ink-200 bg-clip-content;
+    @apply rounded-full border-2 border-solid border-transparent bg-void-600 bg-clip-content;
   }
   ::-webkit-scrollbar-thumb:hover {
-    @apply bg-ink-300 bg-clip-content;
+    @apply bg-void-500 bg-clip-content;
   }
 
   input[type='number']::-webkit-outer-spin-button,
@@ -65,55 +78,107 @@
     -webkit-appearance: none;
     margin: 0;
   }
+
+  /* Dark-native form controls. */
+  input[type='date']::-webkit-calendar-picker-indicator,
+  input[type='time']::-webkit-calendar-picker-indicator {
+    filter: invert(0.75);
+    cursor: pointer;
+  }
+  select option {
+    @apply bg-void-800 text-haze-100;
+  }
 }
 
 @layer components {
   .sc-container {
-    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+    @apply mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-12;
   }
 
-  .sc-card {
-    @apply rounded-3xl border border-ink-100 bg-white shadow-soft;
+  /* ---------------------------------------------------------------- glass -- */
+
+  /* The core surface: a translucent pane with a lit top edge. Depth on dark
+     comes from the rim highlight, not from a drop shadow. */
+  .sc-glass {
+    @apply relative rounded-3xl border border-white/[0.08] bg-white/[0.035] shadow-glass backdrop-blur-2xl;
   }
 
-  .sc-card-hover {
-    @apply transition-all duration-300 ease-premium hover:-translate-y-1 hover:border-brand-200 hover:shadow-lift;
+  .sc-glass::before {
+    content: '';
+    @apply pointer-events-none absolute inset-x-0 top-0 h-px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  }
+
+  .sc-glass-hover {
+    @apply transition-[transform,border-color,box-shadow] duration-500 ease-cinema hover:-translate-y-1 hover:border-white/[0.16] hover:shadow-lift;
+  }
+
+  .sc-panel {
+    @apply rounded-2xl border border-white/[0.07] bg-white/[0.025] backdrop-blur-xl;
+  }
+
+  /* ----------------------------------------------------------- typography -- */
+
+  .sc-display {
+    @apply font-display font-semibold leading-[0.95] tracking-tightest text-white;
   }
 
   .sc-gradient-text {
-    @apply bg-brand-gradient bg-clip-text text-transparent;
+    @apply bg-brand-sheen bg-clip-text text-transparent;
   }
 
+  .sc-eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-white/[0.10] bg-white/[0.04] px-3.5 py-1.5 text-[11.5px] font-medium uppercase tracking-[0.18em] text-haze-300 backdrop-blur-xl;
+  }
+
+  /* --------------------------------------------------------------- forms --- */
+
   .sc-label {
-    @apply mb-1.5 block text-sm font-semibold text-ink-700;
+    @apply mb-2 block text-[13px] font-medium tracking-wide text-haze-300;
   }
 
   .sc-input {
-    @apply w-full rounded-2xl border border-ink-200 bg-white px-4 py-3 text-[15px] text-ink-900 shadow-sm
-      transition-all duration-200 placeholder:text-ink-400
-      hover:border-ink-300
-      focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/12;
+    @apply w-full rounded-2xl border border-white/[0.09] bg-white/[0.03] px-4 py-3.5 text-[15px] text-white
+      shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05)] backdrop-blur-xl transition-all duration-300 ease-swift
+      placeholder:text-haze-500
+      hover:border-white/[0.16] hover:bg-white/[0.05]
+      focus:border-brand-400/60 focus:bg-white/[0.06] focus:outline-none focus:ring-4 focus:ring-brand-500/15;
   }
 
   .sc-input-error {
-    @apply border-red-400 focus:border-red-500 focus:ring-red-500/12;
+    @apply border-signal-alert/50 focus:border-signal-alert focus:ring-signal-alert/15;
   }
 
   .sc-chip {
-    @apply inline-flex items-center gap-1.5 rounded-full border border-ink-200 bg-white px-3 py-1 text-xs font-semibold text-ink-600;
+    @apply inline-flex items-center gap-1.5 rounded-full border border-white/[0.10] bg-white/[0.04] px-3 py-1 text-[11.5px] font-medium text-haze-300;
   }
 
   .sc-section {
-    @apply py-16 sm:py-20 lg:py-28;
+    @apply py-24 sm:py-32 lg:py-40;
   }
 
-  /* Reusable skeleton shimmer used by every loading surface. */
+  /* -------------------------------------------------------------- loading -- */
+
   .sc-skeleton {
-    @apply relative overflow-hidden rounded-xl bg-ink-100;
+    @apply relative overflow-hidden rounded-xl border border-white/[0.05] bg-white/[0.03];
   }
   .sc-skeleton::after {
     content: '';
     @apply absolute inset-0 -translate-x-full bg-shimmer animate-shimmer;
+  }
+
+  /* ----------------------------------------------------------- decoration -- */
+
+  /* Film grain. Without it, large dark gradients band badly on 8-bit panels. */
+  .sc-grain::after {
+    content: '';
+    @apply pointer-events-none fixed inset-0 z-[1] opacity-[0.035];
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 260 260' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+  }
+
+  .sc-hairline {
+    @apply h-px w-full bg-hairline-x;
   }
 
   .sc-scrollbar-none {
@@ -123,10 +188,6 @@
   .sc-scrollbar-none::-webkit-scrollbar {
     display: none;
   }
-
-  .sc-noise {
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
-  }
 }
 
 @layer utilities {
@@ -135,16 +196,23 @@
   }
 
   .sc-mask-fade-r {
-    mask-image: linear-gradient(to right, black 82%, transparent 100%);
+    mask-image: linear-gradient(to right, black 78%, transparent 100%);
+  }
+  .sc-mask-fade-b {
+    mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
   }
 
   .sc-perspective {
-    perspective: 1200px;
+    perspective: 1400px;
+    transform-style: preserve-3d;
+  }
+
+  .sc-gpu {
+    transform: translateZ(0);
+    will-change: transform;
   }
 }
 
-/* Honour the OS-level reduced-motion preference everywhere, including
-   Framer Motion driven transforms. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

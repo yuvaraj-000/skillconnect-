@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils'
 export function LogoMark({ className, animated = true }: { className?: string; animated?: boolean }) {
   return (
     <motion.span
-      className={cn('relative grid shrink-0 place-items-center overflow-hidden rounded-xl bg-brand-gradient shadow-glow', className)}
+      className={cn('relative grid shrink-0 place-items-center overflow-hidden rounded-xl bg-brand-gradient shadow-halo', className)}
       whileHover={animated ? { rotate: -6, scale: 1.06 } : undefined}
       transition={{ type: 'spring', stiffness: 400, damping: 18 }}
       aria-hidden
@@ -43,10 +43,10 @@ export function Logo({
     <Link to={to as never} className={cn('group inline-flex items-center gap-2.5', className)} aria-label="SkillConnect home">
       <LogoMark className={dimensions} />
       <span className="min-w-0">
-        <span className={cn('block font-display font-extrabold leading-none tracking-tight text-ink-900', text)}>
+        <span className={cn('block font-display font-extrabold leading-none tracking-tight text-white', text)}>
           Skill<span className="sc-gradient-text">Connect</span>
         </span>
-        {showTagline && <span className="mt-1 block text-[11px] font-medium leading-none text-ink-400">Get work done.</span>}
+        {showTagline && <span className="mt-1 block text-[11px] font-medium leading-none text-haze-500">Get work done.</span>}
       </span>
     </Link>
   )

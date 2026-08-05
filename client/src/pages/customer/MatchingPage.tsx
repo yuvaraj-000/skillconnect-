@@ -126,7 +126,7 @@ export function MatchingPage() {
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mb-6 flex flex-wrap items-center gap-3 rounded-3xl border border-ink-100 bg-white p-4 shadow-soft"
+          className="mb-6 flex flex-wrap items-center gap-3 rounded-3xl border border-white/[0.08] bg-white/[0.035] p-4 shadow-glass"
         >
           {service && (
             <span className={cn('grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-gradient-to-br text-white', service.gradient)}>
@@ -134,8 +134,8 @@ export function MatchingPage() {
             </span>
           )}
           <div className="min-w-0 flex-1">
-            <p className="truncate text-[15px] font-bold text-ink-900">{job.title}</p>
-            <p className="text-[12.5px] text-ink-500">
+            <p className="truncate text-[15px] font-bold text-white">{job.title}</p>
+            <p className="text-[12.5px] text-haze-400">
               {job.profession} · {inr(job.budget)} · {job.preferredTime || 'Any time'}
             </p>
           </div>
@@ -154,13 +154,13 @@ export function MatchingPage() {
             {matches.length ? (
               <>
                 <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-                  <p className="inline-flex items-center gap-2 text-[14px] font-bold text-ink-800">
-                    <span className="grid h-8 w-8 place-items-center rounded-xl bg-emerald-50 text-emerald-600">
+                  <p className="inline-flex items-center gap-2 text-[14px] font-bold text-haze-100">
+                    <span className="grid h-8 w-8 place-items-center rounded-xl bg-signal-live/12 text-signal-live">
                       <CheckCircle2 className="h-4 w-4" aria-hidden />
                     </span>
                     {matches.length} matching worker{matches.length === 1 ? '' : 's'} found
                   </p>
-                  <p className="inline-flex items-center gap-1.5 text-[12.5px] text-ink-500">
+                  <p className="inline-flex items-center gap-1.5 text-[12.5px] text-haze-400">
                     <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden />
                     Ranked by trade, distance, availability, rating and language
                   </p>
@@ -186,7 +186,7 @@ export function MatchingPage() {
                               initial={{ opacity: 0 }}
                               animate={{ opacity: 1 }}
                               exit={{ opacity: 0 }}
-                              className="absolute inset-0 grid place-items-center rounded-3xl bg-white/85 backdrop-blur-sm"
+                              className="absolute inset-0 grid place-items-center rounded-3xl bg-void-900/75 backdrop-blur-sm"
                             >
                               {requestedId === match.worker._id ? (
                                 <motion.div
@@ -195,11 +195,11 @@ export function MatchingPage() {
                                   transition={{ type: 'spring', stiffness: 320, damping: 18 }}
                                   className="text-center"
                                 >
-                                  <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-emerald-500 text-white">
+                                  <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-signal-live text-white">
                                     <CheckCircle2 className="h-7 w-7" aria-hidden />
                                   </span>
-                                  <p className="mt-3 text-[14px] font-bold text-ink-900">Request sent</p>
-                                  <p className="text-[12.5px] text-ink-500">Taking you to bookings…</p>
+                                  <p className="mt-3 text-[14px] font-bold text-white">Request sent</p>
+                                  <p className="text-[12.5px] text-haze-400">Taking you to bookings…</p>
                                 </motion.div>
                               ) : (
                                 <Radar className="h-8 w-8 animate-spin-slow text-brand-500" aria-hidden />
@@ -216,10 +216,10 @@ export function MatchingPage() {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: 0.6 }}
-                  className="mt-8 rounded-3xl border border-ink-100 bg-ink-50/70 p-6 text-center"
+                  className="mt-8 rounded-3xl border border-white/[0.08] bg-white/[0.03] p-6 text-center"
                 >
-                  <p className="text-[15px] font-bold text-ink-900">Prefer to wait?</p>
-                  <p className="mx-auto mt-1.5 max-w-md text-[13.5px] leading-relaxed text-ink-500">
+                  <p className="text-[15px] font-bold text-white">Prefer to wait?</p>
+                  <p className="mx-auto mt-1.5 max-w-md text-[13.5px] leading-relaxed text-haze-400">
                     Every worker above already received an alert for this job. You can leave it open and accept whoever
                     responds first.
                   </p>
@@ -261,14 +261,14 @@ export function MatchingPage() {
 
 function SearchingAnimation({ step, candidateCount }: { step: string; candidateCount: number }) {
   return (
-    <div className="relative overflow-hidden rounded-3xl border border-ink-100 bg-white px-6 py-12 text-center shadow-soft">
-      <div className="pointer-events-none absolute inset-0 bg-mesh opacity-60" aria-hidden />
+    <div className="relative overflow-hidden rounded-3xl border border-white/[0.08] bg-white/[0.035] px-6 py-12 text-center shadow-glass">
+      <div className="pointer-events-none absolute inset-0 bg-void-950 opacity-60" aria-hidden />
 
       <div className="relative mx-auto grid h-40 w-40 place-items-center">
         {[0, 1, 2].map((ring) => (
           <motion.span
             key={ring}
-            className="absolute rounded-full border-2 border-brand-300"
+            className="absolute rounded-full border-2 border-brand-400/50"
             style={{ width: `${40 + ring * 30}%`, height: `${40 + ring * 30}%` }}
             animate={{ scale: [1, 1.7], opacity: [0.6, 0] }}
             transition={{ duration: 2.4, repeat: Infinity, delay: ring * 0.7, ease: 'easeOut' }}
@@ -276,7 +276,7 @@ function SearchingAnimation({ step, candidateCount }: { step: string; candidateC
         ))}
 
         <motion.span
-          className="relative grid h-16 w-16 place-items-center rounded-3xl bg-brand-gradient text-white shadow-glow"
+          className="relative grid h-16 w-16 place-items-center rounded-3xl bg-brand-gradient text-white shadow-halo"
           animate={{ scale: [1, 1.08, 1] }}
           transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
         >
@@ -289,7 +289,7 @@ function SearchingAnimation({ step, candidateCount }: { step: string; candidateC
           return (
             <motion.span
               key={index}
-              className="absolute h-2.5 w-2.5 rounded-full bg-emerald-500 shadow-[0_0_0_4px_rgba(16,185,129,0.15)]"
+              className="absolute h-2.5 w-2.5 rounded-full bg-signal-live shadow-[0_0_0_4px_rgba(16,185,129,0.15)]"
               style={{ left: `${50 + Math.cos(angle) * 38}%`, top: `${50 + Math.sin(angle) * 38}%` }}
               initial={{ scale: 0, opacity: 0 }}
               animate={{ scale: [0, 1.2, 1], opacity: [0, 1, 0.8] }}
@@ -306,13 +306,13 @@ function SearchingAnimation({ step, candidateCount }: { step: string; candidateC
           animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
           exit={{ opacity: 0, y: -10, filter: 'blur(4px)' }}
           transition={{ duration: 0.3 }}
-          className="relative mt-8 text-[16px] font-bold text-ink-900"
+          className="relative mt-8 text-[16px] font-bold text-white"
         >
           {step}
         </motion.p>
       </AnimatePresence>
 
-      <p className="relative mt-2 inline-flex items-center gap-1.5 text-[13px] text-ink-500">
+      <p className="relative mt-2 inline-flex items-center gap-1.5 text-[13px] text-haze-400">
         <Sparkles className="h-3.5 w-3.5 text-brand-500" aria-hidden />
         Matching on profession, location, experience, language, availability and rating
       </p>

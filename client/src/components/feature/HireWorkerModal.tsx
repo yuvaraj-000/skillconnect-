@@ -45,11 +45,11 @@ export function HireWorkerModal({ worker, open, onClose }: { worker: Worker | nu
 
   return (
     <Modal open={open} onClose={onClose} title={`Hire ${worker.name}`} description={`Pick which ${worker.profession.toLowerCase()} job to send.`}>
-      <div className="flex items-center gap-3 rounded-2xl border border-ink-100 bg-ink-50 p-3.5">
+      <div className="flex items-center gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.04] p-3.5">
         <Avatar name={worker.name} src={worker.photo} size="md" online={worker.available} />
         <div className="min-w-0 flex-1">
-          <p className="truncate text-[14.5px] font-bold text-ink-900">{worker.name}</p>
-          <p className="truncate text-[12.5px] text-ink-500">
+          <p className="truncate text-[14.5px] font-bold text-white">{worker.name}</p>
+          <p className="truncate text-[12.5px] text-haze-400">
             {worker.profession} · {worker.experience} · {inr(worker.hourlyRate)}
           </p>
         </div>
@@ -57,7 +57,7 @@ export function HireWorkerModal({ worker, open, onClose }: { worker: Worker | nu
 
       {openJobs.length > 0 ? (
         <div className="mt-5 space-y-2">
-          <p className="text-[13px] font-bold text-ink-700">Your open {service.label.toLowerCase()} jobs</p>
+          <p className="text-[13px] font-bold text-haze-200">Your open {service.label.toLowerCase()} jobs</p>
           {openJobs.map((job) => {
             const active = selected === job._id
             return (
@@ -68,25 +68,25 @@ export function HireWorkerModal({ worker, open, onClose }: { worker: Worker | nu
                 onClick={() => setSelected(job._id)}
                 className={cn(
                   'flex w-full items-start gap-3 rounded-2xl border p-3.5 text-left transition-all duration-200',
-                  active ? 'border-brand-500 bg-brand-50/60 ring-2 ring-brand-500/15' : 'border-ink-200 bg-white hover:border-brand-200',
+                  active ? 'border-brand-500 bg-brand-500/10 ring-2 ring-brand-500/15' : 'border-white/[0.12] bg-white/[0.035] hover:border-brand-400/35',
                 )}
               >
                 <span
                   className={cn(
                     'mt-0.5 grid h-4 w-4 shrink-0 place-items-center rounded-full border-2 transition-colors',
-                    active ? 'border-brand-500 bg-brand-500' : 'border-ink-300',
+                    active ? 'border-brand-500 bg-brand-500' : 'border-white/[0.16]',
                   )}
                 >
                   {active && <span className="h-1.5 w-1.5 rounded-full bg-white" />}
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[14px] font-bold text-ink-900">{job.title}</span>
-                  <span className="mt-0.5 flex flex-wrap items-center gap-x-3 text-[12px] text-ink-500">
+                  <span className="block truncate text-[14px] font-bold text-white">{job.title}</span>
+                  <span className="mt-0.5 flex flex-wrap items-center gap-x-3 text-[12px] text-haze-400">
                     <span className="inline-flex items-center gap-1">
                       <CalendarDays className="h-3 w-3" aria-hidden />
                       {formatDayLabel(job.preferredDate)}
                     </span>
-                    <span className="font-semibold text-ink-700">{inr(job.budget)}</span>
+                    <span className="font-semibold text-haze-200">{inr(job.budget)}</span>
                   </span>
                 </span>
               </motion.button>
@@ -94,9 +94,9 @@ export function HireWorkerModal({ worker, open, onClose }: { worker: Worker | nu
           })}
         </div>
       ) : (
-        <div className="mt-5 rounded-2xl border border-dashed border-ink-200 bg-ink-50/60 p-5 text-center">
-          <p className="text-[14px] font-bold text-ink-900">No open {service.label.toLowerCase()} job yet</p>
-          <p className="mt-1 text-[13px] leading-relaxed text-ink-500">
+        <div className="mt-5 rounded-2xl border border-dashed border-white/[0.12] bg-white/[0.03] p-5 text-center">
+          <p className="text-[14px] font-bold text-white">No open {service.label.toLowerCase()} job yet</p>
+          <p className="mt-1 text-[13px] leading-relaxed text-haze-400">
             Post the job first and we will send it straight to {worker.name.split(' ')[0]}.
           </p>
         </div>

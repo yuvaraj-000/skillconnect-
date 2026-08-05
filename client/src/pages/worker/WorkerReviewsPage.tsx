@@ -55,15 +55,15 @@ export function WorkerReviewsPage() {
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              className="flex flex-col items-center justify-center rounded-3xl border border-ink-100 bg-white p-7 text-center shadow-soft"
+              className="flex flex-col items-center justify-center rounded-3xl border border-white/[0.08] bg-white/[0.035] p-7 text-center shadow-glass"
             >
-              <p className="text-5xl font-extrabold tracking-tight text-ink-900">
+              <p className="text-5xl font-extrabold tracking-tight text-white">
                 <CountUp value={average} decimals={1} />
               </p>
               <div className="mt-2">
                 <RatingStars value={average} size="lg" showValue={false} />
               </div>
-              <p className="mt-2 text-[13px] text-ink-500">
+              <p className="mt-2 text-[13px] text-haze-400">
                 from {myReviews.length} review{myReviews.length === 1 ? '' : 's'}
               </p>
             </motion.div>
@@ -72,18 +72,18 @@ export function WorkerReviewsPage() {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.08 }}
-              className="rounded-3xl border border-ink-100 bg-white p-6 shadow-soft"
+              className="rounded-3xl border border-white/[0.08] bg-white/[0.035] p-6 shadow-glass"
             >
-              <h2 className="text-[14px] font-bold text-ink-900">Rating spread</h2>
+              <h2 className="text-[14px] font-bold text-white">Rating spread</h2>
               <div className="mt-4 space-y-2.5">
                 {distribution.map((row) => (
                   <div key={row.star} className="flex items-center gap-2.5">
-                    <span className="inline-flex w-8 items-center gap-0.5 text-[12px] font-bold text-ink-600">
+                    <span className="inline-flex w-8 items-center gap-0.5 text-[12px] font-bold text-haze-300">
                       {row.star}
-                      <Star className="h-3 w-3 fill-amber-400 text-amber-400" aria-hidden />
+                      <Star className="h-3 w-3 fill-signal-warn text-signal-warn" aria-hidden />
                     </span>
                     <ProgressBar className="h-1.5 flex-1" value={myReviews.length ? (row.count / myReviews.length) * 100 : 0} tone="amber" />
-                    <span className="w-6 text-right text-[12px] font-bold text-ink-500">{row.count}</span>
+                    <span className="w-6 text-right text-[12px] font-bold text-haze-400">{row.count}</span>
                   </div>
                 ))}
               </div>
@@ -93,10 +93,10 @@ export function WorkerReviewsPage() {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.16 }}
-              className="rounded-3xl border border-ink-100 bg-white p-6 shadow-soft"
+              className="rounded-3xl border border-white/[0.08] bg-white/[0.035] p-6 shadow-glass"
             >
-              <h2 className="flex items-center gap-1.5 text-[14px] font-bold text-ink-900">
-                <TrendingUp className="h-4 w-4 text-brand-600" aria-hidden />
+              <h2 className="flex items-center gap-1.5 text-[14px] font-bold text-white">
+                <TrendingUp className="h-4 w-4 text-brand-300" aria-hidden />
                 Where you score best
               </h2>
               {categoryAverages && (
@@ -104,8 +104,8 @@ export function WorkerReviewsPage() {
                   {categoryAverages.map((category) => (
                     <div key={category.label}>
                       <div className="flex items-center justify-between text-[12.5px]">
-                        <span className="text-ink-600">{category.label}</span>
-                        <span className="font-bold text-ink-900">{category.value.toFixed(1)}</span>
+                        <span className="text-haze-300">{category.label}</span>
+                        <span className="font-bold text-white">{category.value.toFixed(1)}</span>
                       </div>
                       <ProgressBar className="mt-1.5 h-1.5" value={(category.value / 5) * 100} tone="brand" />
                     </div>

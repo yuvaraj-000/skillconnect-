@@ -86,12 +86,12 @@ export function CustomerRegisterPage() {
   if (done) return <SuccessScreen name={form.name} />
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-mesh">
+    <div className="relative min-h-screen overflow-hidden bg-void-950">
       <GradientBlobs />
 
       <div className="sc-container relative flex h-[var(--sc-nav-h)] items-center justify-between">
         <Logo />
-        <Link to="/signin" className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-ink-500 transition hover:text-ink-900">
+        <Link to="/signin" className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-haze-400 transition hover:text-white">
           <ArrowLeft className="h-4 w-4" aria-hidden />
           Sign in instead
         </Link>
@@ -105,19 +105,19 @@ export function CustomerRegisterPage() {
           className="mx-auto w-full max-w-lg"
         >
           <div className="mb-6 text-center">
-            <span className="sc-chip mx-auto border-brand-100 bg-brand-50 text-brand-700">
+            <span className="sc-chip mx-auto border-brand-400/25 bg-brand-500/14 text-brand-300">
               <Sparkles className="h-3 w-3" aria-hidden />
               Customer account
             </span>
-            <h1 className="mt-4 text-[28px] font-extrabold tracking-tight text-ink-900 sm:text-[34px]">
+            <h1 className="mt-4 text-[28px] font-extrabold tracking-tight text-white sm:text-[34px]">
               Let’s get your work done
             </h1>
-            <p className="mt-2 text-[15px] leading-relaxed text-ink-500">
+            <p className="mt-2 text-[15px] leading-relaxed text-haze-400">
               Three details and you can post your first job. No password needed.
             </p>
           </div>
 
-          <form onSubmit={onSubmit} noValidate className="rounded-[2rem] border border-ink-100 bg-white/90 p-6 shadow-card backdrop-blur-xl sm:p-8">
+          <form onSubmit={onSubmit} noValidate className="rounded-[2rem] border border-white/[0.08] bg-void-900/80 p-6 shadow-glass backdrop-blur-xl sm:p-8">
             {/* photo */}
             <div className="mb-6 flex flex-col items-center">
               <div className="relative">
@@ -127,7 +127,7 @@ export function CustomerRegisterPage() {
                     animate={{ scale: 1, opacity: 1 }}
                     src={form.photo}
                     alt="Your profile"
-                    className="h-24 w-24 rounded-3xl object-cover shadow-soft"
+                    className="h-24 w-24 rounded-3xl object-cover shadow-glass"
                   />
                 ) : (
                   <Avatar name={form.name || 'SkillConnect'} size="xl" />
@@ -136,7 +136,7 @@ export function CustomerRegisterPage() {
                 <button
                   type="button"
                   onClick={() => fileRef.current?.click()}
-                  className="absolute -bottom-1 -right-1 grid h-9 w-9 place-items-center rounded-2xl border-2 border-white bg-brand-gradient text-white shadow-soft transition hover:scale-105"
+                  className="absolute -bottom-1 -right-1 grid h-9 w-9 place-items-center rounded-2xl border-2 border-void-900 bg-brand-gradient text-white shadow-glass transition hover:scale-105"
                   aria-label="Upload a profile photo"
                 >
                   <Camera className="h-4 w-4" aria-hidden />
@@ -146,14 +146,14 @@ export function CustomerRegisterPage() {
                   <button
                     type="button"
                     onClick={() => update('photo', '')}
-                    className="absolute -left-1 -top-1 grid h-7 w-7 place-items-center rounded-full border-2 border-white bg-ink-900 text-white shadow-soft"
+                    className="absolute -left-1 -top-1 grid h-7 w-7 place-items-center rounded-full border-2 border-void-900 bg-void-900 text-white shadow-glass"
                     aria-label="Remove photo"
                   >
                     <X className="h-3.5 w-3.5" aria-hidden />
                   </button>
                 )}
               </div>
-              <p className="mt-2.5 text-[12.5px] text-ink-400">Profile photo (optional)</p>
+              <p className="mt-2.5 text-[12.5px] text-haze-500">Profile photo (optional)</p>
               <input
                 ref={fileRef}
                 type="file"
@@ -198,7 +198,7 @@ export function CustomerRegisterPage() {
                 error={errors.location}
                 onChange={(event) => update('location', event.target.value)}
               />
-              <p className="-mt-2 flex items-center gap-1.5 text-[12.5px] text-ink-400">
+              <p className="-mt-2 flex items-center gap-1.5 text-[12.5px] text-haze-500">
                 <MapPin className="h-3.5 w-3.5" aria-hidden />
                 We rank workers by how close they are to this area.
               </p>
@@ -208,9 +208,9 @@ export function CustomerRegisterPage() {
               Create account
             </Button>
 
-            <p className="mt-4 text-center text-[13px] text-ink-500">
+            <p className="mt-4 text-center text-[13px] text-haze-400">
               Looking for work instead?{' '}
-              <Link to="/worker/register" className="font-bold text-brand-600 hover:text-brand-700">
+              <Link to="/worker/register" className="font-bold text-brand-300 hover:text-brand-300">
                 Join as a worker
               </Link>
             </p>
@@ -223,7 +223,7 @@ export function CustomerRegisterPage() {
 
 function SuccessScreen({ name }: { name: string }) {
   return (
-    <div className="grid min-h-screen place-items-center bg-mesh px-4">
+    <div className="grid min-h-screen place-items-center bg-void-950 px-4">
       <GradientBlobs />
       <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="relative text-center">
         <div className="mx-auto w-fit">
@@ -233,7 +233,7 @@ function SuccessScreen({ name }: { name: string }) {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.35 }}
-          className="mt-6 text-3xl font-extrabold tracking-tight text-ink-900"
+          className="mt-6 text-3xl font-extrabold tracking-tight text-white"
         >
           Welcome, {name.split(' ')[0]} 🎉
         </motion.h1>
@@ -241,12 +241,12 @@ function SuccessScreen({ name }: { name: string }) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.55 }}
-          className="mt-2 text-[15px] text-ink-500"
+          className="mt-2 text-[15px] text-haze-400"
         >
           Taking you to your dashboard…
         </motion.p>
         <motion.div
-          className="mx-auto mt-6 h-1 w-40 overflow-hidden rounded-full bg-ink-200"
+          className="mx-auto mt-6 h-1 w-40 overflow-hidden rounded-full bg-white/[0.10]"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.6 }}

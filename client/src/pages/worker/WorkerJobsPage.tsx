@@ -171,12 +171,12 @@ export function WorkerJobsPage() {
                     </LinkButton>
 
                     {['accepted', 'in_progress'].includes(job.status) && job.customerMobile && (
-                      <span className="inline-flex items-center rounded-xl bg-emerald-50 px-2.5 py-2 text-[12px] font-bold text-emerald-700">
+                      <span className="inline-flex items-center rounded-xl bg-signal-live/12 px-2.5 py-2 text-[12px] font-bold text-signal-live">
                         +91 {job.customerMobile}
                       </span>
                     )}
                     {tab === 'new' && job.customerMobile && (
-                      <span className="inline-flex items-center rounded-xl bg-ink-100 px-2.5 py-2 text-[12px] font-semibold text-ink-500">
+                      <span className="inline-flex items-center rounded-xl bg-white/[0.07] px-2.5 py-2 text-[12px] font-semibold text-haze-400">
                         {maskMobile(job.customerMobile)} · unlocks on accept
                       </span>
                     )}
@@ -209,10 +209,10 @@ export function WorkerJobsPage() {
           <div className="mx-auto w-fit">
             <SuccessCheck size={88} />
           </div>
-          <motion.h3 initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 }} className="mt-5 text-xl font-extrabold text-ink-900">
+          <motion.h3 initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 }} className="mt-5 text-xl font-extrabold text-white">
             Job completed 🎉
           </motion.h3>
-          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.55 }} className="mt-2 text-[14.5px] leading-relaxed text-ink-500">
+          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.55 }} className="mt-2 text-[14.5px] leading-relaxed text-haze-400">
             “{completedJob?.title}” is done. {completedJob?.customerName} has been asked to rate your work — good ratings
             get you matched first.
           </motion.p>

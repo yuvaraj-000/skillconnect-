@@ -145,7 +145,7 @@ export function WorkerProfilePage() {
         initial={{ opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-        className="overflow-hidden rounded-[2rem] border border-ink-100 bg-white shadow-card"
+        className="overflow-hidden rounded-[2rem] border border-white/[0.08] bg-white/[0.035] shadow-glass"
       >
         <div className={cn('relative h-28 bg-gradient-to-r sm:h-36', service.gradient)}>
           <div className="sc-noise absolute inset-0 opacity-15" aria-hidden />
@@ -162,9 +162,9 @@ export function WorkerProfilePage() {
             <div className="flex items-end gap-4">
               <Avatar name={me.name} src={me.photo} size="2xl" ring online={me.available} />
               <div className="pb-1">
-                <h1 className="flex items-center gap-2 text-[22px] font-extrabold tracking-tight text-ink-900 sm:text-[26px]">
+                <h1 className="flex items-center gap-2 text-[22px] font-extrabold tracking-tight text-white sm:text-[26px]">
                   {me.name}
-                  {me.verified && <BadgeCheck className="h-5 w-5 text-brand-600" aria-label="Verified worker" />}
+                  {me.verified && <BadgeCheck className="h-5 w-5 text-brand-300" aria-label="Verified worker" />}
                 </h1>
                 <p className="mt-0.5 flex items-center gap-1.5 text-[14px] font-semibold" style={{ color: service.accent }}>
                   <service.icon className="h-4 w-4" aria-hidden />
@@ -178,26 +178,26 @@ export function WorkerProfilePage() {
             </div>
           </div>
 
-          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-ink-100 pt-4 text-[13px] text-ink-600">
+          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/[0.08] pt-4 text-[13px] text-haze-300">
             <span className="inline-flex items-center gap-1.5">
-              <MapPin className="h-3.5 w-3.5 text-ink-400" aria-hidden />
+              <MapPin className="h-3.5 w-3.5 text-haze-500" aria-hidden />
               {me.location}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Languages className="h-3.5 w-3.5 text-ink-400" aria-hidden />
+              <Languages className="h-3.5 w-3.5 text-haze-500" aria-hidden />
               {me.languages.join(', ')}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              {me.phoneType === 'feature' ? <Signal className="h-3.5 w-3.5 text-ink-400" aria-hidden /> : <Smartphone className="h-3.5 w-3.5 text-ink-400" aria-hidden />}
+              {me.phoneType === 'feature' ? <Signal className="h-3.5 w-3.5 text-haze-500" aria-hidden /> : <Smartphone className="h-3.5 w-3.5 text-haze-500" aria-hidden />}
               {me.phoneType === 'feature' ? 'Feature phone' : 'Android'}
             </span>
             <span
               className={cn(
                 'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11.5px] font-bold',
-                me.available ? 'bg-emerald-50 text-emerald-700' : 'bg-ink-100 text-ink-500',
+                me.available ? 'bg-signal-live/12 text-signal-live' : 'bg-white/[0.07] text-haze-400',
               )}
             >
-              <span className={cn('h-1.5 w-1.5 rounded-full', me.available ? 'bg-emerald-500' : 'bg-ink-400')} />
+              <span className={cn('h-1.5 w-1.5 rounded-full', me.available ? 'bg-signal-live' : 'bg-haze-500')} />
               {me.available ? 'Available now' : 'Currently busy'}
             </span>
           </div>
@@ -207,10 +207,10 @@ export function WorkerProfilePage() {
       {/* --------------------------------- stats --------------------------------- */}
       <div className="mt-5 grid gap-4 sm:grid-cols-4">
         {[
-          { label: 'Completed jobs', value: me.completedJobs, icon: Briefcase, tone: 'text-brand-600 bg-brand-50' },
-          { label: 'Rating', value: me.rating, decimals: 1, icon: Star, tone: 'text-amber-600 bg-amber-50' },
-          { label: 'Years experience', value: experienceYears(me.experience), suffix: '+', icon: Clock3, tone: 'text-violet-600 bg-violet-50' },
-          { label: 'Starting rate', value: me.hourlyRate ?? 0, prefix: '₹', icon: Wallet, tone: 'text-emerald-600 bg-emerald-50' },
+          { label: 'Completed jobs', value: me.completedJobs, icon: Briefcase, tone: 'text-brand-300 bg-brand-500/14' },
+          { label: 'Rating', value: me.rating, decimals: 1, icon: Star, tone: 'text-signal-warn bg-signal-warn/12' },
+          { label: 'Years experience', value: experienceYears(me.experience), suffix: '+', icon: Clock3, tone: 'text-iris-400 bg-iris-500/14' },
+          { label: 'Starting rate', value: me.hourlyRate ?? 0, prefix: '₹', icon: Wallet, tone: 'text-signal-live bg-signal-live/12' },
         ].map((stat, index) => {
           const Icon = stat.icon
           return (
@@ -219,15 +219,15 @@ export function WorkerProfilePage() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.08 * index }}
-              className="rounded-3xl border border-ink-100 bg-white p-5 shadow-soft"
+              className="rounded-3xl border border-white/[0.08] bg-white/[0.035] p-5 shadow-glass"
             >
               <span className={cn('grid h-10 w-10 place-items-center rounded-2xl', stat.tone)}>
                 <Icon className="h-4 w-4" aria-hidden />
               </span>
-              <p className="mt-3 text-2xl font-extrabold text-ink-900">
+              <p className="mt-3 text-2xl font-extrabold text-white">
                 <CountUp value={stat.value} decimals={stat.decimals} prefix={stat.prefix} suffix={stat.suffix} />
               </p>
-              <p className="mt-0.5 text-[12.5px] text-ink-500">{stat.label}</p>
+              <p className="mt-0.5 text-[12.5px] text-haze-400">{stat.label}</p>
             </motion.div>
           )
         })}
@@ -249,7 +249,7 @@ export function WorkerProfilePage() {
           {tab === 'about' && (
             <Reveal>
               <div className="grid gap-5 lg:grid-cols-3">
-                <div className="rounded-3xl border border-ink-100 bg-white p-6 shadow-soft lg:col-span-2">
+                <div className="rounded-3xl border border-white/[0.08] bg-white/[0.035] p-6 shadow-glass lg:col-span-2">
                   {editing ? (
                     <div className="space-y-5">
                       <Textarea
@@ -290,7 +290,7 @@ export function WorkerProfilePage() {
                         <span className="sc-label">Skills</span>
                         <div className="flex flex-wrap gap-2">
                           {draft.skills.map((skill) => (
-                            <span key={skill} className="inline-flex items-center gap-1 rounded-full border border-brand-100 bg-brand-50 px-3 py-1.5 text-[12.5px] font-semibold text-brand-700">
+                            <span key={skill} className="inline-flex items-center gap-1 rounded-full border border-brand-400/25 bg-brand-500/14 px-3 py-1.5 text-[12.5px] font-semibold text-brand-300">
                               {skill}
                               <button
                                 type="button"
@@ -324,12 +324,12 @@ export function WorkerProfilePage() {
                     </div>
                   ) : (
                     <>
-                      <h2 className="text-[16px] font-bold text-ink-900">About</h2>
-                      <p className="mt-2.5 text-[14.5px] leading-relaxed text-ink-600">
+                      <h2 className="text-[16px] font-bold text-white">About</h2>
+                      <p className="mt-2.5 text-[14.5px] leading-relaxed text-haze-300">
                         {me.about || `Add a short description so customers know what work you take on. Tap “Edit profile” to write one.`}
                       </p>
 
-                      <h3 className="mt-6 text-[14px] font-bold text-ink-900">Skills</h3>
+                      <h3 className="mt-6 text-[14px] font-bold text-white">Skills</h3>
                       <div className="mt-2.5 flex flex-wrap gap-2">
                         {(me.skills.length ? me.skills : service.examples).map((skill) => (
                           <Chip key={skill} tone="brand">
@@ -338,7 +338,7 @@ export function WorkerProfilePage() {
                         ))}
                       </div>
 
-                      <h3 className="mt-6 text-[14px] font-bold text-ink-900">Verification</h3>
+                      <h3 className="mt-6 text-[14px] font-bold text-white">Verification</h3>
                       <ul className="mt-2.5 space-y-2">
                         {[
                           { label: 'Mobile number verified by OTP', done: true },
@@ -346,8 +346,8 @@ export function WorkerProfilePage() {
                           { label: `${me.completedJobs} jobs completed`, done: me.completedJobs > 0 },
                           { label: 'Profile description added', done: Boolean(me.about) },
                         ].map((item) => (
-                          <li key={item.label} className="flex items-center gap-2 text-[13.5px] text-ink-600">
-                            <span className={cn('grid h-5 w-5 place-items-center rounded-full', item.done ? 'bg-emerald-100 text-emerald-600' : 'bg-ink-100 text-ink-400')}>
+                          <li key={item.label} className="flex items-center gap-2 text-[13.5px] text-haze-300">
+                            <span className={cn('grid h-5 w-5 place-items-center rounded-full', item.done ? 'bg-signal-live/20 text-signal-live' : 'bg-white/[0.07] text-haze-500')}>
                               <BadgeCheck className="h-3.5 w-3.5" aria-hidden />
                             </span>
                             {item.label}
@@ -359,28 +359,28 @@ export function WorkerProfilePage() {
                 </div>
 
                 <div className="space-y-4">
-                  <div className="rounded-3xl border border-ink-100 bg-white p-6 shadow-soft">
-                    <h3 className="text-[14px] font-bold text-ink-900">How customers rate you</h3>
+                  <div className="rounded-3xl border border-white/[0.08] bg-white/[0.035] p-6 shadow-glass">
+                    <h3 className="text-[14px] font-bold text-white">How customers rate you</h3>
                     {categoryAverages ? (
                       <div className="mt-4 space-y-3.5">
                         {categoryAverages.map((category) => (
                           <div key={category.label}>
                             <div className="flex items-center justify-between text-[12.5px]">
-                              <span className="text-ink-600">{category.label}</span>
-                              <span className="font-bold text-ink-900">{category.value.toFixed(1)}</span>
+                              <span className="text-haze-300">{category.label}</span>
+                              <span className="font-bold text-white">{category.value.toFixed(1)}</span>
                             </div>
                             <ProgressBar className="mt-1.5 h-1.5" value={(category.value / 5) * 100} tone="amber" />
                           </div>
                         ))}
                       </div>
                     ) : (
-                      <p className="mt-3 text-[13px] text-ink-500">Complete your first job to start collecting ratings.</p>
+                      <p className="mt-3 text-[13px] text-haze-400">Complete your first job to start collecting ratings.</p>
                     )}
                   </div>
 
-                  <div className="rounded-3xl border border-brand-100 bg-brand-50/60 p-5">
-                    <p className="text-[13px] font-bold text-brand-900">Get hired more often</p>
-                    <ul className="mt-2 space-y-1.5 text-[12.5px] leading-snug text-brand-900/75">
+                  <div className="rounded-3xl border border-brand-400/25 bg-brand-500/10 p-5">
+                    <p className="text-[13px] font-bold text-brand-100">Get hired more often</p>
+                    <ul className="mt-2 space-y-1.5 text-[12.5px] leading-snug text-brand-100/75">
                       <li>· Keep availability switched on</li>
                       <li>· Respond to alerts within 30 minutes</li>
                       <li>· Add photos of finished work in your description</li>
@@ -421,18 +421,18 @@ export function WorkerProfilePage() {
                       initial={{ opacity: 0, x: -14 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: index * 0.06 }}
-                      className="flex flex-wrap items-center gap-3 rounded-2xl border border-ink-100 bg-white p-4 shadow-soft"
+                      className="flex flex-wrap items-center gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.035] p-4 shadow-glass"
                     >
                       <span className={cn('grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-gradient-to-br text-white', service.gradient)}>
                         <service.icon className="h-4 w-4" aria-hidden />
                       </span>
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-[14px] font-bold text-ink-900">{job.title}</p>
-                        <p className="text-[12.5px] text-ink-500">
+                        <p className="truncate text-[14px] font-bold text-white">{job.title}</p>
+                        <p className="text-[12.5px] text-haze-400">
                           {job.customerName} · {areaOf(job.location)} · {formatDate(job.completedAt ?? job.createdAt)}
                         </p>
                       </div>
-                      <span className="text-[13.5px] font-bold text-emerald-600">₹{(job.budget || 0).toLocaleString('en-IN')}</span>
+                      <span className="text-[13.5px] font-bold text-signal-live">₹{(job.budget || 0).toLocaleString('en-IN')}</span>
                       <LinkButton to="/jobs/$jobId" params={{ jobId: job._id }} size="sm" variant="outline">
                         View
                       </LinkButton>

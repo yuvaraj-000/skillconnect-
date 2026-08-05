@@ -63,13 +63,13 @@ export function WorkerCompletedPage() {
                           <motion.span
                             initial={{ opacity: 0, scale: 0.9 }}
                             animate={{ opacity: 1, scale: 1 }}
-                            className="inline-flex items-center gap-2 rounded-xl bg-amber-50 px-3 py-2"
+                            className="inline-flex items-center gap-2 rounded-xl bg-signal-warn/12 px-3 py-2"
                           >
                             <RatingStars value={review.rating} size="sm" showValue={false} />
-                            <span className="text-[12px] font-bold text-amber-700">rated {formatDate(review.createdAt)}</span>
+                            <span className="text-[12px] font-bold text-signal-warn">rated {formatDate(review.createdAt)}</span>
                           </motion.span>
                         ) : (
-                          <span className="inline-flex items-center rounded-xl bg-ink-100 px-3 py-2 text-[12px] font-semibold text-ink-500">
+                          <span className="inline-flex items-center rounded-xl bg-white/[0.07] px-3 py-2 text-[12px] font-semibold text-haze-400">
                             Awaiting customer rating
                           </span>
                         )}

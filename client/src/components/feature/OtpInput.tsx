@@ -81,9 +81,9 @@ export function OtpInput({
               onPaste={onPaste}
               aria-label={`Digit ${index + 1}`}
               className={cn(
-                'h-14 w-11 rounded-2xl border-2 bg-white text-center text-xl font-extrabold text-ink-900 shadow-sm transition-all duration-200 sm:h-16 sm:w-14 sm:text-2xl',
+                'h-14 w-11 rounded-2xl border-2 bg-white/[0.035] text-center text-xl font-extrabold text-white shadow-sm transition-all duration-200 sm:h-16 sm:w-14 sm:text-2xl',
                 'focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/12',
-                error ? 'border-red-400 bg-red-50/40' : filled ? 'border-brand-400 bg-brand-50/50' : 'border-ink-200',
+                error ? 'border-signal-alert/50 bg-signal-alert/12/40' : filled ? 'border-brand-400 bg-brand-500/10' : 'border-white/[0.12]',
                 disabled && 'opacity-60',
               )}
             />

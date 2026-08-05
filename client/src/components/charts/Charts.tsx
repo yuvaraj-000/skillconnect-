@@ -9,7 +9,7 @@ import { cn } from '@/lib/utils'
  * these directly keeps full control of the entrance animations and the palette.
  */
 
-const PALETTE = ['#4a68f5', '#8b5cf6', '#0ea5e9', '#10b981', '#f59e0b', '#f43f5e']
+const PALETTE = ['#5063f7', '#8b5cf6', '#38d6ff', '#3ee594', '#ffb547', '#ff5c6c']
 const EASE = [0.22, 1, 0.36, 1] as const
 
 export function ChartCard({
@@ -32,12 +32,12 @@ export function ChartCard({
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay, ease: EASE }}
-      className={cn('rounded-3xl border border-ink-100 bg-white p-5 shadow-soft sm:p-6', className)}
+      className={cn('sc-glass p-5 sm:p-6', className)}
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h2 className="text-[15.5px] font-bold text-ink-900">{title}</h2>
-          {subtitle && <p className="mt-0.5 text-[12.5px] text-ink-500">{subtitle}</p>}
+          <h2 className="text-[15.5px] font-bold text-white">{title}</h2>
+          {subtitle && <p className="mt-0.5 text-[12.5px] text-haze-400">{subtitle}</p>}
         </div>
         {action}
       </div>
@@ -78,14 +78,14 @@ export function BarChart({
               <motion.span
                 initial={{ opacity: 0 }}
                 animate={{ opacity: active ? 1 : 0 }}
-                className="text-center text-[11px] font-bold text-ink-900"
+                className="text-center text-[11px] font-bold text-white"
               >
                 {formatValue(row.value)}
               </motion.span>
 
               <div className="flex flex-1 items-end gap-1">
                 <motion.div
-                  className="w-full rounded-t-lg bg-gradient-to-t from-brand-500 to-violetish-500"
+                  className="w-full rounded-t-lg bg-gradient-to-t from-brand-500 to-iris-400"
                   initial={{ height: 0 }}
                   animate={{ height: `${primaryHeight}%`, opacity: hovered === null || active ? 1 : 0.45 }}
                   transition={{ duration: 0.8, delay: index * 0.08, ease: EASE }}
@@ -93,7 +93,7 @@ export function BarChart({
                 />
                 {secondaryHeight !== null && (
                   <motion.div
-                    className="w-full rounded-t-lg bg-emerald-400/70"
+                    className="w-full rounded-t-lg bg-signal-live/70"
                     initial={{ height: 0 }}
                     animate={{ height: `${secondaryHeight}%`, opacity: hovered === null || active ? 1 : 0.45 }}
                     transition={{ duration: 0.8, delay: index * 0.08 + 0.1, ease: EASE }}
@@ -108,7 +108,7 @@ export function BarChart({
 
       <div className="mt-2 flex gap-2 sm:gap-3">
         {data.map((row) => (
-          <p key={row.label} className="flex-1 truncate text-center text-[11px] font-semibold text-ink-500">
+          <p key={row.label} className="flex-1 truncate text-center text-[11px] font-semibold text-haze-400">
             {row.label}
           </p>
         ))}
@@ -152,8 +152,8 @@ export function LineChart({
     <svg viewBox={`0 0 ${width} ${height}`} className="w-full" role="img" aria-label="Trend over the last six months">
       <defs>
         <linearGradient id={`${gradientId}-fill`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#4a68f5" stopOpacity="0.24" />
-          <stop offset="100%" stopColor="#4a68f5" stopOpacity="0" />
+          <stop offset="0%" stopColor="#5063f7" stopOpacity="0.24" />
+          <stop offset="100%" stopColor="#5063f7" stopOpacity="0" />
         </linearGradient>
       </defs>
 
@@ -165,7 +165,7 @@ export function LineChart({
           x2={padding.left + innerWidth}
           y1={padding.top + innerHeight * ratio}
           y2={padding.top + innerHeight * ratio}
-          stroke="#eef0f4"
+          stroke="rgba(255,255,255,0.06)"
           strokeWidth="1"
         />
       ))}
@@ -201,7 +201,7 @@ export function LineChart({
                 cx={x}
                 cy={y}
                 r="3.5"
-                fill="white"
+                fill="#0a0c16"
                 stroke={row.color ?? PALETTE[seriesIndex % PALETTE.length]}
                 strokeWidth="2.5"
                 initial={{ scale: 0, opacity: 0 }}
@@ -252,7 +252,7 @@ export function DonutChart({
     <div className="flex flex-col items-center gap-5 sm:flex-row sm:items-center sm:gap-7">
       <div className="relative shrink-0" style={{ width: size, height: size }}>
         <svg width={size} height={size} className="-rotate-90" role="img" aria-label="Distribution">
-          <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke="#eef0f4" strokeWidth={thickness} />
+          <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke="rgba(255,255,255,0.06)" strokeWidth={thickness} />
           {segments.map((segment, index) => (
             <motion.circle
               key={segment.label}
@@ -282,8 +282,8 @@ export function DonutChart({
             className="absolute inset-0 grid place-items-center text-center"
           >
             <div>
-              <p className="text-2xl font-extrabold text-ink-900">{centerValue}</p>
-              <p className="text-[11.5px] text-ink-500">{centerLabel}</p>
+              <p className="text-2xl font-extrabold text-white">{centerValue}</p>
+              <p className="text-[11.5px] text-haze-400">{centerLabel}</p>
             </div>
           </motion.div>
         )}
@@ -299,9 +299,9 @@ export function DonutChart({
             className="flex items-center gap-2.5 text-[13px]"
           >
             <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: segment.color }} />
-            <span className="min-w-0 flex-1 truncate text-ink-600">{segment.label}</span>
-            <span className="font-bold text-ink-900">{segment.value}</span>
-            <span className="w-10 text-right text-[11.5px] text-ink-400">{Math.round(segment.fraction * 100)}%</span>
+            <span className="min-w-0 flex-1 truncate text-haze-300">{segment.label}</span>
+            <span className="font-bold text-white">{segment.value}</span>
+            <span className="w-10 text-right text-[11.5px] text-haze-500">{Math.round(segment.fraction * 100)}%</span>
           </motion.li>
         ))}
       </ul>
@@ -311,7 +311,7 @@ export function DonutChart({
 
 /* --------------------------------- sparkline -------------------------------- */
 
-export function Sparkline({ points, color = '#4a68f5', className }: { points: number[]; color?: string; className?: string }) {
+export function Sparkline({ points, color = '#5063f7', className }: { points: number[]; color?: string; className?: string }) {
   const max = Math.max(...points, 1)
   const path = points
     .map((value, index) => `${index === 0 ? 'M' : 'L'} ${(index / (points.length - 1)) * 100} ${28 - (value / max) * 24}`)

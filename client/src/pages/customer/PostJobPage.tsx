@@ -131,15 +131,15 @@ export function PostJobPage() {
 
       <div className="grid gap-6 lg:grid-cols-3">
         <form onSubmit={onSubmit} noValidate className="lg:col-span-2">
-          <div className="sc-card p-5 sm:p-7">
+          <div className="sc-glass p-5 sm:p-7">
             {targetWorker && (
               <motion.div
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="mb-6 flex items-center gap-3 rounded-2xl border border-brand-100 bg-brand-50/60 p-3.5"
+                className="mb-6 flex items-center gap-3 rounded-2xl border border-brand-400/25 bg-brand-500/10 p-3.5"
               >
-                <Sparkles className="h-4 w-4 shrink-0 text-brand-600" aria-hidden />
-                <p className="text-[13.5px] leading-snug text-brand-900">
+                <Sparkles className="h-4 w-4 shrink-0 text-brand-300" aria-hidden />
+                <p className="text-[13.5px] leading-snug text-brand-100">
                   After posting, we will send this job straight to <span className="font-bold">{targetWorker.name}</span> along
                   with other matching workers.
                 </p>
@@ -171,7 +171,7 @@ export function PostJobPage() {
                     initial={{ opacity: 0, y: -6 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0 }}
-                    className="mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-[12.5px] font-semibold text-emerald-700"
+                    className="mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-signal-live/12 px-3 py-1 text-[12.5px] font-semibold text-signal-live"
                   >
                     <Radar className="h-3.5 w-3.5" aria-hidden />
                     {matchingCount} {form.profession.toLowerCase()}
@@ -237,12 +237,12 @@ export function PostJobPage() {
             <div className="mt-5">
               <span className="sc-label">Photo of the problem (optional)</span>
               {form.imageUrl ? (
-                <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} className="relative overflow-hidden rounded-2xl border border-ink-200">
+                <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} className="relative overflow-hidden rounded-2xl border border-white/[0.12]">
                   <img src={form.imageUrl} alt="Attached to the job" className="h-44 w-full object-cover" />
                   <button
                     type="button"
                     onClick={() => update('imageUrl', '')}
-                    className="absolute right-2 top-2 grid h-8 w-8 place-items-center rounded-xl bg-ink-900/70 text-white backdrop-blur transition hover:bg-ink-900"
+                    className="absolute right-2 top-2 grid h-8 w-8 place-items-center rounded-xl bg-void-900/70 text-white backdrop-blur transition hover:bg-void-900"
                     aria-label="Remove photo"
                   >
                     <X className="h-4 w-4" aria-hidden />
@@ -252,13 +252,13 @@ export function PostJobPage() {
                 <button
                   type="button"
                   onClick={() => fileRef.current?.click()}
-                  className="flex w-full flex-col items-center gap-2 rounded-2xl border-2 border-dashed border-ink-200 bg-ink-50/50 px-4 py-8 text-center transition hover:border-brand-300 hover:bg-brand-50/40"
+                  className="flex w-full flex-col items-center gap-2 rounded-2xl border-2 border-dashed border-white/[0.12] bg-white/[0.025] px-4 py-8 text-center transition hover:border-brand-400/50 hover:bg-brand-500/08"
                 >
-                  <span className="grid h-11 w-11 place-items-center rounded-2xl bg-white text-brand-600 shadow-soft">
+                  <span className="grid h-11 w-11 place-items-center rounded-2xl bg-white/[0.035] text-brand-300 shadow-glass">
                     <Camera className="h-5 w-5" aria-hidden />
                   </span>
-                  <span className="text-[13.5px] font-bold text-ink-700">Add a photo</span>
-                  <span className="text-[12px] text-ink-400">A picture helps workers quote accurately (max 3 MB)</span>
+                  <span className="text-[13.5px] font-bold text-haze-200">Add a photo</span>
+                  <span className="text-[12px] text-haze-500">A picture helps workers quote accurately (max 3 MB)</span>
                 </button>
               )}
               <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={(event) => void pickImage(event.target.files?.[0])} />
@@ -267,7 +267,7 @@ export function PostJobPage() {
             <Button type="submit" size="lg" fullWidth className="mt-7" loading={submitting} loadingText="Posting job…" rightIcon={<Send className="h-4 w-4" />}>
               Post Job
             </Button>
-            <p className="mt-3 text-center text-[12.5px] text-ink-400">
+            <p className="mt-3 text-center text-[12.5px] text-haze-500">
               Your number stays hidden until a worker accepts the job.
             </p>
           </div>
@@ -276,9 +276,9 @@ export function PostJobPage() {
         {/* ----------------------------- live preview ---------------------------- */}
         <Reveal direction="left" className="hidden lg:block">
           <div className="sticky top-24">
-            <p className="mb-3 text-[12px] font-bold uppercase tracking-wide text-ink-400">Worker preview</p>
-            <div className="overflow-hidden rounded-3xl border border-ink-100 bg-white shadow-card">
-              <div className={cn('h-1.5 bg-gradient-to-r', service?.gradient ?? 'from-ink-200 to-ink-100')} />
+            <p className="mb-3 text-[12px] font-bold uppercase tracking-wide text-haze-500">Worker preview</p>
+            <div className="overflow-hidden rounded-3xl border border-white/[0.08] bg-white/[0.035] shadow-glass">
+              <div className={cn('h-1.5 bg-gradient-to-r', service?.gradient ?? 'from-white/20 to-white/5')} />
               <div className="p-5">
                 <div className="flex items-start gap-3">
                   {service ? (
@@ -286,42 +286,42 @@ export function PostJobPage() {
                       <service.icon className="h-5 w-5" aria-hidden />
                     </span>
                   ) : (
-                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-ink-100 text-ink-400">
+                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-white/[0.07] text-haze-500">
                       <ImageOff className="h-5 w-5" aria-hidden />
                     </span>
                   )}
                   <div className="min-w-0">
-                    <p className="line-clamp-2 text-[14.5px] font-bold text-ink-900">{form.title || 'Your job title appears here'}</p>
-                    <p className="mt-0.5 text-[12.5px] font-semibold text-brand-600">{form.profession || 'Choose a trade'}</p>
+                    <p className="line-clamp-2 text-[14.5px] font-bold text-white">{form.title || 'Your job title appears here'}</p>
+                    <p className="mt-0.5 text-[12.5px] font-semibold text-brand-300">{form.profession || 'Choose a trade'}</p>
                   </div>
                 </div>
 
-                <p className="mt-3 line-clamp-3 text-[13px] leading-relaxed text-ink-500">
+                <p className="mt-3 line-clamp-3 text-[13px] leading-relaxed text-haze-400">
                   {form.description || 'Your description helps workers decide whether they can take the job.'}
                 </p>
 
-                <dl className="mt-4 space-y-2 border-t border-ink-100 pt-3.5 text-[12.5px]">
-                  <div className="flex items-center gap-2 text-ink-600">
-                    <MapPin className="h-3.5 w-3.5 text-ink-400" aria-hidden />
+                <dl className="mt-4 space-y-2 border-t border-white/[0.08] pt-3.5 text-[12.5px]">
+                  <div className="flex items-center gap-2 text-haze-300">
+                    <MapPin className="h-3.5 w-3.5 text-haze-500" aria-hidden />
                     <dd>{form.location || 'Location'}</dd>
                   </div>
-                  <div className="flex items-center gap-2 text-ink-600">
-                    <CalendarDays className="h-3.5 w-3.5 text-ink-400" aria-hidden />
+                  <div className="flex items-center gap-2 text-haze-300">
+                    <CalendarDays className="h-3.5 w-3.5 text-haze-500" aria-hidden />
                     <dd>
                       {form.preferredDate || 'Date'} {form.preferredTime && `· ${form.preferredTime}`}
                     </dd>
                   </div>
-                  <div className="flex items-center gap-2 font-bold text-ink-900">
-                    <IndianRupee className="h-3.5 w-3.5 text-emerald-600" aria-hidden />
+                  <div className="flex items-center gap-2 font-bold text-white">
+                    <IndianRupee className="h-3.5 w-3.5 text-signal-live" aria-hidden />
                     <dd>{form.budget ? Number(form.budget).toLocaleString('en-IN') : 'Quote on visit'}</dd>
                   </div>
                 </dl>
               </div>
             </div>
 
-            <div className="mt-4 rounded-3xl border border-brand-100 bg-brand-50/50 p-4">
-              <p className="text-[12.5px] font-bold text-brand-800">What happens next</p>
-              <ol className="mt-2 space-y-1.5 text-[12.5px] leading-snug text-brand-900/75">
+            <div className="mt-4 rounded-3xl border border-brand-400/25 bg-brand-500/10 p-4">
+              <p className="text-[12.5px] font-bold text-brand-200">What happens next</p>
+              <ol className="mt-2 space-y-1.5 text-[12.5px] leading-snug text-brand-100/75">
                 <li>1. Matching workers get an alert instantly.</li>
                 <li>2. You see ranked matches on the next screen.</li>
                 <li>3. Send a request, or wait for someone to accept.</li>
@@ -337,19 +337,19 @@ export function PostJobPage() {
           <div className="mx-auto w-fit">
             <SuccessCheck size={92} />
           </div>
-          <motion.h3 initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 }} className="mt-5 text-xl font-extrabold text-ink-900">
+          <motion.h3 initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 }} className="mt-5 text-xl font-extrabold text-white">
             Job Posted Successfully 🎉
           </motion.h3>
-          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }} className="mt-2 text-[14.5px] text-ink-500">
+          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }} className="mt-2 text-[14.5px] text-haze-400">
             {posted?.alerted ? `${posted.alerted} matching workers were alerted.` : 'Your job is live on SkillConnect.'}
           </motion.p>
 
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.15 }} className="mt-6">
-            <p className="flex items-center justify-center gap-2 text-[14px] font-bold text-brand-700">
+            <p className="flex items-center justify-center gap-2 text-[14px] font-bold text-brand-300">
               <Radar className="h-4 w-4 animate-spin-slow" aria-hidden />
               Finding the best workers near you…
             </p>
-            <div className="mx-auto mt-3 h-1 w-44 overflow-hidden rounded-full bg-ink-100">
+            <div className="mx-auto mt-3 h-1 w-44 overflow-hidden rounded-full bg-white/[0.07]">
               <motion.div className="h-full rounded-full bg-brand-gradient" initial={{ width: '0%' }} animate={{ width: '100%' }} transition={{ duration: 1.4, delay: 1.15 }} />
             </div>
           </motion.div>

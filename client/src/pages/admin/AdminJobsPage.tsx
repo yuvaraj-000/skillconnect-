@@ -95,10 +95,10 @@ export function AdminJobsPage() {
       {loading ? (
         <SkeletonGrid count={6} variant="job" />
       ) : rows.length ? (
-        <div className="overflow-hidden rounded-3xl border border-ink-100 bg-white shadow-soft">
+        <div className="overflow-hidden rounded-3xl border border-white/[0.08] bg-white/[0.035] shadow-glass">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[900px] text-left">
-              <thead className="bg-ink-50/60 text-[11.5px] font-bold uppercase tracking-wide text-ink-500">
+              <thead className="bg-white/[0.03] text-[11.5px] font-bold uppercase tracking-wide text-haze-400">
                 <tr>
                   <th className="px-5 py-3">Job title</th>
                   <th className="px-5 py-3">Customer</th>
@@ -117,24 +117,24 @@ export function AdminJobsPage() {
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: Math.min(index * 0.03, 0.4) }}
-                    className="border-t border-ink-50 transition-colors hover:bg-brand-50/30"
+                    className="border-t border-white/[0.06] transition-colors hover:bg-brand-500/08"
                   >
                     <td className="px-5 py-3">
-                      <Link to="/jobs/$jobId" params={{ jobId: job._id }} className="block max-w-[240px] truncate text-[13.5px] font-bold text-ink-900 hover:text-brand-700">
+                      <Link to="/jobs/$jobId" params={{ jobId: job._id }} className="block max-w-[240px] truncate text-[13.5px] font-bold text-white hover:text-brand-300">
                         {job.title}
                       </Link>
-                      <span className="text-[11.5px] text-ink-400">
+                      <span className="text-[11.5px] text-haze-500">
                         {job.profession} · posted {formatDate(job.createdAt)}
                       </span>
                     </td>
-                    <td className="px-5 py-3 text-[13px] text-ink-600">{job.customerName}</td>
-                    <td className="px-5 py-3 text-[13px] text-ink-600">{job.workerName || '—'}</td>
+                    <td className="px-5 py-3 text-[13px] text-haze-300">{job.customerName}</td>
+                    <td className="px-5 py-3 text-[13px] text-haze-300">{job.workerName || '—'}</td>
                     <td className="px-5 py-3">
                       <StatusBadge status={job.status} animated={false} />
                     </td>
-                    <td className="px-5 py-3 text-[13px] text-ink-600">{formatDayLabel(job.preferredDate)}</td>
-                    <td className="px-5 py-3 text-[13px] text-ink-600">{job.location}</td>
-                    <td className="px-5 py-3 text-right text-[13px] font-bold text-ink-900">{inr(job.budget)}</td>
+                    <td className="px-5 py-3 text-[13px] text-haze-300">{formatDayLabel(job.preferredDate)}</td>
+                    <td className="px-5 py-3 text-[13px] text-haze-300">{job.location}</td>
+                    <td className="px-5 py-3 text-right text-[13px] font-bold text-white">{inr(job.budget)}</td>
                     <td className="px-5 py-3 text-right">
                       <LinkButton to="/jobs/$jobId" params={{ jobId: job._id }} size="sm" variant="outline">
                         Open

@@ -61,13 +61,13 @@ export function ContactPage() {
 
   return (
     <div>
-      <section className="relative overflow-hidden bg-mesh py-14 sm:py-16">
+      <section className="relative overflow-hidden bg-void-950 py-14 sm:py-16">
         <GradientBlobs />
         <div className="sc-container relative text-center">
           <Reveal>
-            <span className="sc-chip mx-auto border-brand-100 bg-brand-50 text-brand-700">Contact</span>
+            <span className="sc-chip mx-auto border-brand-400/25 bg-brand-500/14 text-brand-300">Contact</span>
             <h1 className="mt-4 text-[32px] font-extrabold tracking-tight sm:text-5xl">We pick up the phone</h1>
-            <p className="mx-auto mt-4 max-w-xl text-[16px] leading-relaxed text-ink-600">
+            <p className="mx-auto mt-4 max-w-xl text-[16px] leading-relaxed text-haze-300">
               Questions about a booking, joining as a worker, or bringing SkillConnect to your city — reach us any way you like.
             </p>
           </Reveal>
@@ -87,23 +87,23 @@ export function ContactPage() {
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.08, duration: 0.45 }}
                   whileHover={{ x: 4 }}
-                  className="flex items-start gap-4 rounded-3xl border border-ink-100 bg-white p-5 shadow-soft"
+                  className="flex items-start gap-4 rounded-3xl border border-white/[0.08] bg-white/[0.035] p-5 shadow-glass"
                 >
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-brand-50 text-brand-600">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-brand-500/14 text-brand-300">
                     <Icon className="h-5 w-5" aria-hidden />
                   </span>
                   <div className="min-w-0">
-                    <p className="text-[12.5px] font-bold uppercase tracking-wide text-ink-400">{channel.label}</p>
-                    <p className="mt-0.5 truncate text-[15px] font-bold text-ink-900">{channel.value}</p>
-                    <p className="mt-0.5 text-[12.5px] text-ink-500">{channel.note}</p>
+                    <p className="text-[12.5px] font-bold uppercase tracking-wide text-haze-500">{channel.label}</p>
+                    <p className="mt-0.5 truncate text-[15px] font-bold text-white">{channel.value}</p>
+                    <p className="mt-0.5 text-[12.5px] text-haze-400">{channel.note}</p>
                   </div>
                 </motion.div>
               )
             })}
 
-            <div className="flex items-center gap-3 rounded-3xl border border-emerald-100 bg-emerald-50 p-5">
-              <Clock className="h-5 w-5 shrink-0 text-emerald-600" aria-hidden />
-              <p className="text-[13.5px] leading-relaxed text-emerald-900">
+            <div className="flex items-center gap-3 rounded-3xl border border-signal-live/25 bg-signal-live/12 p-5">
+              <Clock className="h-5 w-5 shrink-0 text-signal-live" aria-hidden />
+              <p className="text-[13.5px] leading-relaxed text-signal-live">
                 Emergency plumbing or electrical work? Post the job directly — workers within 5 km are alerted immediately.
               </p>
             </div>
@@ -111,14 +111,14 @@ export function ContactPage() {
         </Reveal>
 
         <Reveal delay={0.12} className="lg:col-span-3">
-          <div className="sc-card p-6 sm:p-8">
+          <div className="sc-glass p-6 sm:p-8">
             {sent ? (
               <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="py-8 text-center">
                 <div className="mx-auto w-fit">
                   <SuccessCheck />
                 </div>
-                <h2 className="mt-5 text-2xl font-extrabold text-ink-900">Message received</h2>
-                <p className="mx-auto mt-2 max-w-sm text-[15px] leading-relaxed text-ink-500">
+                <h2 className="mt-5 text-2xl font-extrabold text-white">Message received</h2>
+                <p className="mx-auto mt-2 max-w-sm text-[15px] leading-relaxed text-haze-400">
                   Thanks {form.name.split(' ')[0]} — we have your note and will call {form.mobile} within one working day.
                 </p>
                 <Button
@@ -134,8 +134,8 @@ export function ContactPage() {
               </motion.div>
             ) : (
               <form onSubmit={onSubmit} noValidate>
-                <h2 className="text-xl font-bold text-ink-900">Send us a message</h2>
-                <p className="mt-1 text-[14px] text-ink-500">We answer in Tamil or English, whichever you prefer.</p>
+                <h2 className="text-xl font-bold text-white">Send us a message</h2>
+                <p className="mt-1 text-[14px] text-haze-400">We answer in Tamil or English, whichever you prefer.</p>
 
                 <div className="mt-6 space-y-4">
                   <Input
@@ -180,7 +180,7 @@ export function ContactPage() {
                 <Button type="submit" size="lg" fullWidth className="mt-6" loading={sending} loadingText="Sending…" rightIcon={<Send className="h-4 w-4" />}>
                   Send message
                 </Button>
-                <p className="mt-3 text-center text-[12.5px] text-ink-400">
+                <p className="mt-3 text-center text-[12.5px] text-haze-500">
                   We only use your number to reply to this enquiry.
                 </p>
               </form>

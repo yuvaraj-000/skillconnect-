@@ -54,7 +54,7 @@ export function Modal({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={disableBackdropClose ? undefined : onClose}
-            className="absolute inset-0 bg-ink-900/45 backdrop-blur-[3px]"
+            className="absolute inset-0 bg-void-950/75 backdrop-blur-md"
             aria-hidden
           />
 
@@ -67,24 +67,24 @@ export function Modal({
             exit={{ opacity: 0, y: 24, scale: 0.98 }}
             transition={{ type: 'spring', stiffness: 380, damping: 32 }}
             className={cn(
-              'relative z-10 w-full overflow-hidden rounded-t-3xl border border-ink-100 bg-white shadow-2xl sm:rounded-3xl',
+              'relative z-10 w-full overflow-hidden rounded-t-3xl border border-white/[0.10] bg-void-900/90 shadow-lift backdrop-blur-2xl sm:rounded-3xl',
               SIZES[size],
             )}
           >
             {/* Grab handle for the mobile sheet presentation. */}
-            <div className="mx-auto mt-3 h-1 w-10 rounded-full bg-ink-200 sm:hidden" aria-hidden />
+            <div className="mx-auto mt-3 h-1 w-10 rounded-full bg-white/[0.10] sm:hidden" aria-hidden />
 
             {(title || !hideClose) && (
               <div className="flex items-start justify-between gap-4 px-5 pb-2 pt-5 sm:px-6 sm:pt-6">
                 <div className="min-w-0">
-                  {title && <h2 className="text-lg font-bold text-ink-900 sm:text-xl">{title}</h2>}
-                  {description && <p className="mt-1 text-sm text-ink-500">{description}</p>}
+                  {title && <h2 className="text-lg font-bold text-white sm:text-xl">{title}</h2>}
+                  {description && <p className="mt-1 text-sm text-haze-400">{description}</p>}
                 </div>
                 {!hideClose && (
                   <button
                     type="button"
                     onClick={onClose}
-                    className="-mr-1 rounded-xl p-2 text-ink-400 transition hover:bg-ink-100 hover:text-ink-700"
+                    className="-mr-1 rounded-xl p-2 text-haze-500 transition hover:bg-white/[0.07] hover:text-haze-200"
                     aria-label="Close dialog"
                   >
                     <X className="h-5 w-5" aria-hidden />
@@ -95,7 +95,7 @@ export function Modal({
 
             <div className="max-h-[70vh] overflow-y-auto px-5 pb-5 sm:px-6 sm:pb-6">{children}</div>
 
-            {footer && <div className="border-t border-ink-100 bg-ink-50/60 px-5 py-4 sm:px-6">{footer}</div>}
+            {footer && <div className="border-t border-white/[0.08] bg-white/[0.03] px-5 py-4 sm:px-6">{footer}</div>}
           </motion.div>
         </div>
       )}
@@ -126,7 +126,7 @@ export function ConfirmDialog({
 }) {
   return (
     <Modal open={open} onClose={onClose} title={title} size="sm">
-      <p className="text-[15px] leading-relaxed text-ink-600">{message}</p>
+      <p className="text-[15px] leading-relaxed text-haze-300">{message}</p>
       <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
         <Button variant="outline" onClick={onClose} disabled={loading}>
           {cancelLabel}

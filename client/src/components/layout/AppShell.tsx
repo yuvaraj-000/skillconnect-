@@ -37,9 +37,11 @@ export function AppShell({ role }: { role: Role }) {
   const activeItem = items.find((item) => isActive(item.to))
 
   return (
-    <div className="min-h-screen bg-ink-50/70">
+    <div className="sc-grain relative min-h-screen bg-void-950">
+      {/* one ambient wash behind the whole workspace */}
+      <div className="pointer-events-none fixed inset-0 z-0 bg-aurora opacity-[0.55]" aria-hidden />
       {/* ---------------------------- desktop sidebar ---------------------------- */}
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-[248px] flex-col border-r border-ink-100 bg-white lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-[264px] flex-col border-r border-white/[0.06] bg-void-900/60 backdrop-blur-2xl lg:flex">
         <div className="flex h-[var(--sc-nav-h)] items-center px-5">
           <Logo />
         </div>
@@ -53,19 +55,19 @@ export function AppShell({ role }: { role: Role }) {
                 key={item.to}
                 to={item.to as never}
                 className={cn(
-                  'group relative flex items-center gap-3 rounded-2xl px-3.5 py-2.5 text-[14px] font-semibold transition-colors duration-200',
-                  active ? 'text-brand-700' : 'text-ink-600 hover:bg-ink-50 hover:text-ink-900',
+                  'group relative flex items-center gap-3 rounded-2xl px-3.5 py-2.5 text-[14px] font-medium transition-colors duration-300',
+                  active ? 'text-white' : 'text-haze-400 hover:bg-white/[0.04] hover:text-white',
                 )}
                 aria-current={active ? 'page' : undefined}
               >
                 {active && (
                   <motion.span
                     layoutId="sc-sidebar-active"
-                    className="absolute inset-0 rounded-2xl bg-brand-50 ring-1 ring-brand-100"
+                    className="absolute inset-0 rounded-2xl border border-white/[0.10] bg-white/[0.06]"
                     transition={{ type: 'spring', stiffness: 420, damping: 34 }}
                   />
                 )}
-                <Icon className={cn('relative h-[18px] w-[18px] transition-transform group-hover:scale-110', active && 'text-brand-600')} aria-hidden />
+                <Icon className={cn('relative h-[18px] w-[18px] transition-transform group-hover:scale-110', active && 'text-brand-300')} aria-hidden />
                 <span className="relative flex-1">{item.label}</span>
                 {item.badge === 'notifications' && unreadCount > 0 && (
                   <motion.span
@@ -81,18 +83,18 @@ export function AppShell({ role }: { role: Role }) {
           })}
         </nav>
 
-        <div className="border-t border-ink-100 p-3">
-          <div className="flex items-center gap-3 rounded-2xl bg-ink-50 p-3">
+        <div className="border-t border-white/[0.08] p-3">
+          <div className="flex items-center gap-3 rounded-2xl border border-white/[0.07] bg-white/[0.03] p-3">
             <Avatar name={user?.name ?? 'SkillConnect'} src={user?.photo} size="sm" />
             <div className="min-w-0 flex-1">
-              <p className="truncate text-[13.5px] font-bold text-ink-900">{user?.name}</p>
-              <p className="truncate text-[11.5px] text-ink-500">{roleLabel[role]}</p>
+              <p className="truncate text-[13.5px] font-bold text-white">{user?.name}</p>
+              <p className="truncate text-[11.5px] text-haze-400">{roleLabel[role]}</p>
             </div>
           </div>
           <button
             type="button"
             onClick={handleSignOut}
-            className="mt-2 flex w-full items-center gap-3 rounded-2xl px-3.5 py-2.5 text-[14px] font-semibold text-ink-500 transition hover:bg-red-50 hover:text-red-600"
+            className="mt-2 flex w-full items-center gap-3 rounded-2xl px-3.5 py-2.5 text-[14px] font-semibold text-haze-400 transition hover:bg-signal-alert/12 hover:text-signal-alert"
           >
             <LogOut className="h-[18px] w-[18px]" aria-hidden />
             Logout
@@ -109,7 +111,7 @@ export function AppShell({ role }: { role: Role }) {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setDrawerOpen(false)}
-              className="fixed inset-0 z-50 bg-ink-900/40 backdrop-blur-sm lg:hidden"
+              className="fixed inset-0 z-50 bg-void-900/40 backdrop-blur-sm lg:hidden"
               aria-hidden
             />
             <motion.aside
@@ -117,12 +119,12 @@ export function AppShell({ role }: { role: Role }) {
               animate={{ x: 0 }}
               exit={{ x: '-100%' }}
               transition={{ type: 'spring', stiffness: 340, damping: 34 }}
-              className="fixed inset-y-0 left-0 z-50 flex w-[82%] max-w-[300px] flex-col bg-white shadow-2xl lg:hidden"
+              className="fixed inset-y-0 left-0 z-50 flex w-[82%] max-w-[300px] flex-col bg-white/[0.035] shadow-2xl lg:hidden"
               aria-label="Menu"
             >
               <div className="flex h-[var(--sc-nav-h)] items-center justify-between px-4">
                 <Logo />
-                <button type="button" onClick={() => setDrawerOpen(false)} className="rounded-xl p-2 text-ink-500 hover:bg-ink-100" aria-label="Close menu">
+                <button type="button" onClick={() => setDrawerOpen(false)} className="rounded-xl p-2 text-haze-400 hover:bg-white/[0.07]" aria-label="Close menu">
                   <X className="h-5 w-5" aria-hidden />
                 </button>
               </div>
@@ -137,7 +139,7 @@ export function AppShell({ role }: { role: Role }) {
                         to={item.to as never}
                         className={cn(
                           'flex items-center gap-3 rounded-2xl px-4 py-3 text-[15px] font-semibold',
-                          active ? 'bg-brand-50 text-brand-700 ring-1 ring-brand-100' : 'text-ink-600',
+                          active ? 'bg-brand-500/14 text-brand-300 ring-1 ring-brand-400/25' : 'text-haze-300',
                         )}
                       >
                         <Icon className="h-5 w-5" aria-hidden />
@@ -147,14 +149,14 @@ export function AppShell({ role }: { role: Role }) {
                             {unreadCount > 9 ? '9+' : unreadCount}
                           </span>
                         )}
-                        <ChevronRight className="h-4 w-4 text-ink-300" aria-hidden />
+                        <ChevronRight className="h-4 w-4 text-haze-600" aria-hidden />
                       </Link>
                     </motion.div>
                   )
                 })}
               </nav>
 
-              <div className="border-t border-ink-100 p-3">
+              <div className="border-t border-white/[0.08] p-3">
                 <Button variant="outline" fullWidth onClick={handleSignOut} leftIcon={<LogOut className="h-4 w-4" />}>
                   Logout
                 </Button>
@@ -165,15 +167,15 @@ export function AppShell({ role }: { role: Role }) {
       </AnimatePresence>
 
       {/* --------------------------------- content -------------------------------- */}
-      <div className="lg:pl-[248px]">
+      <div className="relative z-10 lg:pl-[264px]">
         <AnimatePresence>{connection === 'offline' && <OfflineBanner onRetry={() => void refresh({ silent: true })} retrying={refreshing} />}</AnimatePresence>
 
-        <header className="sticky top-0 z-30 border-b border-ink-100 bg-white/85 backdrop-blur-xl">
+        <header className="sticky top-0 z-30 border-b border-white/[0.06] bg-void-950/70 backdrop-blur-2xl">
           <div className="flex h-[var(--sc-nav-h)] items-center gap-3 px-4 sm:px-6">
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
-              className="rounded-xl p-2 text-ink-700 transition hover:bg-ink-100 lg:hidden"
+              className="rounded-xl p-2 text-haze-200 transition hover:bg-white/[0.07] lg:hidden"
               aria-label="Open menu"
             >
               <Menu className="h-5 w-5" aria-hidden />
@@ -183,13 +185,13 @@ export function AppShell({ role }: { role: Role }) {
               <LogoMark className="h-8 w-8" />
             </span>
 
-            <h1 className="hidden text-lg font-bold text-ink-900 lg:block">{activeItem?.label ?? 'SkillConnect'}</h1>
+            <h1 className="hidden text-lg font-bold text-white lg:block">{activeItem?.label ?? 'SkillConnect'}</h1>
 
             <div className="ml-auto flex items-center gap-1.5">
               {role === 'customer' && (
                 <Link
                   to="/customer/find-workers"
-                  className="hidden rounded-xl p-2.5 text-ink-500 transition hover:bg-ink-100 hover:text-ink-900 sm:block"
+                  className="hidden rounded-xl p-2.5 text-haze-400 transition hover:bg-white/[0.07] hover:text-white sm:block"
                   aria-label="Find workers"
                 >
                   <Search className="h-[18px] w-[18px]" aria-hidden />
@@ -199,20 +201,20 @@ export function AppShell({ role }: { role: Role }) {
               <button
                 type="button"
                 onClick={() => void refresh({ silent: true })}
-                className="hidden rounded-xl p-2.5 text-ink-500 transition hover:bg-ink-100 hover:text-ink-900 sm:block"
+                className="hidden rounded-xl p-2.5 text-haze-400 transition hover:bg-white/[0.07] hover:text-white sm:block"
                 aria-label="Refresh data"
               >
                 <RefreshCw className={cn('h-[18px] w-[18px]', refreshing && 'animate-spin')} aria-hidden />
               </button>
 
-              <Link to="/notifications" className="relative rounded-xl p-2.5 text-ink-500 transition hover:bg-ink-100 hover:text-ink-900" aria-label={`Notifications${unreadCount ? `, ${unreadCount} unread` : ''}`}>
+              <Link to="/notifications" className="relative rounded-xl p-2.5 text-haze-400 transition hover:bg-white/[0.07] hover:text-white" aria-label={`Notifications${unreadCount ? `, ${unreadCount} unread` : ''}`}>
                 <Bell className="h-[18px] w-[18px]" aria-hidden />
                 {unreadCount > 0 && (
                   <motion.span
                     initial={{ scale: 0 }}
                     animate={{ scale: 1 }}
                     transition={{ type: 'spring', stiffness: 500, damping: 18 }}
-                    className="absolute right-1 top-1 grid h-4 min-w-[16px] place-items-center rounded-full bg-red-500 px-1 text-[10px] font-bold text-white"
+                    className="absolute right-1 top-1 grid h-4 min-w-[16px] place-items-center rounded-full bg-signal-alert px-1 text-[10px] font-bold text-white"
                   >
                     {unreadCount > 9 ? '9+' : unreadCount}
                   </motion.span>
@@ -221,7 +223,7 @@ export function AppShell({ role }: { role: Role }) {
 
               <Link
                 to={(role === 'worker' ? '/worker/profile' : role === 'admin' ? '/admin/settings' : '/customer/settings') as never}
-                className="ml-1 flex items-center gap-2 rounded-2xl p-1 transition hover:bg-ink-100"
+                className="ml-1 flex items-center gap-2 rounded-2xl p-1 transition hover:bg-white/[0.07]"
                 aria-label="Your account"
               >
                 <Avatar name={user?.name ?? 'SkillConnect'} src={user?.photo} size="sm" />
@@ -239,7 +241,7 @@ export function AppShell({ role }: { role: Role }) {
 
       {/* ------------------------------ bottom nav ------------------------------- */}
       <nav
-        className="sc-safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-ink-100 bg-white/95 pt-1 backdrop-blur-xl lg:hidden"
+        className="sc-safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-white/[0.07] bg-void-950/85 pt-1 backdrop-blur-2xl lg:hidden"
         aria-label="Primary"
       >
         <ul className="grid grid-cols-5">
@@ -250,7 +252,7 @@ export function AppShell({ role }: { role: Role }) {
               <li key={item.to}>
                 <Link
                   to={item.to as never}
-                  className={cn('relative flex flex-col items-center gap-1 px-1 py-2 text-[10.5px] font-semibold transition-colors', active ? 'text-brand-700' : 'text-ink-400')}
+                  className={cn('relative flex flex-col items-center gap-1 px-1 py-2 text-[10.5px] font-semibold transition-colors', active ? 'text-brand-300' : 'text-haze-500')}
                   aria-current={active ? 'page' : undefined}
                 >
                   {active && (
@@ -259,7 +261,7 @@ export function AppShell({ role }: { role: Role }) {
                   <span className="relative">
                     <Icon className={cn('h-[21px] w-[21px] transition-transform', active && 'scale-110')} aria-hidden />
                     {item.badge === 'notifications' && unreadCount > 0 && (
-                      <span className="absolute -right-1.5 -top-1 grid h-4 min-w-[16px] place-items-center rounded-full bg-red-500 px-1 text-[9px] font-bold text-white">
+                      <span className="absolute -right-1.5 -top-1 grid h-4 min-w-[16px] place-items-center rounded-full bg-signal-alert px-1 text-[9px] font-bold text-white">
                         {unreadCount > 9 ? '9+' : unreadCount}
                       </span>
                     )}
@@ -295,8 +297,8 @@ export function PageHeader({
       className={cn('mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between', className)}
     >
       <div className="min-w-0">
-        <h1 className="text-[22px] font-extrabold tracking-tight text-ink-900 sm:text-[28px]">{title}</h1>
-        {subtitle && <p className="mt-1 text-[14px] leading-relaxed text-ink-500">{subtitle}</p>}
+        <h1 className="text-[26px] font-semibold tracking-cinema text-white sm:text-[34px]">{title}</h1>
+        {subtitle && <p className="mt-1 text-[14px] leading-relaxed text-haze-400">{subtitle}</p>}
       </div>
       {actions && <div className="flex shrink-0 flex-wrap gap-2">{actions}</div>}
     </motion.div>

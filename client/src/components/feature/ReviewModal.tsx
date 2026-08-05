@@ -94,8 +94,8 @@ export function ReviewModal({ job, open, onClose }: { job: Job | null; open: boo
             <SuccessCheck size={88} />
           </div>
           <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 }}>
-            <h3 className="mt-5 text-xl font-extrabold text-ink-900">Thank you for the feedback</h3>
-            <p className="mt-1.5 text-[14.5px] text-ink-500">
+            <h3 className="mt-5 text-xl font-extrabold text-white">Thank you for the feedback</h3>
+            <p className="mt-1.5 text-[14.5px] text-haze-400">
               Your review is now on {job.workerName}’s profile and their rating has been updated.
             </p>
             <motion.div
@@ -110,16 +110,16 @@ export function ReviewModal({ job, open, onClose }: { job: Job | null; open: boo
         </div>
       ) : (
         <div>
-          <div className="flex items-center gap-3 rounded-2xl border border-ink-100 bg-ink-50 p-3.5">
+          <div className="flex items-center gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.04] p-3.5">
             <Avatar name={job.workerName ?? 'Worker'} size="md" />
             <div className="min-w-0">
-              <p className="truncate text-[14.5px] font-bold text-ink-900">{job.workerName}</p>
-              <p className="truncate text-[12.5px] text-ink-500">{job.title}</p>
+              <p className="truncate text-[14.5px] font-bold text-white">{job.workerName}</p>
+              <p className="truncate text-[12.5px] text-haze-400">{job.title}</p>
             </div>
           </div>
 
           <div className="mt-6 text-center">
-            <p className="text-[13.5px] font-semibold text-ink-700">How was the overall experience?</p>
+            <p className="text-[13.5px] font-semibold text-haze-200">How was the overall experience?</p>
             <div className="mt-3 flex justify-center">
               <RatingStars value={rating} size="xl" interactive showValue={false} onChange={(value) => { setRating(value); setError('') }} />
             </div>
@@ -127,17 +127,17 @@ export function ReviewModal({ job, open, onClose }: { job: Job | null; open: boo
               key={rating}
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
-              className="mt-2 h-5 text-[13.5px] font-bold text-brand-600"
+              className="mt-2 h-5 text-[13.5px] font-bold text-brand-300"
             >
               {RATING_WORDS[rating] ?? ''}
             </motion.p>
           </div>
 
-          <div className="mt-5 space-y-3 rounded-2xl border border-ink-100 p-4">
-            <p className="text-[13px] font-bold text-ink-700">Rate the details (optional)</p>
+          <div className="mt-5 space-y-3 rounded-2xl border border-white/[0.08] p-4">
+            <p className="text-[13px] font-bold text-haze-200">Rate the details (optional)</p>
             {REVIEW_CATEGORIES.map((category) => (
               <div key={category.key} className="flex items-center justify-between gap-3">
-                <span className="text-[13.5px] text-ink-600">{category.label}</span>
+                <span className="text-[13.5px] text-haze-300">{category.label}</span>
                 <RatingStars
                   value={categories[category.key]}
                   size="sm"
@@ -160,7 +160,7 @@ export function ReviewModal({ job, open, onClose }: { job: Job | null; open: boo
           />
 
           {error && (
-            <motion.p initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} className="mt-3 text-[13px] font-medium text-red-600" role="alert">
+            <motion.p initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} className="mt-3 text-[13px] font-medium text-signal-alert" role="alert">
               {error}
             </motion.p>
           )}
